@@ -16,6 +16,13 @@ Format:
 
 ---
 
+## 2026-12-23: Answers to the session deck questions
+- Status: active
+- Decided by: Vignesh Pillai
+- Decision: (1) Draft 2 (26 Nov) of the Learning Design Playbook is the approved version. (2) A session has five topics; the 4-topic and 3-topic agenda versions stay for older sessions. (3) Activities are designed separately and are not in the deck; the summary slide comes at the end; no topics beyond the draft; image order and demo slide placement follow the draft; "Put all your questions in the chat box" is no longer used. (4) T40 "What we learned in the last session" adapts to the number of topics, like the agenda. (5) Frame-name prefixes are not established yet. (6) There is no existing deck linter; it is built now as the Playbook Linter.
+- Why: Answers to the open questions from milestone 2.
+- Affects: SD-001, SD-002, SD-003, SD-005, SD-006, SD-021, SD-181 (replaces SD-010), SD-182 (replaces SD-012), `linter/`.
+
 ## 2026-12-23: A changed value means a new rule, not an edited one
 - Status: active (proposed by Claude, waiting for Vignesh to confirm)
 - Decided by: Claude, milestone 5

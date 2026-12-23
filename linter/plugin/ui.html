@@ -1,0 +1,93 @@
+<!-- The plugin window. It only shows what the checks found; it holds no rules and no checks. -->
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 12px/1.45 Inter, system-ui, sans-serif; color: var(--figma-color-text, #1f2937); background: var(--figma-color-bg, #fff); }
+  header { padding: 12px 14px; border-bottom: 1px solid var(--figma-color-border, #e5e7eb); position: sticky; top: 0; background: var(--figma-color-bg, #fff); }
+  h1 { font-size: 13px; margin: 0 0 8px; }
+  .row { display: flex; gap: 8px; }
+  button { font: inherit; padding: 7px 12px; border-radius: 6px; border: 1px solid var(--figma-color-border, #d1d5db); background: var(--figma-color-bg, #fff); color: inherit; cursor: pointer; }
+  button.primary { background: var(--figma-color-bg-brand, #7a5af8); border-color: transparent; color: #fff; font-weight: 600; }
+  button:disabled { opacity: .5; cursor: default; }
+  main { padding: 10px 14px 20px; }
+  .summary { margin: 4px 0 12px; }
+  .counts { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+  .pill { padding: 2px 8px; border-radius: 999px; font-weight: 600; font-size: 11px; }
+  .error { background: #fee4e2; color: #b42318; }
+  .warning { background: #fef0c7; color: #b54708; }
+  .info { background: #eaecf0; color: #344054; }
+  .ok { background: #d1fadf; color: #027a48; }
+  h2 { font-size: 12px; margin: 16px 0 6px; display: flex; justify-content: space-between; gap: 8px; }
+  h2 span { font-weight: 400; color: var(--figma-color-text-secondary, #6b7280); }
+  .finding { border: 1px solid var(--figma-color-border, #e5e7eb); border-radius: 8px; padding: 8px 10px; margin-bottom: 6px; cursor: pointer; }
+  .finding:hover { border-color: var(--figma-color-border-brand, #7a5af8); }
+  .finding .top { display: flex; gap: 6px; align-items: center; margin-bottom: 4px; flex-wrap: wrap; }
+  .rule { font-size: 11px; color: var(--figma-color-text-secondary, #6b7280); }
+  details { margin-top: 14px; color: var(--figma-color-text-secondary, #6b7280); }
+  details p { margin: 6px 0; }
+  .muted { color: var(--figma-color-text-secondary, #6b7280); }
+</style>
+
+<header>
+  <h1>Novatr Playbook Linter</h1>
+  <div class="row">
+    <button class="primary" id="page">Check this page</button>
+    <button id="selection">Check selected slides</button>
+  </div>
+</header>
+<main id="out">
+  <p class="muted">Checks session deck slides (1920 × 1080 frames) against the Novatr Brain rules. It only reads the file; it changes nothing.</p>
+</main>
+
+<script>
+  var out = document.getElementById('out');
+  var LABEL = { error: 'Must fix', warning: 'Check by hand', info: 'Note' };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function send(msg) { parent.postMessage({ pluginMessage: msg }, '*'); }
+  function busy(on) { document.getElementById('page').disabled = on; document.getElementById('selection').disabled = on; }
+
+  document.getElementById('page').onclick = function () { busy(true); out.innerHTML = '<p class="muted">Checking…</p>'; send({ type: 'run', scope: 'page' }); };
+  document.getElementById('selection').onclick = function () { busy(true); out.innerHTML = '<p class="muted">Checking…</p>'; send({ type: 'run', scope: 'selection' }); };
+
+  function render(r) {
+    var counts = { error: 0, warning: 0, info: 0 };
+    r.findings.forEach(function (f) { counts[f.level]++; });
+    var html = '<div class="summary"><b>' + r.slides.length + ' slide' + (r.slides.length === 1 ? '' : 's') + ' checked</b> on “' + esc(r.page) + '”' +
+      (r.scope === 'selection' ? ' (selection)' : '') + '.';
+    if (!r.slides.length) html += '<p>No 1920 × 1080 frames found' + (r.scope === 'selection' ? ' in the selection. Select one or more slide frames first.' : ' on this page.') + '</p>';
+    html += '<div class="counts">';
+    if (r.slides.length && !r.findings.length) html += '<span class="pill ok">Nothing found by these checks</span>';
+    ['error', 'warning', 'info'].forEach(function (l) { if (counts[l]) html += '<span class="pill ' + l + '">' + counts[l] + ' ' + LABEL[l].toLowerCase() + '</span>'; });
+    html += '</div></div>';
+
+    var bySlide = {};
+    r.findings.forEach(function (f) { (bySlide[f.slideId] = bySlide[f.slideId] || []).push(f); });
+    r.slides.forEach(function (s) {
+      var list = bySlide[s.id]; if (!list) return;
+      html += '<h2>' + esc(s.name) + '<span>' + (s.template ? esc(s.template) : 'template not recognised') + '</span></h2>';
+      list.sort(function (a, b) { return ['error', 'warning', 'info'].indexOf(a.level) - ['error', 'warning', 'info'].indexOf(b.level); });
+      list.forEach(function (f) {
+        html += '<div class="finding" data-node="' + esc(f.nodeId) + '" title="Click to show this layer"><div class="top"><span class="pill ' + f.level + '">' + LABEL[f.level] + '</span>' +
+          '<span class="rule">' + esc(f.rules.join(', ')) + '</span></div>' + esc(f.message) + '</div>';
+      });
+    });
+
+    var unknown = r.slides.filter(function (s) { return !s.template; }).length;
+    html += '<details><summary>What was checked</summary>';
+    r.checks.forEach(function (c) {
+      html += '<p><b>' + esc(c.title) + '</b> (' + esc(c.rules.join(', ')) + ')</p>';
+      c.rules.forEach(function (id) { html += '<p>' + esc(id) + ': ' + esc(r.rules[id].statement) + '<br><span class="rule">Source: ' + esc(r.rules[id].source) + '</span></p>'; });
+    });
+    if (unknown) html += '<p>' + unknown + ' slide' + (unknown === 1 ? '' : 's') + ' could not be matched to a template (no template code such as “T08” in the component or frame name). Template-specific checks were skipped there.</p>';
+    if (r.skipped) html += '<p>' + r.skipped + ' frame' + (r.skipped === 1 ? ' was' : 's were') + ' skipped because ' + (r.skipped === 1 ? 'it is' : 'they are') + ' not 1920 × 1080.</p>';
+    html += '<p>This version has three checks. Everything else in the playbook still needs a person.</p><p class="rule">' + esc(r.builtFrom) + '</p></details>';
+    out.innerHTML = html;
+    Array.prototype.forEach.call(out.querySelectorAll('.finding'), function (el) { el.onclick = function () { send({ type: 'focus', nodeId: el.getAttribute('data-node') }); }; });
+  }
+
+  onmessage = function (e) {
+    var m = e.data.pluginMessage; if (!m) return;
+    if (m.type === 'progress') out.innerHTML = '<p class="muted">Reading slide ' + m.done + ' of ' + m.total + '…</p>';
+    if (m.type === 'result') { busy(false); render(m); }
+    if (m.type === 'error') { busy(false); out.innerHTML = '<p><span class="pill error">Problem</span> ' + esc(m.message) + '</p>'; }
+  };
+</script>

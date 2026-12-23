@@ -29,7 +29,7 @@
       "playbook": "session-decks",
       "title": "Session deck playbook (Learning Design Playbook)",
       "figma_source": "https://www.figma.com/design/HsY3BURFNTqquTrWf8TBQJ/Learning-Design-Playbook",
-      "rule_count": 180
+      "rule_count": 182
     },
     {
       "playbook": "video",
@@ -157,7 +157,7 @@
         "5": "312:1191"
       },
       "see_rules": [
-        "SD-010",
+        "SD-181",
         "SD-011",
         "SD-013",
         "SD-014",
@@ -524,7 +524,7 @@
       ],
       "draft2_node": "312:1317",
       "see_rules": [
-        "SD-012",
+        "SD-182",
         "SD-013"
       ],
       "playbook": "session-decks"
@@ -3337,19 +3337,19 @@
       "id": "SD-001",
       "area": "session-decks",
       "statement": "No student activity slides.",
-      "check": "automatic",
+      "check": "person",
       "values": {},
       "tags": [
         "banned-slides"
       ],
       "source": {
-        "type": "handoff",
-        "ref": "Handoff and PRD, 2026-12-23 (starter rule)",
+        "type": "decision",
+        "ref": "Vignesh Pillai, 2026-12-23 (answers to the open questions)",
         "figma_node": null,
-        "verified": false
+        "verified": true
       },
       "status": "active",
-      "notes": "NOT FOUND in the Figma playbook. The playbook does contain T33 Match the following, T34 Quiz instructions and participation kickers (Discuss, Recall, Think). Vignesh to confirm what counts as a student activity slide.",
+      "notes": "Confirmed by Vignesh on 2026-12-23: activities are designed separately now, so they are not part of the session deck. Not in the Figma playbook. Still not defined: which slides count as an activity slide (the playbook has T33 Match the following and T34 Quiz instructions), so a person has to judge.",
       "playbook": "session-decks"
     },
     {
@@ -3366,13 +3366,13 @@
         "banned-slides"
       ],
       "source": {
-        "type": "handoff",
-        "ref": "Handoff and PRD, 2026-12-23 (starter rule)",
+        "type": "decision",
+        "ref": "Vignesh Pillai, 2026-12-23 (answers to the open questions)",
         "figma_node": null,
-        "verified": false
+        "verified": true
       },
       "status": "active",
-      "notes": "NOT FOUND in the Figma playbook, and possibly in conflict with it: T20 Topic summary \"ends every topic\" (P064, see SD-103) and the teaching loop ends each topic with a topic summary (P094). T35 \"Let's summarise the session\" is the closing slide. Vignesh to decide.",
+      "notes": "Vignesh on 2026-12-23: \"Summarise slide should be there in the end.\" Read as: the summary slide comes at the end, not between topics. Not in the Figma playbook. STILL OPEN: the playbook says T20 Topic summary \"ends every topic\" (SD-103, P064, P094); whether T20 stays is not settled.",
       "playbook": "session-decks"
     },
     {
@@ -3386,13 +3386,13 @@
         "draft"
       ],
       "source": {
-        "type": "handoff",
-        "ref": "Handoff and PRD, 2026-12-23 (starter rule)",
+        "type": "decision",
+        "ref": "Vignesh Pillai, 2026-12-23 (answers to the open questions)",
         "figma_node": null,
-        "verified": false
+        "verified": true
       },
       "status": "active",
-      "notes": "NOT FOUND in the Figma playbook. Closest rule: SD-010 (use the number of topics in the draft).",
+      "notes": "Confirmed by Vignesh on 2026-12-23: no topics other than those in the draft. Not in the Figma playbook.",
       "playbook": "session-decks"
     },
     {
@@ -3425,13 +3425,13 @@
         "draft"
       ],
       "source": {
-        "type": "handoff",
-        "ref": "Handoff and PRD, 2026-12-23 (starter rule)",
+        "type": "decision",
+        "ref": "Vignesh Pillai, 2026-12-23 (answers to the open questions)",
         "figma_node": null,
-        "verified": false
+        "verified": true
       },
       "status": "active",
-      "notes": "NOT FOUND in the Figma playbook.",
+      "notes": "Confirmed by Vignesh on 2026-12-23: image order follows the draft. Not in the Figma playbook.",
       "playbook": "session-decks"
     },
     {
@@ -3445,13 +3445,13 @@
         "draft"
       ],
       "source": {
-        "type": "handoff",
-        "ref": "Handoff and PRD, 2026-12-23 (starter rule)",
+        "type": "decision",
+        "ref": "Vignesh Pillai, 2026-12-23 (answers to the open questions)",
         "figma_node": null,
-        "verified": false
+        "verified": true
       },
       "status": "active",
-      "notes": "NOT FOUND in the Figma playbook. The playbook has no \"demo slide\" term; the closest is T13 \"Let's head to Revit\".",
+      "notes": "Confirmed by Vignesh on 2026-12-23: demo slide placement follows the draft. Not in the Figma playbook; it has no \"demo slide\" term (the closest is T13 \"Let's head to Revit\").",
       "playbook": "session-decks"
     },
     {
@@ -3579,8 +3579,9 @@
         "figma_node": "312:3766",
         "verified": true
       },
-      "status": "active",
+      "status": "superseded",
       "notes": "CONFLICT inside the playbook: Draft 2 changed only P051 and P093. Other pages still say five topics: P092 (\"five topics per session\"), P094, P120 QA checklist (\"Exactly five topics\"), P079 and P139. Vignesh to confirm these pages should be updated.",
+      "superseded_by": "SD-181",
       "playbook": "session-decks"
     },
     {
@@ -3670,8 +3671,9 @@
         "figma_node": "312:6995",
         "verified": true
       },
-      "status": "active",
+      "status": "superseded",
       "notes": "The handoff says T40 follows the agenda rule for 4 and 3 topics too (4 topics: row 3; 3 topics: row 2). Figma has only a five-row T40, so the 4-topic and 3-topic cases are NOT in Figma. Vignesh to confirm.",
+      "superseded_by": "SD-182",
       "playbook": "session-decks"
     },
     {
@@ -3934,13 +3936,13 @@
         "banned-slides"
       ],
       "source": {
-        "type": "handoff",
-        "ref": "Handoff and PRD, 2026-12-23 (starter rule)",
+        "type": "decision",
+        "ref": "Vignesh Pillai, 2026-12-23 (answers to the open questions)",
         "figma_node": null,
-        "verified": false
+        "verified": true
       },
       "status": "active",
-      "notes": "NOT FOUND in either playbook page (old or Draft 2). Split out of SD-018.",
+      "notes": "Confirmed by Vignesh on 2026-12-23: \"Put all your questions in the chat box\" is not used anymore. Not in the Figma playbook.",
       "playbook": "session-decks"
     },
     {
@@ -8164,7 +8166,7 @@
         "verified": true
       },
       "status": "active",
-      "notes": "The regex is my reading of the pattern, added for the linter. The playbook lists only BIM prefixes; the handoff mentions ETABS decks named like ACP_M01_LV01_07, so other course prefixes exist that are not in the playbook. Vignesh to supply the full prefix list.",
+      "notes": "The regex is my reading of the pattern, added for the linter. The playbook lists only BIM prefixes; the handoff mentions ETABS decks named like ACP_M01_LV01_07, so other course prefixes exist that are not in the playbook. Vignesh to supply the full prefix list. Vignesh on 2026-12-23: the prefix naming has not been properly established yet. Do not check prefixes automatically until it is.",
       "playbook": "session-decks"
     },
     {
@@ -8368,6 +8370,93 @@
         "verified": true
       },
       "status": "active",
+      "playbook": "session-decks"
+    },
+    {
+      "id": "SD-181",
+      "area": "session-decks",
+      "statement": "A session has five topics. The agenda slide (T08) also has 4-topic and 3-topic versions because some older sessions have 3 or 4 topics. Use the version that matches the number of topics in the draft.",
+      "check": "automatic",
+      "values": {
+        "template": "T08",
+        "standard_topic_count": 5,
+        "allowed_topic_counts": [
+          5,
+          4,
+          3
+        ],
+        "template_nodes": {
+          "3": "312:1276",
+          "4": "312:1234",
+          "5": "312:1191"
+        }
+      },
+      "tags": [
+        "agenda",
+        "T08"
+      ],
+      "source": {
+        "type": "decision",
+        "ref": "Vignesh Pillai, 2026-12-23 (answers to the open questions)",
+        "figma_node": null,
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Replaces SD-010, which said there is no fixed 5-topic rule. Vignesh on 2026-12-23: \"It should be 5, but some of the older sessions have 3/4/5, that's why we kept it.\" The 4-topic and 3-topic versions are in Figma (Draft 2, P051). Other playbook pages that say \"five topics\" (P092, P094, P120, P079, P139) are therefore right for new sessions.",
+      "playbook": "session-decks"
+    },
+    {
+      "id": "SD-182",
+      "area": "session-decks",
+      "statement": "The last session recap slide (T40) uses the same grid as the agenda and adapts to the number of topics in the last session. The row level with the session card (y 664) gets the straight arrow: 5 topics: row 4. 4 topics: row 3. 3 topics: row 2.",
+      "check": "automatic",
+      "values": {
+        "template": "T40",
+        "straight_arrow_row_by_topic_count": {
+          "3": 2,
+          "4": 3,
+          "5": 4
+        },
+        "straight_arrow": {
+          "x_from": 508,
+          "x_to": 1021,
+          "y": 664
+        },
+        "row_y_by_topic_count": {
+          "3": [
+            480.5,
+            613.5,
+            746.5
+          ],
+          "4": [
+            347.5,
+            480.5,
+            613.5,
+            746.5
+          ],
+          "5": [
+            214.5,
+            347.5,
+            480.5,
+            613.5,
+            746.5
+          ]
+        },
+        "template_node": "312:1317"
+      },
+      "tags": [
+        "recap",
+        "T40",
+        "arrows"
+      ],
+      "source": {
+        "type": "decision",
+        "ref": "Vignesh Pillai, 2026-12-23 (answers to the open questions)",
+        "figma_node": null,
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Replaces SD-012. Vignesh on 2026-12-23, on T40 with 4 or 3 topics: \"It has to adapt accordingly.\" Figma has only the five-row T40 (312:1317). The row positions for 4 and 3 topics are taken from the agenda (SD-011), because T40 uses the same grid; they are not drawn in Figma for T40.",
       "playbook": "session-decks"
     },
     {

@@ -9,7 +9,7 @@ Rules for live-session slide decks.
 
 ## Where things stand
 
-- 180 rules. 173 come straight from Figma and point to the playbook page they were read from.
+- 182 rules (SD-010 and SD-012 are superseded by SD-181 and SD-182). Of the first 180: 173 come straight from Figma and point to the playbook page they were read from.
 - 7 starter rules from the handoff were **not found in Figma**. They are kept, marked unverified, until Vignesh decides: SD-001, SD-002, SD-003, SD-004, SD-005, SD-006, SD-021.
 - Exact layer positions for every template are not copied into this repo; they live in the Figma components listed in `templates.json`.
 - Read Assets (playbook Section 08) and the Video kit (P140) are not extracted here. They belong to milestone 3.
@@ -20,14 +20,14 @@ Eleven pages differ: P046 T03 (three house rules, no "Keep your mobile handy"), 
 
 ## Open questions for Vignesh
 
-1. Is Draft 2 (26 Nov) the approved version? This extraction treats it as current.
-2. Topic count: Draft 2 says 5, 4 or 3 topics, but P092, P094, P120, P079 and P139 still say five. (SD-010)
-3. Starter rules not found in Figma: no student activity slides (SD-001), no "Let's summarise what we learned" slides between topics (SD-002, possibly in conflict with T20 Topic summary), no extra topics (SD-003), image order (SD-005), demo slides (SD-006), "Put all your questions in the chat box" (SD-021).
-4. T40 with 4 or 3 topics: Figma has only a five-row T40. (SD-012)
+1. ~~Is Draft 2 (26 Nov) the approved version?~~ **Answered 2026-12-23: yes.**
+2. ~~Topic count.~~ **Answered 2026-12-23:** five is the standard; 4 and 3 exist for older sessions (SD-181 replaces SD-010).
+3. **Mostly answered 2026-12-23** (SD-001, SD-003, SD-005, SD-006, SD-021 confirmed; they are still not written in the Figma playbook). Still open: does T20 Topic summary, which "ends every topic", stay, given that the summary slide should come at the end (SD-002)? And which slides count as activity slides? Original question: Starter rules not found in Figma: no student activity slides (SD-001), no "Let's summarise what we learned" slides between topics (SD-002, possibly in conflict with T20 Topic summary), no extra topics (SD-003), image order (SD-005), demo slides (SD-006), "Put all your questions in the chat box" (SD-021).
+4. ~~T40 with 4 or 3 topics.~~ **Answered 2026-12-23:** it adapts like the agenda (SD-182 replaces SD-012). Figma still has only the five-row version.
 5. T41 Last session pointer overlaps with the new T07 version B. Is T41 still used?
 6. Mentor photo card radius: 16 (P047) or 32 (P100)?
 7. T01 readability line: rule says 48 px+, layer table says 24.
-8. Frame name prefixes: the playbook lists only BIMA, BIMM, BIMC, BIM. ETABS decks use others (for example ACP). Full list needed.
+8. Frame name prefixes. **Answered 2026-12-23:** the naming is not properly established yet, so prefixes are not checked.
 9. Version label: cover says v1.0, footers say v1.0 or v1.1, changelog goes to 1.2.
 10. Open decisions listed in the playbook itself (P147): CIVIL palette and dark glows; contrast fixes on P144; marketing vs session video typefaces; Catways as a shared team font; the Question corner kicker icon.
 
@@ -44,9 +44,9 @@ Eleven pages differ: P046 T03 (three house rules, no "Keep your mobile handy"), 
 | SD-007 | Session templates are coded T01 to T46. Expressive layouts are coded K01 to K05. | automatic | P002 |
 | SD-008 | Statement slides (T11 dark, T12 light): the text box is fixed at 1400 × 980 at x 260, y 50, aligned centre horizontally and middle vertically. Long statements wrap to the next line and stay centred both ways. | automatic | P054 |
 | SD-009 | The session introduction (T39) hero image is always 860 × 980, at x 1010, y 50. | automatic | P083 |
-| SD-010 | The agenda slide (T08) has 5-topic, 4-topic and 3-topic versions. Use the version that matches the number of topics in the draft. There is no fixed 5-topic rule. | automatic | P051 |
+| SD-010 (superseded by SD-181) | The agenda slide (T08) has 5-topic, 4-topic and 3-topic versions. Use the version that matches the number of topics in the draft. There is no fixed 5-topic rule. | automatic | P051 |
 | SD-011 | On the agenda slide (T08), the topic row level with the session card (y 664) always gets one straight arrow. 5 topics: row 4 is straight (three above, one below). 4 topics: row 3 (two above, one below). 3 topics: row 2 (one above, one below). | automatic | P051 |
-| SD-012 | The last session recap slide (T40) uses the same grid as the agenda. Row 4, level with the session card, gets the straight arrow. | automatic | P084 |
+| SD-012 (superseded by SD-182) | The last session recap slide (T40) uses the same grid as the agenda. Row 4, level with the session card, gets the straight arrow. | automatic | P084 |
 | SD-013 | Agenda arrows are dashed lines with arrowheads: 3 px, dash 12-10, Gray 300, radius 24 at the elbows. Every branch starts on the straight line. | automatic | P021 |
 | SD-014 | Agenda topic boxes (Session Topics, Default state) use the light track-colour tint: accent 100. | automatic | P051 |
 | SD-015 | The agenda uses the topic names exactly as in the draft. One line each: rewrite, do not shrink. | needs the draft file | P051 |
@@ -215,3 +215,5 @@ Eleven pages differ: P046 T03 (three house rules, no "Keep your mobile handy"), 
 | SD-178 | Contrast targets (WCAG 2): 4.5:1 for body text; 3:1 for large text (≥ 24 px bold or ≥ 32 px regular: kickers, pills, titles). | automatic | P144 |
 | SD-179 | Never use colour alone to carry meaning: completed / current / upcoming rows also change icon; correct / wrong answers also say "Correct" / "Not quite". Never show green vs red as the only difference. | needs a person | P145 |
 | SD-180 | Motion: builds are slide-by-slide; no animated transitions beyond Google Slides "dissolve"; no flashing GIFs (T01 GIFs ≤ 3 flashes per second). | needs a person | P145 |
+| SD-181 | A session has five topics. The agenda slide (T08) also has 4-topic and 3-topic versions because some older sessions have 3 or 4 topics. Use the version that matches the number of topics in the draft. | automatic | Decision 2026-12-23 |
+| SD-182 | The last session recap slide (T40) uses the same grid as the agenda and adapts to the number of topics in the last session. The row level with the session card (y 664) gets the straight arrow: 5 topics: row 4. 4 topics: row 3. 3 topics: row 2. | automatic | Decision 2026-12-23 |

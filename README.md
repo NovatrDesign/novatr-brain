@@ -16,7 +16,7 @@ Owner: Vignesh Pillai, Head of Learning Design.
 | `glossary/` | Team terms. |
 | `handoffs/` | Template for handoffs between chats. |
 | `skills/` | Claude skill files: which parts of the Brain to load for which task. Start with `skills/README.md`. |
-| `linter/` | The Playbook Linter, a Figma plugin. (Part B.) |
+| `linter/` | The Playbook Linter, a Figma plugin that checks a deck against the rules. Install steps in `linter/README.md`. |
 | `scripts/` | The script that builds `rules/rules.json`, and the rule finder (`npm run find`). |
 
 ## Rule format
@@ -43,7 +43,7 @@ Every rule in `playbooks/<name>/rules.json` looks like this:
 | `statement` | The rule in plain words. |
 | `check` | How it is checked: `automatic` (a tool can check it), `person` (needs a person), `draft-file` (needs the draft deck to compare against). |
 | `values` | The numbers and colours a tool needs. `{}` if none. `null` inside means "not known yet". |
-| `source` | Where the rule comes from. `type` is `figma`, `decision` or `handoff`. `ref` is the link or date. `figma_node` is the Figma node. `verified` is `true` only once the rule has been checked against the Figma playbook. |
+| `source` | Where the rule comes from. `type` is `figma`, `decision` or `handoff`. `ref` is the link or date. `figma_node` is the Figma node. `verified` is `true` once the rule has been checked against the Figma playbook or, for a `decision`, confirmed by Vignesh. |
 | `status` | `active` or `superseded`. A superseded rule stays in the file and names its replacement in `superseded_by`. |
 | `tags` (optional) | Words to find rules by, such as `agenda` or `T08`. |
 | `notes` (optional) | Anything still open about the rule. |

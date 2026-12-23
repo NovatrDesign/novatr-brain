@@ -12,7 +12,7 @@ Session decks are 1920 × 1080 slides built in Figma and synced to Google Slides
 | Need | Open |
 | --- | --- |
 | Short summary and the open questions | `playbooks/session-decks/README.md` |
-| All rules (180, ids SD-001 to SD-180) | `playbooks/session-decks/rules.json` |
+| All rules (ids SD-001 to SD-182; two are superseded) | `playbooks/session-decks/rules.json` |
 | Template catalogue: code, name, when to use, capacity, Figma nodes, related rules | `playbooks/session-decks/templates.json` |
 | Colours, fonts, type scale, grid, radius as values | `brand/learning-content/tokens.json` |
 | Images on slides | the `image-rules` skill |
@@ -39,8 +39,8 @@ Useful tags: `templates`, `components`, `colour`, `images`, `agenda`, `progress`
 
 ## Things people get wrong
 
-- The agenda (T08) has 5, 4 and 3-topic versions. There is no fixed five-topic rule (SD-010, SD-011).
-- "Draft 2 (26 Nov)" is treated as the current playbook page. Whether it is approved is an open question in the README.
+- A session has five topics. The agenda (T08) also has 4 and 3-topic versions for older sessions (SD-181, SD-011).
+- "Draft 2 (26 Nov)" is the approved playbook page (confirmed 2026-12-23).
 - Rules about image order, demo placement and exact topic names need the draft file (`"check": "draft-file"`). They cannot be checked from the deck alone.
 
 ## Ground rules (always)

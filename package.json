@@ -6,6 +6,8 @@
   "scripts": {
     "build:rules": "node scripts/build-rules.mjs",
     "check:rules": "node scripts/build-rules.mjs --check",
-    "find": "node scripts/find-rules.mjs"
+    "find": "node scripts/find-rules.mjs",
+    "build:linter": "node linter/build.mjs",
+    "test:linter": "node linter/test/run.mjs"
   }
 }
