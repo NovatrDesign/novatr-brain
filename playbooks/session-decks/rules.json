@@ -1,0 +1,437 @@
+{
+  "playbook": "session-decks",
+  "title": "Session deck playbook (Learning Design Playbook)",
+  "figma_source": "https://www.figma.com/design/ECqp7tFFYKMZfflt6WjmYs/Learning-Design-Repo",
+  "rules": [
+    {
+      "id": "SD-001",
+      "area": "session-decks",
+      "statement": "No student activity slides.",
+      "check": "automatic",
+      "values": {},
+      "tags": [
+        "banned-slides"
+      ],
+      "source": {
+        "type": "handoff",
+        "ref": "Handoff and PRD, 2026-12-23 (starter rule)",
+        "figma_node": null,
+        "verified": false
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-002",
+      "area": "session-decks",
+      "statement": "No \"Let's summarise what we learned\" slides between topics.",
+      "check": "automatic",
+      "values": {
+        "banned_text": [
+          "Let's summarise what we learned"
+        ]
+      },
+      "tags": [
+        "banned-slides"
+      ],
+      "source": {
+        "type": "handoff",
+        "ref": "Handoff and PRD, 2026-12-23 (starter rule)",
+        "figma_node": null,
+        "verified": false
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-003",
+      "area": "session-decks",
+      "statement": "No extra topics are added beyond what the draft has.",
+      "check": "draft-file",
+      "values": {},
+      "tags": [
+        "banned-slides",
+        "draft"
+      ],
+      "source": {
+        "type": "handoff",
+        "ref": "Handoff and PRD, 2026-12-23 (starter rule)",
+        "figma_node": null,
+        "verified": false
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-004",
+      "area": "session-decks",
+      "statement": "No text overlapping shapes.",
+      "check": "automatic",
+      "values": {},
+      "tags": [
+        "layout"
+      ],
+      "source": {
+        "type": "handoff",
+        "ref": "Handoff and PRD, 2026-12-23 (starter rule)",
+        "figma_node": null,
+        "verified": false
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-005",
+      "area": "session-decks",
+      "statement": "Image order must never change from the draft.",
+      "check": "draft-file",
+      "values": {},
+      "tags": [
+        "images",
+        "draft"
+      ],
+      "source": {
+        "type": "handoff",
+        "ref": "Handoff and PRD, 2026-12-23 (starter rule)",
+        "figma_node": null,
+        "verified": false
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-006",
+      "area": "session-decks",
+      "statement": "Demo slides stay where the draft has them and are never skipped.",
+      "check": "draft-file",
+      "values": {},
+      "tags": [
+        "demo",
+        "draft"
+      ],
+      "source": {
+        "type": "handoff",
+        "ref": "Handoff and PRD, 2026-12-23 (starter rule)",
+        "figma_node": null,
+        "verified": false
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-007",
+      "area": "session-decks",
+      "statement": "Templates are coded T01 to T46.",
+      "check": "automatic",
+      "values": {
+        "first": "T01",
+        "last": "T46"
+      },
+      "tags": [
+        "templates"
+      ],
+      "source": {
+        "type": "handoff",
+        "ref": "Handoff and PRD, 2026-12-23 (starter rule)",
+        "figma_node": null,
+        "verified": false
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-008",
+      "area": "session-decks",
+      "statement": "Statement slides (T11 dark, T12 light): text is centred both ways (horizontally and vertically) and has a fixed maximum width.",
+      "check": "automatic",
+      "values": {
+        "templates": {
+          "T11": "dark",
+          "T12": "light"
+        },
+        "align_horizontal": "center",
+        "align_vertical": "center",
+        "max_width_px": null
+      },
+      "tags": [
+        "statement",
+        "T11",
+        "T12"
+      ],
+      "source": {
+        "type": "handoff",
+        "ref": "Handoff and PRD, 2026-12-23 (starter rule)",
+        "figma_node": null,
+        "verified": false
+      },
+      "status": "active",
+      "notes": "The maximum width value is not in the handoff. To be read from Figma in milestone 2."
+    },
+    {
+      "id": "SD-009",
+      "area": "session-decks",
+      "statement": "The session introduction image is always 860 × 980.",
+      "check": "automatic",
+      "values": {
+        "width_px": 860,
+        "height_px": 980
+      },
+      "tags": [
+        "images",
+        "session-introduction"
+      ],
+      "source": {
+        "type": "handoff",
+        "ref": "Handoff and PRD, 2026-12-23 (starter rule)",
+        "figma_node": null,
+        "verified": false
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-010",
+      "area": "session-decks",
+      "statement": "The agenda slide (T08) has 3-topic, 4-topic and 5-topic versions.",
+      "check": "automatic",
+      "values": {
+        "template": "T08",
+        "topic_counts": [
+          3,
+          4,
+          5
+        ]
+      },
+      "tags": [
+        "agenda",
+        "T08"
+      ],
+      "source": {
+        "type": "handoff",
+        "ref": "Handoff and PRD, 2026-12-23 (starter rule)",
+        "figma_node": null,
+        "verified": false
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-011",
+      "area": "session-decks",
+      "statement": "On the agenda slide (T08), one arrow is always straight: with 5 topics it is at the 4th box; with 4 topics, the 3rd box; with 3 topics, the 2nd box.",
+      "check": "automatic",
+      "values": {
+        "template": "T08",
+        "straight_arrow_box_by_topic_count": {
+          "3": 2,
+          "4": 3,
+          "5": 4
+        }
+      },
+      "tags": [
+        "agenda",
+        "T08",
+        "arrows"
+      ],
+      "source": {
+        "type": "handoff",
+        "ref": "Handoff and PRD, 2026-12-23 (starter rule)",
+        "figma_node": null,
+        "verified": false
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-012",
+      "area": "session-decks",
+      "statement": "The last session recap slide (T40) follows the same straight-arrow rule as the agenda: 5 topics, the 4th box; 4 topics, the 3rd; 3 topics, the 2nd.",
+      "check": "automatic",
+      "values": {
+        "template": "T40",
+        "straight_arrow_box_by_topic_count": {
+          "3": 2,
+          "4": 3,
+          "5": 4
+        }
+      },
+      "tags": [
+        "recap",
+        "T40",
+        "arrows"
+      ],
+      "source": {
+        "type": "handoff",
+        "ref": "Handoff and PRD, 2026-12-23 (starter rule)",
+        "figma_node": null,
+        "verified": false
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-013",
+      "area": "session-decks",
+      "statement": "Agenda arrows are dashed lines with arrowheads. Branches start on the straight line. Corners are smoothed.",
+      "check": "person",
+      "values": {
+        "line_style": "dashed",
+        "arrowheads": true,
+        "corners": "smoothed"
+      },
+      "tags": [
+        "agenda",
+        "T08",
+        "arrows"
+      ],
+      "source": {
+        "type": "handoff",
+        "ref": "Handoff and PRD, 2026-12-23 (starter rule)",
+        "figma_node": null,
+        "verified": false
+      },
+      "status": "active",
+      "notes": "Corner radius and dash values are not in the handoff. To be read from Figma in milestone 2."
+    },
+    {
+      "id": "SD-014",
+      "area": "session-decks",
+      "statement": "Agenda topic boxes use the light course-colour tint.",
+      "check": "automatic",
+      "values": {
+        "fill": "light course-colour tint",
+        "hex_by_course": null
+      },
+      "tags": [
+        "agenda",
+        "T08",
+        "colour"
+      ],
+      "source": {
+        "type": "handoff",
+        "ref": "Handoff and PRD, 2026-12-23 (starter rule)",
+        "figma_node": null,
+        "verified": false
+      },
+      "status": "active",
+      "notes": "Tint colours per course are not in the handoff. To be read from Figma in milestone 2."
+    },
+    {
+      "id": "SD-015",
+      "area": "session-decks",
+      "statement": "The agenda uses the draft's exact session names.",
+      "check": "draft-file",
+      "values": {},
+      "tags": [
+        "agenda",
+        "T08",
+        "draft"
+      ],
+      "source": {
+        "type": "handoff",
+        "ref": "Handoff and PRD, 2026-12-23 (starter rule)",
+        "figma_node": null,
+        "verified": false
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-016",
+      "area": "session-decks",
+      "statement": "Session cards have three colour states: active is purple, default is grey, completed is green.",
+      "check": "automatic",
+      "values": {
+        "active": {
+          "name": "purple",
+          "hex": null
+        },
+        "default": {
+          "name": "grey",
+          "hex": null
+        },
+        "completed": {
+          "name": "green",
+          "hex": null
+        }
+      },
+      "tags": [
+        "session-cards",
+        "colour"
+      ],
+      "source": {
+        "type": "handoff",
+        "ref": "Handoff and PRD, 2026-12-23 (starter rule)",
+        "figma_node": null,
+        "verified": false
+      },
+      "status": "active",
+      "notes": "Exact colour values are not in the handoff. To be read from Figma in milestone 2."
+    },
+    {
+      "id": "SD-017",
+      "area": "session-decks",
+      "statement": "Progress slides place topic boxes at the same positions as the agenda boxes.",
+      "check": "automatic",
+      "values": {},
+      "tags": [
+        "progress",
+        "agenda"
+      ],
+      "source": {
+        "type": "handoff",
+        "ref": "Handoff and PRD, 2026-12-23 (starter rule)",
+        "figma_node": null,
+        "verified": false
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-018",
+      "area": "session-decks",
+      "statement": "Starter slides do not include \"Keep your mobile handy\" or \"Put all your questions in the chat box\".",
+      "check": "automatic",
+      "values": {
+        "banned_text": [
+          "Keep your mobile handy",
+          "Put all your questions in the chat box"
+        ]
+      },
+      "tags": [
+        "starter",
+        "banned-slides"
+      ],
+      "source": {
+        "type": "handoff",
+        "ref": "Handoff and PRD, 2026-12-23 (starter rule)",
+        "figma_node": null,
+        "verified": false
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-019",
+      "area": "session-decks",
+      "statement": "Screenshot borders are 3 px.",
+      "check": "automatic",
+      "values": {
+        "border_px": 3
+      },
+      "tags": [
+        "screenshots"
+      ],
+      "source": {
+        "type": "handoff",
+        "ref": "Handoff and PRD, 2026-12-23 (starter rule)",
+        "figma_node": null,
+        "verified": false
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-020",
+      "area": "session-decks",
+      "statement": "The latest Figma version is the only source of truth. Edits happen in Figma, never in Google Slides.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "process"
+      ],
+      "source": {
+        "type": "handoff",
+        "ref": "Handoff and PRD, 2026-12-23 (starter rule)",
+        "figma_node": null,
+        "verified": false
+      },
+      "status": "active"
+    }
+  ]
+}

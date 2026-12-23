@@ -1,0 +1,66 @@
+{
+  "playbook": "motion",
+  "title": "Motion rules",
+  "figma_source": null,
+  "source_note": "Rules come from the handoff of 2026-12-23. To be extracted in milestone 4.",
+  "rules": [
+    {
+      "id": "MO-001",
+      "area": "motion",
+      "statement": "YouTube delivery is 4K at 25 fps.",
+      "check": "automatic",
+      "values": {
+        "resolution": "4K",
+        "fps": 25
+      },
+      "tags": [
+        "youtube",
+        "delivery"
+      ],
+      "source": {
+        "type": "handoff",
+        "ref": "Handoff and PRD, 2026-12-23 (starter rule)",
+        "figma_node": null,
+        "verified": false
+      },
+      "status": "active"
+    },
+    {
+      "id": "MO-002",
+      "area": "motion",
+      "statement": "After Effects files keep every element as its own shape layer.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "after-effects"
+      ],
+      "source": {
+        "type": "handoff",
+        "ref": "Handoff and PRD, 2026-12-23 (starter rule)",
+        "figma_node": null,
+        "verified": false
+      },
+      "status": "active"
+    },
+    {
+      "id": "MO-003",
+      "area": "motion",
+      "statement": "Product animations use no shadows and do not rely on blur.",
+      "check": "person",
+      "values": {
+        "shadows": false,
+        "blur": false
+      },
+      "tags": [
+        "product-animation"
+      ],
+      "source": {
+        "type": "handoff",
+        "ref": "Handoff and PRD, 2026-12-23 (starter rule)",
+        "figma_node": null,
+        "verified": false
+      },
+      "status": "active"
+    }
+  ]
+}

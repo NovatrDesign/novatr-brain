@@ -1,0 +1,147 @@
+{
+  "playbook": "novatr-for-work",
+  "title": "Novatr for Work design rules",
+  "figma_source": null,
+  "source_note": "No Figma source link given yet. Rules come from the handoff of 2026-12-23. To be extracted in milestone 4.",
+  "rules": [
+    {
+      "id": "NFW-001",
+      "area": "novatr-for-work",
+      "statement": "Use only two fonts: Figtree, and Marjorie as the italic accent.",
+      "check": "automatic",
+      "values": {
+        "fonts": [
+          "Figtree",
+          "Marjorie"
+        ],
+        "accent_font": "Marjorie",
+        "accent_style": "italic"
+      },
+      "tags": [
+        "fonts"
+      ],
+      "source": {
+        "type": "handoff",
+        "ref": "Handoff and PRD, 2026-12-23 (starter rule)",
+        "figma_node": null,
+        "verified": false
+      },
+      "status": "active"
+    },
+    {
+      "id": "NFW-002",
+      "area": "novatr-for-work",
+      "statement": "Figtree letter spacing is between −2% and −4%.",
+      "check": "automatic",
+      "values": {
+        "font": "Figtree",
+        "letter_spacing_percent_min": -4,
+        "letter_spacing_percent_max": -2
+      },
+      "tags": [
+        "fonts"
+      ],
+      "source": {
+        "type": "handoff",
+        "ref": "Handoff and PRD, 2026-12-23 (starter rule)",
+        "figma_node": null,
+        "verified": false
+      },
+      "status": "active"
+    },
+    {
+      "id": "NFW-003",
+      "area": "novatr-for-work",
+      "statement": "Use the Mist blue palette. Do not use the Gold scale.",
+      "check": "automatic",
+      "values": {
+        "palette": "Mist blue",
+        "banned_palettes": [
+          "Gold"
+        ],
+        "hex": null
+      },
+      "tags": [
+        "colour"
+      ],
+      "source": {
+        "type": "handoff",
+        "ref": "Handoff and PRD, 2026-12-23 (starter rule)",
+        "figma_node": null,
+        "verified": false
+      },
+      "status": "active",
+      "notes": "Palette colour values are not in the handoff. To be extracted in milestone 4."
+    },
+    {
+      "id": "NFW-004",
+      "area": "novatr-for-work",
+      "statement": "Grid: 12 columns, 16 px gutters, 1440 px frame, 80 px margins.",
+      "check": "automatic",
+      "values": {
+        "columns": 12,
+        "gutter_px": 16,
+        "frame_width_px": 1440,
+        "margin_px": 80
+      },
+      "tags": [
+        "grid"
+      ],
+      "source": {
+        "type": "handoff",
+        "ref": "Handoff and PRD, 2026-12-23 (starter rule)",
+        "figma_node": null,
+        "verified": false
+      },
+      "status": "active"
+    },
+    {
+      "id": "NFW-005",
+      "area": "novatr-for-work",
+      "statement": "H1 is 40/48 Medium. Subtitle is 20/28.",
+      "check": "automatic",
+      "values": {
+        "h1": {
+          "size_px": 40,
+          "line_height_px": 48,
+          "weight": "Medium"
+        },
+        "subtitle": {
+          "size_px": 20,
+          "line_height_px": 28,
+          "weight": null
+        }
+      },
+      "tags": [
+        "type"
+      ],
+      "source": {
+        "type": "handoff",
+        "ref": "Handoff and PRD, 2026-12-23 (starter rule)",
+        "figma_node": null,
+        "verified": false
+      },
+      "status": "active",
+      "notes": "Subtitle weight is not in the handoff."
+    },
+    {
+      "id": "NFW-006",
+      "area": "novatr-for-work",
+      "statement": "Use UK spelling.",
+      "check": "person",
+      "values": {
+        "spelling": "UK"
+      },
+      "tags": [
+        "copy"
+      ],
+      "source": {
+        "type": "handoff",
+        "ref": "Handoff and PRD, 2026-12-23 (starter rule)",
+        "figma_node": null,
+        "verified": false
+      },
+      "status": "active"
+    }
+  ]
+}

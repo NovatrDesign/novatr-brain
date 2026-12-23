@@ -1,0 +1,10 @@
+{
+  "name": "novatr-brain",
+  "private": true,
+  "description": "Novatr Learning Design: every rule, design token and decision in one place.",
+  "type": "module",
+  "scripts": {
+    "build:rules": "node scripts/build-rules.mjs",
+    "check:rules": "node scripts/build-rules.mjs --check"
+  }
+}
