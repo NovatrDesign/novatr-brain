@@ -16,6 +16,20 @@ Format:
 
 ---
 
+## 2026-12-23: Session deck rules read from Draft 2 (26 Nov)
+- Status: active (waiting for Vignesh to confirm Draft 2 is the approved version)
+- Decided by: Claude, milestone 2
+- Decision: The session deck rules are extracted from the page "📘 Playbook · Draft 2 (26 Nov)" in the Learning Design Playbook file (HsY3BURFNTqquTrWf8TBQJ), not from the older "📘 Playbook" page.
+- Why: Draft 2 is the newer page and was made from Vignesh's feedback note on the canvas (3, 4 and 5-topic agenda, T07 versions, centred statements, 860 × 980 intro image). The handoff's starter rules match Draft 2.
+- Affects: SD-001 to SD-180, `playbooks/session-decks/templates.json`, `brand/learning-content/tokens.json`.
+
+## 2026-12-23: Correct Figma file for the session deck playbook
+- Status: active
+- Decided by: Vignesh Pillai
+- Decision: The session deck playbook is the file "Learning Design Playbook" (HsY3BURFNTqquTrWf8TBQJ). The link in the handoff (Learning-Design-Repo, ECqp7tFFYKMZfflt6WjmYs) holds the finished decks and Read assets, not the rules.
+- Why: The handoff link had no rules or templates in it.
+- Affects: `playbooks/session-decks/`.
+
 ## 2026-12-23: Extra playbook folders for Novatr for Work and motion
 - Status: active (proposed by Claude, waiting for Vignesh to confirm)
 - Decided by: Claude, milestone 1

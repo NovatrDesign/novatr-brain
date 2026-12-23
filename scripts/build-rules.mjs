@@ -20,6 +20,7 @@ const ALLOWED = [...REQUIRED, 'tags', 'superseded_by', 'notes'];
 const errors = [];
 const rules = [];
 const playbooks = [];
+const templates = [];
 const seen = new Map();
 
 for (const name of readdirSync(playbooksDir).sort()) {
@@ -39,6 +40,15 @@ for (const name of readdirSync(playbooksDir).sort()) {
     continue;
   }
   playbooks.push({ playbook: name, title: data.title ?? name, figma_source: data.figma_source ?? null, rule_count: data.rules.length });
+
+  const tplFile = join(playbooksDir, name, 'templates.json');
+  if (existsSync(tplFile)) {
+    try {
+      for (const tpl of JSON.parse(readFileSync(tplFile, 'utf8')).templates) templates.push({ ...tpl, playbook: name });
+    } catch (e) {
+      errors.push(`playbooks/${name}/templates.json: not valid JSON (${e.message})`);
+    }
+  }
 
   for (const rule of data.rules) {
     const at = `${where} ${rule.id ?? '(no id)'}`;
@@ -76,6 +86,7 @@ if (errors.length) {
 const output = JSON.stringify({
   _note: 'GENERATED FILE. Do not edit by hand. Edit playbooks/<name>/rules.json, then run: npm run build:rules',
   playbooks,
+  templates,
   rules,
 }, null, 2) + '\n';
 

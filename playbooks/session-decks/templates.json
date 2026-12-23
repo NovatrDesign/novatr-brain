@@ -1,0 +1,551 @@
+{
+  "_note": "Catalogue of session deck templates. component_node is on the page \"🧩 Slide Templates\" (4:8). draft2_node(s) are the changed versions on \"🧩 Slide Templates · Draft 2 (26 Nov)\" (312:977). playbook_node is the page describing the template in \"📘 Playbook · Draft 2 (26 Nov)\". Exact layer positions are not copied here: read them from the component.",
+  "figma_source": "https://www.figma.com/design/HsY3BURFNTqquTrWf8TBQJ/Learning-Design-Playbook",
+  "templates": [
+    {
+      "code": "T01",
+      "name": "Waiting & readability check",
+      "component_node": "14:18",
+      "playbook_page": "P044",
+      "playbook_node": "312:3083",
+      "when": "First slide; stays on screen while learners join.",
+      "notes": "The layer table on the same page lists the readability line at 24 Medium, while the rule says 48 px+. Vignesh to confirm."
+    },
+    {
+      "code": "T02",
+      "name": "Welcome to today’s session",
+      "component_node": "14:35",
+      "playbook_page": "P045",
+      "playbook_node": "312:3160",
+      "when": "Second slide."
+    },
+    {
+      "code": "T03",
+      "name": "House rules",
+      "component_node": "14:60",
+      "playbook_page": "P046",
+      "playbook_node": "312:3237",
+      "when": "Third slide.",
+      "check": "automatic",
+      "values": {
+        "rule_count": 3,
+        "disc_centres_x": [
+          496,
+          960,
+          1424
+        ],
+        "caption_max_lines": 2
+      },
+      "draft2_node": "312:978"
+    },
+    {
+      "code": "T04",
+      "name": "Meet your mentor",
+      "component_node": "14:96",
+      "playbook_page": "P047",
+      "playbook_node": "312:3359",
+      "when": "Every session.",
+      "notes": "Card radius: P047 says r16; P100 says r32. Vignesh to confirm."
+    },
+    {
+      "code": "T05",
+      "name": "Mentor projects",
+      "component_node": "14:140",
+      "playbook_page": "P048",
+      "playbook_node": "312:3463",
+      "when": "First session of a module only."
+    },
+    {
+      "code": "T06",
+      "name": "Studio & module map",
+      "component_node": "15:89",
+      "playbook_page": "P049",
+      "playbook_node": "312:3567",
+      "when": "When studio context is needed (first session of a studio)."
+    },
+    {
+      "code": "T07",
+      "name": "Module sessions (A · B · C)",
+      "component_node": "15:113",
+      "playbook_page": "P050",
+      "playbook_node": "312:3635",
+      "when": "Every session: A, then C (session 1) or B (session 2 onwards).",
+      "check": "automatic",
+      "tags": [
+        "session-cards",
+        "you-are-here"
+      ],
+      "draft2_nodes": {
+        "A": "312:999",
+        "B": "312:1065",
+        "C": "312:1128"
+      },
+      "values": {
+        "versions": {
+          "A": "All sessions",
+          "B": "Last session (sessions 2+)",
+          "C": "You are here (session 1)"
+        },
+        "order_session_1": [
+          "T07 A",
+          "T07 C",
+          "T39"
+        ],
+        "order_session_2_plus": [
+          "T07 A",
+          "T07 B",
+          "T40",
+          "T39"
+        ]
+      },
+      "notes": "Draft 2 change. The older page has a single T07. T41 Last session pointer still exists as a template and overlaps with T07 B; see README open questions."
+    },
+    {
+      "code": "T08",
+      "name": "Today’s agenda (5, 4 or 3 topics)",
+      "component_node": "15:185",
+      "playbook_page": "P051",
+      "playbook_node": "312:3766",
+      "when": "After the session introduction.",
+      "draft2_nodes": {
+        "3": "312:1276",
+        "4": "312:1234",
+        "5": "312:1191"
+      },
+      "see_rules": [
+        "SD-010",
+        "SD-011",
+        "SD-013",
+        "SD-014",
+        "SD-015"
+      ]
+    },
+    {
+      "code": "T09",
+      "name": "Agenda progress",
+      "component_node": "15:235",
+      "playbook_page": "P052",
+      "playbook_node": "312:3906",
+      "when": "Before every topic.",
+      "check": "automatic",
+      "tags": [
+        "progress",
+        "agenda"
+      ],
+      "draft2_node": "343:7228",
+      "values": {
+        "title_first": "Let’s start with the first topic!",
+        "title_next": "Let’s head to the next topic!"
+      }
+    },
+    {
+      "code": "T10",
+      "name": "Let’s discuss",
+      "component_node": "15:284",
+      "playbook_page": "P053",
+      "playbook_node": "312:4019",
+      "when": "Discussion prompt."
+    },
+    {
+      "code": "T11",
+      "name": "Section statement (dark)",
+      "component_node": "15:300",
+      "playbook_page": "P054",
+      "playbook_node": "312:4078",
+      "when": "Transition between parts.",
+      "draft2_node": "312:1360",
+      "see_rules": [
+        "SD-008"
+      ],
+      "capacity": "≤ 28 chars"
+    },
+    {
+      "code": "T12",
+      "name": "Statement (light)",
+      "component_node": "15:312",
+      "playbook_page": "P055",
+      "playbook_node": "312:4119",
+      "when": "A question with no answer expected.",
+      "draft2_node": "312:1372",
+      "see_rules": [
+        "SD-008"
+      ],
+      "capacity": "≤ 60 chars"
+    },
+    {
+      "code": "T13",
+      "name": "Let’s head to Revit",
+      "component_node": "15:324",
+      "playbook_page": "P056",
+      "playbook_node": "312:4160",
+      "when": "Cue to switch to Revit and try what was just taught; as often as the content needs.",
+      "check": "automatic",
+      "tags": [
+        "revit-cue"
+      ],
+      "draft2_node": "347:3747",
+      "values": {
+        "timer_text": "10 mins",
+        "task_max_chars": 30
+      },
+      "capacity": "Task ≤ 30 chars, \"To …\""
+    },
+    {
+      "code": "T14",
+      "name": "Break",
+      "component_node": "15:431",
+      "playbook_page": "P057",
+      "playbook_node": "312:4228",
+      "when": "One per session, roughly halfway."
+    },
+    {
+      "code": "T15",
+      "name": "Screenshot walkthrough (step rail)",
+      "component_node": "15:474",
+      "playbook_page": "P058",
+      "playbook_node": "312:4287",
+      "when": "A UI procedure, 3–6 clicks.",
+      "capacity": "5 steps × 20 chars"
+    },
+    {
+      "code": "T16",
+      "name": "Numbered callouts",
+      "component_node": "16:404",
+      "playbook_page": "P059",
+      "playbook_node": "312:4454",
+      "when": "Several UI elements on one screen.",
+      "capacity": "4 callouts"
+    },
+    {
+      "code": "T17",
+      "name": "Concept grid (3×3)",
+      "component_node": "16:436",
+      "playbook_page": "P060",
+      "playbook_node": "312:4603",
+      "when": "One concept, 4–8 examples.",
+      "capacity": "caption ≤ 16"
+    },
+    {
+      "code": "T18",
+      "name": "Hierarchy tree",
+      "component_node": "16:457",
+      "playbook_page": "P061",
+      "playbook_node": "312:4716",
+      "when": "A classification tree.",
+      "capacity": "≤ 8 boxes"
+    },
+    {
+      "code": "T19",
+      "name": "Bullets + screenshot",
+      "component_node": "16:517",
+      "playbook_page": "P063",
+      "playbook_node": "312:4874",
+      "when": "2–4 points + one screenshot.",
+      "capacity": "\"Lead-in: text\", ≤ 70 chars",
+      "notes": "P063 says max five bullets; P143 says avoid more than four bullets."
+    },
+    {
+      "code": "T20",
+      "name": "Topic summary",
+      "component_node": "17:471",
+      "playbook_page": "P064",
+      "playbook_node": "312:4942",
+      "when": "End of a topic.",
+      "tags": [
+        "summary"
+      ],
+      "capacity": "6 tiles / 6 cards",
+      "notes": "See SD-002: the handoff starter rule may conflict with this."
+    },
+    {
+      "code": "T21",
+      "name": "Any questions? + breakout timer",
+      "component_node": "17:509",
+      "playbook_page": "P065",
+      "playbook_node": "312:5073",
+      "when": "Closing Q&A; last slide."
+    },
+    {
+      "code": "T22",
+      "name": "Feedback please!",
+      "component_node": "17:527",
+      "playbook_page": "P066",
+      "playbook_node": "312:5150",
+      "when": "Final slide before the breakout."
+    },
+    {
+      "code": "T23",
+      "name": "Concept split",
+      "component_node": "17:543",
+      "playbook_page": "P067",
+      "playbook_node": "312:5200",
+      "when": "A term + explanation + image. The most common teaching slide; the fallback when nothing else matches.",
+      "capacity": "title ≤ 18 chars"
+    },
+    {
+      "code": "T24",
+      "name": "Definition card",
+      "component_node": "17:554",
+      "playbook_page": "P068",
+      "playbook_node": "312:5259",
+      "when": "A term + definition.",
+      "capacity": "term ≤ 20, body ≤ 140"
+    },
+    {
+      "code": "T25",
+      "name": "Recall + diagram",
+      "component_node": "18:529",
+      "playbook_page": "P069",
+      "playbook_node": "312:5318",
+      "when": "Revisits an earlier concept.",
+      "capacity": "≤ 8 boxes"
+    },
+    {
+      "code": "T26",
+      "name": "Statement + wide image",
+      "component_node": "18:564",
+      "playbook_page": "P070",
+      "playbook_node": "312:5503",
+      "when": "One key sentence + wide image.",
+      "capacity": "≤ 160 chars"
+    },
+    {
+      "code": "T27",
+      "name": "Comparison grid with reveal",
+      "component_node": "18:572",
+      "playbook_page": "P071",
+      "playbook_node": "312:5553",
+      "when": "2–6 visual variants.",
+      "capacity": "caption ≤ 18"
+    },
+    {
+      "code": "T28",
+      "name": "Statement + side screenshot",
+      "component_node": "18:603",
+      "playbook_page": "P072",
+      "playbook_node": "312:5675",
+      "when": "A bold claim + tall screenshot.",
+      "capacity": "≤ 75 chars"
+    },
+    {
+      "code": "T29",
+      "name": "Horizontal steps + screenshots",
+      "component_node": "18:615",
+      "playbook_page": "P073",
+      "playbook_node": "312:5743",
+      "when": "2–4 steps, one screenshot each.",
+      "capacity": "4 steps"
+    },
+    {
+      "code": "T30",
+      "name": "Note down walkthrough",
+      "component_node": "18:643",
+      "playbook_page": "P074",
+      "playbook_node": "312:5883",
+      "when": "A path to copy down.",
+      "capacity": "≤ 50 chars"
+    },
+    {
+      "code": "T31",
+      "name": "Vertical progress rail walkthrough",
+      "component_node": "19:600",
+      "playbook_page": "P075",
+      "playbook_node": "312:5969",
+      "when": "A path to copy down, step by step.",
+      "capacity": "≤ 50 chars"
+    },
+    {
+      "code": "T32",
+      "name": "Where we are in the program",
+      "component_node": "19:627",
+      "playbook_page": "P076",
+      "playbook_node": "312:6109",
+      "when": "Optional; yes in the first session of a studio."
+    },
+    {
+      "code": "T33",
+      "name": "Match the following",
+      "component_node": "19:660",
+      "playbook_page": "P077",
+      "playbook_node": "312:6258",
+      "when": "Matching exercise (in-session quiz).",
+      "capacity": "5 pairs"
+    },
+    {
+      "code": "T34",
+      "name": "Quiz instructions",
+      "component_node": "19:714",
+      "playbook_page": "P078",
+      "playbook_node": "312:6389",
+      "when": "Right before the in-session LMS quiz."
+    },
+    {
+      "code": "T35",
+      "name": "Let’s summarise the session",
+      "component_node": "19:735",
+      "playbook_page": "P079",
+      "playbook_node": "312:6493",
+      "when": "Closing recap; followed by the quiz.",
+      "tags": [
+        "summary",
+        "progress"
+      ],
+      "draft2_node": "343:7275",
+      "notes": "P079 says \"all five topics\"; see SD-010 on the topic count."
+    },
+    {
+      "code": "T36",
+      "name": "Milestone timeline",
+      "component_node": "20:701",
+      "playbook_page": "P080",
+      "playbook_node": "312:6597",
+      "when": "Stages over time.",
+      "capacity": "7 phases"
+    },
+    {
+      "code": "T37",
+      "name": "Side-tab list",
+      "component_node": "20:733",
+      "playbook_page": "P081",
+      "playbook_node": "312:6755",
+      "when": "A category, members one by one.",
+      "capacity": "4–5 tabs"
+    },
+    {
+      "code": "T38",
+      "name": "Definition list",
+      "component_node": "20:751",
+      "playbook_page": "P082",
+      "playbook_node": "312:6859",
+      "when": "2–6 terms with short definitions.",
+      "capacity": "≤ 90 chars each"
+    },
+    {
+      "code": "T39",
+      "name": "Session introduction",
+      "component_node": "20:756",
+      "playbook_page": "P083",
+      "playbook_node": "312:6909",
+      "when": "After \"You are here\" / last-session recap.",
+      "draft2_node": "312:1384",
+      "see_rules": [
+        "SD-009"
+      ],
+      "tags": [
+        "session-introduction"
+      ]
+    },
+    {
+      "code": "T40",
+      "name": "What we learned in the last session",
+      "component_node": "20:786",
+      "playbook_page": "P084",
+      "playbook_node": "312:6995",
+      "when": "Sessions 2+ only.",
+      "check": "automatic",
+      "tags": [
+        "recap"
+      ],
+      "draft2_node": "312:1317",
+      "see_rules": [
+        "SD-012",
+        "SD-013"
+      ]
+    },
+    {
+      "code": "T41",
+      "name": "Last session pointer",
+      "component_node": "20:835",
+      "playbook_page": "P085",
+      "playbook_node": "312:7135",
+      "when": "Sessions 2+ only, before T40.",
+      "notes": "Overlaps with T07 version B added in Draft 2. Vignesh to confirm whether T41 is still used."
+    },
+    {
+      "code": "T42",
+      "name": "Concept split + kicker",
+      "component_node": "48:1294",
+      "playbook_page": "P134",
+      "playbook_node": "312:9617",
+      "when": "A term + explanation + image, with a kicker.",
+      "capacity": "title ≤ 18 chars"
+    },
+    {
+      "code": "T43",
+      "name": "Definition card + kicker",
+      "component_node": "48:1309",
+      "playbook_page": "P134",
+      "playbook_node": "312:9617",
+      "when": "A term + definition, with a kicker.",
+      "capacity": "term ≤ 20, body ≤ 140"
+    },
+    {
+      "code": "T44",
+      "name": "Definition list + kicker",
+      "component_node": "48:1327",
+      "playbook_page": "P134",
+      "playbook_node": "312:9617",
+      "when": "2–6 terms with short definitions, with a kicker.",
+      "capacity": "≤ 90 chars each"
+    },
+    {
+      "code": "T45",
+      "name": "Process flow",
+      "component_node": "55:893",
+      "playbook_page": "P134",
+      "playbook_node": "312:9617",
+      "when": "A 3–5 step process.",
+      "capacity": "label ≤ 14"
+    },
+    {
+      "code": "T46",
+      "name": "Comparison table",
+      "component_node": "55:920",
+      "playbook_page": "P134",
+      "playbook_node": "312:9617",
+      "when": "A side-by-side comparison.",
+      "capacity": "4 × 5 cells"
+    },
+    {
+      "code": "K01",
+      "name": "Vision split (photo + accent panel)",
+      "component_node": "21:818",
+      "playbook_page": "P086",
+      "playbook_node": "312:7248",
+      "when": "Expressive: programme, career or industry moments.",
+      "notes": "P086 says \"max one per section\"; P110 says \"max one expressive slide per topic\"."
+    },
+    {
+      "code": "K02",
+      "name": "Stat statement (dark)",
+      "component_node": "21:833",
+      "playbook_page": "P087",
+      "playbook_node": "312:7343",
+      "when": "Expressive: a statistic."
+    },
+    {
+      "code": "K03",
+      "name": "Bar chart",
+      "component_node": "21:850",
+      "playbook_page": "P088",
+      "playbook_node": "312:7429",
+      "when": "Expressive: simple data."
+    },
+    {
+      "code": "K04",
+      "name": "Week planner",
+      "component_node": "21:884",
+      "playbook_page": "P089",
+      "playbook_node": "312:7569",
+      "when": "Expressive: schedule."
+    },
+    {
+      "code": "K05",
+      "name": "Phase cards (indigo)",
+      "component_node": "21:910",
+      "playbook_page": "P090",
+      "playbook_node": "312:9281",
+      "when": "Expressive: phases."
+    }
+  ]
+}

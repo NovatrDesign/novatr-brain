@@ -1,7 +1,9 @@
 {
   "playbook": "session-decks",
   "title": "Session deck playbook (Learning Design Playbook)",
-  "figma_source": "https://www.figma.com/design/ECqp7tFFYKMZfflt6WjmYs/Learning-Design-Repo",
+  "figma_source": "https://www.figma.com/design/HsY3BURFNTqquTrWf8TBQJ/Learning-Design-Playbook",
+  "figma_file_key": "HsY3BURFNTqquTrWf8TBQJ",
+  "source_note": "Extracted 2026-12-23 from the page \"📘 Playbook · Draft 2 (26 Nov)\" (node 312:1415), which is the newer of the two playbook pages. figma_node values are nodes in that file. Read Assets (Section 08) is not extracted here: the playbook marks it superseded on 29 Oct 2026 by the Read Asset Design Guidelines file.",
   "rules": [
     {
       "id": "SD-001",
@@ -18,7 +20,8 @@
         "figma_node": null,
         "verified": false
       },
-      "status": "active"
+      "status": "active",
+      "notes": "NOT FOUND in the Figma playbook. The playbook does contain T33 Match the following, T34 Quiz instructions and participation kickers (Discuss, Recall, Think). Vignesh to confirm what counts as a student activity slide."
     },
     {
       "id": "SD-002",
@@ -39,7 +42,8 @@
         "figma_node": null,
         "verified": false
       },
-      "status": "active"
+      "status": "active",
+      "notes": "NOT FOUND in the Figma playbook, and possibly in conflict with it: T20 Topic summary \"ends every topic\" (P064, see SD-103) and the teaching loop ends each topic with a topic summary (P094). T35 \"Let's summarise the session\" is the closing slide. Vignesh to decide."
     },
     {
       "id": "SD-003",
@@ -57,7 +61,8 @@
         "figma_node": null,
         "verified": false
       },
-      "status": "active"
+      "status": "active",
+      "notes": "NOT FOUND in the Figma playbook. Closest rule: SD-010 (use the number of topics in the draft)."
     },
     {
       "id": "SD-004",
@@ -74,7 +79,8 @@
         "figma_node": null,
         "verified": false
       },
-      "status": "active"
+      "status": "active",
+      "notes": "Not in the Figma playbook in these words. Related linter checks on P137 (SD-161): two template text layers overlapping, overlays on template text, text running off the slide."
     },
     {
       "id": "SD-005",
@@ -92,7 +98,8 @@
         "figma_node": null,
         "verified": false
       },
-      "status": "active"
+      "status": "active",
+      "notes": "NOT FOUND in the Figma playbook."
     },
     {
       "id": "SD-006",
@@ -110,41 +117,61 @@
         "figma_node": null,
         "verified": false
       },
-      "status": "active"
+      "status": "active",
+      "notes": "NOT FOUND in the Figma playbook. The playbook has no \"demo slide\" term; the closest is T13 \"Let's head to Revit\"."
     },
     {
       "id": "SD-007",
       "area": "session-decks",
-      "statement": "Templates are coded T01 to T46.",
+      "statement": "Session templates are coded T01 to T46. Expressive layouts are coded K01 to K05.",
       "check": "automatic",
       "values": {
-        "first": "T01",
-        "last": "T46"
+        "session_templates": {
+          "first": "T01",
+          "last": "T46"
+        },
+        "expressive_layouts": {
+          "first": "K01",
+          "last": "K05"
+        }
       },
       "tags": [
         "templates"
       ],
       "source": {
-        "type": "handoff",
-        "ref": "Handoff and PRD, 2026-12-23 (starter rule)",
-        "figma_node": null,
-        "verified": false
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P002",
+        "figma_node": "312:1423",
+        "verified": true
       },
-      "status": "active"
+      "status": "active",
+      "notes": "The handoff listed only T01 to T46; Figma also has K01 to K05. Full list in templates.json. The Section 05 divider page (P041) still says \"T01–T41\"."
     },
     {
       "id": "SD-008",
       "area": "session-decks",
-      "statement": "Statement slides (T11 dark, T12 light): text is centred both ways (horizontally and vertically) and has a fixed maximum width.",
+      "statement": "Statement slides (T11 dark, T12 light): the text box is fixed at 1400 × 980 at x 260, y 50, aligned centre horizontally and middle vertically. Long statements wrap to the next line and stay centred both ways.",
       "check": "automatic",
       "values": {
         "templates": {
           "T11": "dark",
           "T12": "light"
         },
+        "text_box": {
+          "x": 260,
+          "y": 50,
+          "width_px": 1400,
+          "height_px": 980
+        },
+        "max_width_px": 1400,
         "align_horizontal": "center",
-        "align_vertical": "center",
-        "max_width_px": null
+        "align_vertical": "middle",
+        "T11_text": "120 Bold white",
+        "T12_text": "80–96 Bold Gray 800",
+        "template_nodes": {
+          "T11": "312:1360",
+          "T12": "312:1372"
+        }
       },
       "tags": [
         "statement",
@@ -152,71 +179,114 @@
         "T12"
       ],
       "source": {
-        "type": "handoff",
-        "ref": "Handoff and PRD, 2026-12-23 (starter rule)",
-        "figma_node": null,
-        "verified": false
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P054",
+        "figma_node": "312:4078",
+        "verified": true
       },
       "status": "active",
-      "notes": "The maximum width value is not in the handoff. To be read from Figma in milestone 2."
+      "notes": "Same rule on P055 for T12. T11: no kicker, no body copy, no image; transitions between parts only. T12: Light Soft background only."
     },
     {
       "id": "SD-009",
       "area": "session-decks",
-      "statement": "The session introduction image is always 860 × 980.",
+      "statement": "The session introduction (T39) hero image is always 860 × 980, at x 1010, y 50.",
       "check": "automatic",
       "values": {
+        "template": "T39",
         "width_px": 860,
-        "height_px": 980
+        "height_px": 980,
+        "x": 1010,
+        "y": 50,
+        "template_node": "312:1384"
       },
       "tags": [
         "images",
-        "session-introduction"
+        "session-introduction",
+        "T39"
       ],
       "source": {
-        "type": "handoff",
-        "ref": "Handoff and PRD, 2026-12-23 (starter rule)",
-        "figma_node": null,
-        "verified": false
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P083",
+        "figma_node": "312:6909",
+        "verified": true
       },
-      "status": "active"
+      "status": "active",
+      "notes": "Other half-slide images (T10, T23, T24, T37) are 861 × 980 at x 1009, y 50."
     },
     {
       "id": "SD-010",
       "area": "session-decks",
-      "statement": "The agenda slide (T08) has 3-topic, 4-topic and 5-topic versions.",
+      "statement": "The agenda slide (T08) has 5-topic, 4-topic and 3-topic versions. Use the version that matches the number of topics in the draft. There is no fixed 5-topic rule.",
       "check": "automatic",
       "values": {
         "template": "T08",
         "topic_counts": [
-          3,
+          5,
           4,
-          5
-        ]
+          3
+        ],
+        "template_nodes": {
+          "3": "312:1276",
+          "4": "312:1234",
+          "5": "312:1191"
+        }
       },
       "tags": [
         "agenda",
         "T08"
       ],
       "source": {
-        "type": "handoff",
-        "ref": "Handoff and PRD, 2026-12-23 (starter rule)",
-        "figma_node": null,
-        "verified": false
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P051",
+        "figma_node": "312:3766",
+        "verified": true
       },
-      "status": "active"
+      "status": "active",
+      "notes": "CONFLICT inside the playbook: Draft 2 changed only P051 and P093. Other pages still say five topics: P092 (\"five topics per session\"), P094, P120 QA checklist (\"Exactly five topics\"), P079 and P139. Vignesh to confirm these pages should be updated."
     },
     {
       "id": "SD-011",
       "area": "session-decks",
-      "statement": "On the agenda slide (T08), one arrow is always straight: with 5 topics it is at the 4th box; with 4 topics, the 3rd box; with 3 topics, the 2nd box.",
+      "statement": "On the agenda slide (T08), the topic row level with the session card (y 664) always gets one straight arrow. 5 topics: row 4 is straight (three above, one below). 4 topics: row 3 (two above, one below). 3 topics: row 2 (one above, one below).",
       "check": "automatic",
       "values": {
         "template": "T08",
-        "straight_arrow_box_by_topic_count": {
+        "straight_arrow_row_by_topic_count": {
           "3": 2,
           "4": 3,
           "5": 4
+        },
+        "straight_arrow": {
+          "x_from": 508,
+          "x_to": 1021,
+          "y": 664
+        },
+        "row_y_by_topic_count": {
+          "3": [
+            480.5,
+            613.5,
+            746.5
+          ],
+          "4": [
+            347.5,
+            480.5,
+            613.5,
+            746.5
+          ],
+          "5": [
+            214.5,
+            347.5,
+            480.5,
+            613.5,
+            746.5
+          ]
+        },
+        "row": {
+          "x": 1025,
+          "width_px": 845,
+          "height_px": 101,
+          "pitch_px": 133
         }
       },
       "tags": [
@@ -225,25 +295,30 @@
         "arrows"
       ],
       "source": {
-        "type": "handoff",
-        "ref": "Handoff and PRD, 2026-12-23 (starter rule)",
-        "figma_node": null,
-        "verified": false
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P051",
+        "figma_node": "312:3766",
+        "verified": true
       },
-      "status": "active"
+      "status": "active",
+      "notes": "Row positions measured from the Draft 2 template components 312:1191, 312:1234 and 312:1276."
     },
     {
       "id": "SD-012",
       "area": "session-decks",
-      "statement": "The last session recap slide (T40) follows the same straight-arrow rule as the agenda: 5 topics, the 4th box; 4 topics, the 3rd; 3 topics, the 2nd.",
+      "statement": "The last session recap slide (T40) uses the same grid as the agenda. Row 4, level with the session card, gets the straight arrow.",
       "check": "automatic",
       "values": {
         "template": "T40",
-        "straight_arrow_box_by_topic_count": {
-          "3": 2,
-          "4": 3,
+        "straight_arrow_row_by_topic_count": {
           "5": 4
-        }
+        },
+        "straight_arrow": {
+          "x_from": 508,
+          "x_to": 1021,
+          "y": 664
+        },
+        "template_node": "312:1317"
       },
       "tags": [
         "recap",
@@ -251,45 +326,64 @@
         "arrows"
       ],
       "source": {
-        "type": "handoff",
-        "ref": "Handoff and PRD, 2026-12-23 (starter rule)",
-        "figma_node": null,
-        "verified": false
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P084",
+        "figma_node": "312:6995",
+        "verified": true
       },
-      "status": "active"
+      "status": "active",
+      "notes": "The handoff says T40 follows the agenda rule for 4 and 3 topics too (4 topics: row 3; 3 topics: row 2). Figma has only a five-row T40, so the 4-topic and 3-topic cases are NOT in Figma. Vignesh to confirm."
     },
     {
       "id": "SD-013",
       "area": "session-decks",
-      "statement": "Agenda arrows are dashed lines with arrowheads. Branches start on the straight line. Corners are smoothed.",
-      "check": "person",
+      "statement": "Agenda arrows are dashed lines with arrowheads: 3 px, dash 12-10, Gray 300, radius 24 at the elbows. Every branch starts on the straight line.",
+      "check": "automatic",
       "values": {
-        "line_style": "dashed",
+        "stroke_px": 3,
+        "dash": [
+          12,
+          10
+        ],
+        "colour": {
+          "name": "Gray 300",
+          "hex": "#D0D5DD"
+        },
+        "elbow_radius_px": 24,
         "arrowheads": true,
-        "corners": "smoothed"
+        "branch_start": {
+          "x": 742,
+          "y": 664
+        }
       },
       "tags": [
         "agenda",
         "T08",
+        "T40",
         "arrows"
       ],
       "source": {
-        "type": "handoff",
-        "ref": "Handoff and PRD, 2026-12-23 (starter rule)",
-        "figma_node": null,
-        "verified": false
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P021",
+        "figma_node": "312:2277",
+        "verified": true
       },
       "status": "active",
-      "notes": "Corner radius and dash values are not in the handoff. To be read from Figma in milestone 2."
+      "notes": "Dash, colour and radius from P021 and P051. \"Branches start on the straight line\" is not written in the playbook; it is measured from the templates (branches start at x 742 on the line y 664)."
     },
     {
       "id": "SD-014",
       "area": "session-decks",
-      "statement": "Agenda topic boxes use the light course-colour tint.",
+      "statement": "Agenda topic boxes (Session Topics, Default state) use the light track-colour tint: accent 100.",
       "check": "automatic",
       "values": {
-        "fill": "light course-colour tint",
-        "hex_by_course": null
+        "fill": "accent/100",
+        "hex_by_track": {
+          "ARCHI": "#EBE9FE",
+          "MEP": "#FFE4E8",
+          "CIVIL": "#CCFBEF"
+        },
+        "text": "36 SemiBold, line height 125%, Gray 800"
       },
       "tags": [
         "agenda",
@@ -297,18 +391,18 @@
         "colour"
       ],
       "source": {
-        "type": "handoff",
-        "ref": "Handoff and PRD, 2026-12-23 (starter rule)",
-        "figma_node": null,
-        "verified": false
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P051",
+        "figma_node": "312:1234",
+        "verified": true
       },
       "status": "active",
-      "notes": "Tint colours per course are not in the handoff. To be read from Figma in milestone 2."
+      "notes": "The playbook text does not state the Default fill. Observed on the T08 template component 312:1234 (fill reads as accent 100). Hex per track from P012 to P014."
     },
     {
       "id": "SD-015",
       "area": "session-decks",
-      "statement": "The agenda uses the draft's exact session names.",
+      "statement": "The agenda uses the topic names exactly as in the draft. One line each: rewrite, do not shrink.",
       "check": "draft-file",
       "values": {},
       "tags": [
@@ -317,71 +411,173 @@
         "draft"
       ],
       "source": {
-        "type": "handoff",
-        "ref": "Handoff and PRD, 2026-12-23 (starter rule)",
-        "figma_node": null,
-        "verified": false
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P051",
+        "figma_node": "312:3766",
+        "verified": true
       },
-      "status": "active"
+      "status": "active",
+      "notes": "The handoff said \"session names\"; Figma says \"topic names\"."
     },
     {
       "id": "SD-016",
       "area": "session-decks",
-      "statement": "Session cards have three colour states: active is purple, default is grey, completed is green.",
+      "statement": "Session cards have three colour states. Current: accent (purple in ARCHI). Completed: Success green. Other sessions: grey, with the whole card at 40% opacity.",
       "check": "automatic",
       "values": {
-        "active": {
-          "name": "purple",
-          "hex": null
-        },
-        "default": {
-          "name": "grey",
-          "hex": null
+        "current": {
+          "pill": "accent 500",
+          "disc": "accent 100",
+          "icon": "accent 300"
         },
         "completed": {
-          "name": "green",
-          "hex": null
+          "pill": "Success 500",
+          "disc": "Success 100",
+          "icon": "Success 300"
+        },
+        "other": {
+          "pill": "Gray 400",
+          "disc": "Gray 100",
+          "icon": "Gray 300",
+          "card_opacity": 0.4
+        },
+        "card": {
+          "width_px": 366,
+          "height_px": 214,
+          "box_fill": "Gray 50",
+          "radius_px": 16
         }
       },
       "tags": [
         "session-cards",
-        "colour"
+        "colour",
+        "T07",
+        "T08",
+        "T09",
+        "T35",
+        "T39",
+        "T40",
+        "T41"
       ],
       "source": {
-        "type": "handoff",
-        "ref": "Handoff and PRD, 2026-12-23 (starter rule)",
-        "figma_node": null,
-        "verified": false
-      },
-      "status": "active",
-      "notes": "Exact colour values are not in the handoff. To be read from Figma in milestone 2."
-    },
-    {
-      "id": "SD-017",
-      "area": "session-decks",
-      "statement": "Progress slides place topic boxes at the same positions as the agenda boxes.",
-      "check": "automatic",
-      "values": {},
-      "tags": [
-        "progress",
-        "agenda"
-      ],
-      "source": {
-        "type": "handoff",
-        "ref": "Handoff and PRD, 2026-12-23 (starter rule)",
-        "figma_node": null,
-        "verified": false
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P033",
+        "figma_node": "312:2734",
+        "verified": true
       },
       "status": "active"
     },
     {
+      "id": "SD-017",
+      "area": "session-decks",
+      "statement": "On progress slides (T09) and the session summary (T35), topic boxes sit at the same heights as the boxes on the agenda (T08), so the slides line up when you click through.",
+      "check": "automatic",
+      "values": {
+        "row_y": [
+          214.5,
+          347.5,
+          480.5,
+          613.5,
+          746.5
+        ],
+        "row_pitch_px": 133,
+        "x_on_T08": 1025,
+        "x_on_T09_T35": 947,
+        "template_node_T09": "343:7228"
+      },
+      "tags": [
+        "progress",
+        "agenda",
+        "T09",
+        "T35",
+        "T08"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P052",
+        "figma_node": "312:3906",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "The handoff said \"same positions\". Figma says same heights: on T09 and T35 the rows start at x 947 because they carry a status icon; on T08 they start at x 1025."
+    },
+    {
       "id": "SD-018",
       "area": "session-decks",
-      "statement": "Starter slides do not include \"Keep your mobile handy\" or \"Put all your questions in the chat box\".",
+      "statement": "House rules (T03) has no \"Keep your mobile handy\" rule. Exactly three rules.",
+      "check": "automatic",
+      "values": {
+        "template": "T03",
+        "banned_text": [
+          "Keep your mobile handy"
+        ],
+        "rule_count": 3
+      },
+      "tags": [
+        "starter",
+        "banned-slides",
+        "T03"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P046",
+        "figma_node": "312:3237",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Draft 2 change: the older Playbook page still shows four rules including \"Keep your mobile handy\". The second phrase from the handoff is now SD-021. P135 (icon set) still lists a \"House rule: mobile\" icon."
+    },
+    {
+      "id": "SD-019",
+      "area": "session-decks",
+      "statement": "Images and screenshots have a 3 px Gray 300 stroke, inside, with corner smoothing 100%.",
+      "check": "automatic",
+      "values": {
+        "border_px": 3,
+        "colour": {
+          "name": "Gray 300",
+          "hex": "#D0D5DD"
+        },
+        "stroke_align": "inside",
+        "corner_smoothing_percent": 100
+      },
+      "tags": [
+        "screenshots",
+        "images"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P021",
+        "figma_node": "312:2277",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-020",
+      "area": "session-decks",
+      "statement": "The Figma file is the single source of truth. Decks go to Google Slides with Figma's \"Sync to Slides\". After any change, edit in Figma and re-sync; never edit in Google Slides.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "process",
+        "handoff"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P127",
+        "figma_node": "312:9122",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-021",
+      "area": "session-decks",
+      "statement": "Starter slides do not include \"Put all your questions in the chat box\".",
       "check": "automatic",
       "values": {
         "banned_text": [
-          "Keep your mobile handy",
           "Put all your questions in the chat box"
         ]
       },
@@ -395,41 +591,4274 @@
         "figma_node": null,
         "verified": false
       },
-      "status": "active"
+      "status": "active",
+      "notes": "NOT FOUND in either playbook page (old or Draft 2). Split out of SD-018."
     },
     {
-      "id": "SD-019",
+      "id": "SD-022",
       "area": "session-decks",
-      "statement": "Screenshot borders are 3 px.",
+      "statement": "The NOVATR wordmark sits top-left at x 50, y 50 on every slide, including dark ones.",
       "check": "automatic",
       "values": {
-        "border_px": 3
+        "x": 50,
+        "y": 50,
+        "variants": {
+          "light": {
+            "use": "white slides",
+            "colour": "Gray 300 #D0D5DD",
+            "size": "128×22"
+          },
+          "dark": {
+            "use": "dark interstitials",
+            "colour": "white at 20% opacity",
+            "size": "128×22"
+          },
+          "opener": {
+            "use": "T01 and T02 only",
+            "colour": "track accent 500",
+            "size": "164×28",
+            "opacity_on_T02": 0.75
+          }
+        }
       },
       "tags": [
-        "screenshots"
+        "logo"
       ],
       "source": {
-        "type": "handoff",
-        "ref": "Handoff and PRD, 2026-12-23 (starter rule)",
-        "figma_node": null,
-        "verified": false
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P009",
+        "figma_node": "312:1597",
+        "verified": true
       },
       "status": "active"
     },
     {
-      "id": "SD-020",
+      "id": "SD-023",
       "area": "session-decks",
-      "statement": "The latest Figma version is the only source of truth. Edits happen in Figma, never in Google Slides.",
+      "statement": "Nothing sits within 24 px of the wordmark. It is never placed in the content area, never recoloured outside its three variants, never stretched, never given a background box or shadow.",
+      "check": "person",
+      "values": {
+        "clear_space_px": 24
+      },
+      "tags": [
+        "logo"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P009",
+        "figma_node": "312:1597",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-024",
+      "area": "session-decks",
+      "statement": "One colour system, three track themes. ARCHI and all combined or common decks: accent Purple, secondary Blue. MEP: accent Rose, secondary Orange dark. CIVIL: accent Teal, secondary Teal (or Warning for Let's Think).",
+      "check": "automatic",
+      "values": {
+        "ARCHI": {
+          "accent": "Purple",
+          "accent_500": "#7A5AF8",
+          "secondary": "Blue"
+        },
+        "MEP": {
+          "accent": "Rose",
+          "accent_500": "#F63D68",
+          "secondary": "Orange dark"
+        },
+        "CIVIL": {
+          "accent": "Teal",
+          "accent_500": "#15B79E",
+          "secondary": "Teal or Warning",
+          "status": "proposed"
+        }
+      },
+      "tags": [
+        "colour",
+        "track"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P010",
+        "figma_node": "312:1617",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "CIVIL is marked \"proposed\" in the playbook (P014): no CIVIL slides existed when it was written."
+    },
+    {
+      "id": "SD-025",
+      "area": "session-decks",
+      "statement": "Every track-coloured property is bound to a Track variable (accent/25–950, secondary/25–950). No raw hex on slides. Never mix two tracks' accents.",
+      "check": "automatic",
+      "values": {
+        "variable_collection": "Track",
+        "modes": [
+          "ARCHI",
+          "MEP",
+          "CIVIL"
+        ]
+      },
+      "tags": [
+        "colour",
+        "track",
+        "variables"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P010",
+        "figma_node": "312:1617",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-026",
+      "area": "session-decks",
+      "statement": "Neutrals (Gray) and system colours (Success, Warning, Error, Blue, Green) never change with the track. They are bound to primitives, not to accent.",
+      "check": "automatic",
+      "values": {},
+      "tags": [
+        "colour",
+        "track"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P015",
+        "figma_node": "312:1922",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-027",
+      "area": "session-decks",
+      "statement": "Text colour: Gray 800 for titles and body, Gray 600 for secondary text, white on dark slides. Never pure black.",
+      "check": "automatic",
+      "values": {
+        "main": {
+          "name": "Gray 800",
+          "hex": "#1D2939"
+        },
+        "secondary": {
+          "name": "Gray 600",
+          "hex": "#475467"
+        },
+        "muted": {
+          "name": "Gray 400",
+          "hex": "#98A2B3"
+        },
+        "errors_as_text": [
+          "#000000",
+          "#0C111D",
+          "#344054"
+        ]
+      },
+      "tags": [
+        "colour",
+        "text"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P011",
+        "figma_node": "312:1646",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Gray 400 is for card headings (UPPER), upcoming topics and not-yet-revealed content (fill at 20%)."
+    },
+    {
+      "id": "SD-028",
+      "area": "session-decks",
+      "statement": "System colours always mean the same thing.",
+      "check": "person",
+      "values": {
+        "Success 500": "Completed topics and rails, Studio pill, HOW?, Checkpoint, house-rule camera disc",
+        "Warning 500": "Let's Discuss / Recall / Do you remember?, discussion keyword (400), Food for Thought notes, house-rule growth disc",
+        "Error 500": "Key slide, Question, Remember, LMS reminder",
+        "Blue 500": "Let's Think (ARCHI), Note down (700), Match-the-following right bars, house-rule pen disc",
+        "Green 600": "Milestone kicker",
+        "Orange 500": "WHY? in Read Assets",
+        "Indigo 800": "Kickoff phase slides (#2D31A6 background)",
+        "Purple 500": "Fourth house-rule disc (always Purple, even in MEP/CIVIL)"
+      },
+      "tags": [
+        "colour",
+        "system-colours"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P015",
+        "figma_node": "312:1922",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-029",
+      "area": "session-decks",
+      "statement": "Gradients are used only in these places: dark-slide glows, soft stars, the Welcome headline, hero italic words on expressive slides, and the Read Assets title.",
+      "check": "person",
+      "values": {
+        "dark_glow_ARCHI": "#1F41BB → #4300B1 → #A531DC (0 / 51% / 100%), layer blur 456",
+        "dark_glow_MEP": "#C01048 → #A11043 under #E31B54 → #A11043, blur 456",
+        "dark_glow_CIVIL_proposed": "#0E9384 → #125D56 over #107569 → #125D56, blur 456",
+        "soft_stars": [
+          "#72EDF2→#5151E5",
+          "#00C6FB→#005BEA",
+          "#B39FFF→#6A1ED2",
+          "#CE9FFC→#7367F0",
+          "MEP #FAD0C4→#FF9A9E"
+        ],
+        "welcome_headline": {
+          "ARCHI": "#FF6C6C→#DD7BFF",
+          "MEP": "#FECFEF→#FF989C"
+        },
+        "hero_italic_words": "#F29E62 → #C263B5 → #8A57FD",
+        "read_assets_title": {
+          "ARCHI": "#9B8AFB→#5925DC",
+          "MEP": "#F63D68→#C01048"
+        }
+      },
+      "tags": [
+        "colour",
+        "gradients"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P016",
+        "figma_node": "312:1954",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "The page title says \"only in these five places\" but lists these items."
+    },
+    {
+      "id": "SD-030",
+      "area": "session-decks",
+      "statement": "Two typefaces only: Figtree for every slide text, and Catways (handwritten) for informal callouts only. Never a third typeface. Never Catways for titles or body.",
+      "check": "automatic",
+      "values": {
+        "fonts": [
+          "Figtree",
+          "Catways"
+        ],
+        "figtree_weights": {
+          "Medium": "body",
+          "SemiBold": "labels, titles 56/64",
+          "Bold": "display, headings, emphasis",
+          "Regular": "Read Assets body",
+          "ExtraBold": "rare emphasis"
+        }
+      },
+      "tags": [
+        "fonts"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P017",
+        "figma_node": "312:1982",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-031",
+      "area": "session-decks",
+      "statement": "Figtree italics only for: the waiting-slide hint, Read Assets definitions and subtitles, expressive hero words, and Catways fallbacks.",
       "check": "person",
       "values": {},
       "tags": [
+        "fonts"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P017",
+        "figma_node": "312:1982",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-032",
+      "area": "session-decks",
+      "statement": "Catways: 32–60 px, accent 500 or 400 (Gray 800 on sticky notes), line height 115%, tracking 0. Used for image captions, \"You are here!\", Food for Thought, LMS pointers and side notes. Sentence case, one short phrase.",
+      "check": "automatic",
+      "values": {
+        "size_px_min": 32,
+        "size_px_max": 60,
+        "line_height_percent": 115,
+        "tracking_percent": 0,
+        "colours": [
+          "accent 500",
+          "accent 400",
+          "Gray 800 on sticky notes"
+        ]
+      },
+      "tags": [
+        "fonts",
+        "catways"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P017",
+        "figma_node": "312:1982",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-033",
+      "area": "session-decks",
+      "statement": "If Catways is not installed (or in Google Slides), use Figtree Medium Italic and name the layer \"Hand note (set font: Catways Regular)\".",
+      "check": "automatic",
+      "values": {
+        "fallback_font": "Figtree Medium Italic",
+        "layer_name": "Hand note (set font: Catways Regular)"
+      },
+      "tags": [
+        "fonts",
+        "catways"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P017",
+        "figma_node": "312:1982",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-034",
+      "area": "session-decks",
+      "statement": "Slide text uses the slide type scale (text styles named Slide/…).",
+      "check": "automatic",
+      "values": {
+        "styles": [
+          {
+            "style": "Slide/Display 120 Bold",
+            "size": 120,
+            "weight": "Bold",
+            "line_height": "100%",
+            "tracking": "−1%",
+            "used_for": "Dark statement, Any Questions?"
+          },
+          {
+            "style": "Slide/Display 108 Bold",
+            "size": 108,
+            "weight": "Bold",
+            "note": "+128.9 gradient line",
+            "line_height": "110%",
+            "used_for": "Welcome"
+          },
+          {
+            "style": "Slide/Display 96 Bold",
+            "size": 96,
+            "weight": "Bold",
+            "line_height": "100–110%",
+            "used_for": "Break, Revit task, light statement, Feedback"
+          },
+          {
+            "style": "Slide/Heading 80 Bold",
+            "size": 80,
+            "weight": "Bold",
+            "used_for": "Agenda, discussion question, concept-split title"
+          },
+          {
+            "style": "Slide/Heading 72 Bold",
+            "size": 72,
+            "weight": "Bold",
+            "used_for": "\"Let's head to Revit\""
+          },
+          {
+            "style": "Slide/Title 64 Bold / SemiBold",
+            "size": 64,
+            "used_for": "Content title when long or prominent (judgement)"
+          },
+          {
+            "style": "Slide/Title 56 SemiBold",
+            "size": 56,
+            "weight": "SemiBold",
+            "used_for": "Content title (default)"
+          },
+          {
+            "style": "Slide/Title 56 Bold",
+            "size": 56,
+            "weight": "Bold",
+            "colour": "accent 500",
+            "used_for": "Walkthrough step title"
+          },
+          {
+            "style": "Slide/Body 48 SemiBold / Medium",
+            "size": 48,
+            "line_height": "110–120%",
+            "used_for": "Mentor bio, concept-split body, prompts"
+          },
+          {
+            "style": "Slide/Sub 44 · 40 Medium",
+            "size": "44 / 40",
+            "weight": "Medium",
+            "line_height": "120%",
+            "used_for": "House-rule captions, subtitles"
+          },
+          {
+            "style": "Slide/Label 40 · 36 SemiBold",
+            "size": "40 / 36",
+            "weight": "SemiBold",
+            "line_height": "100% / 125%",
+            "tracking": "0",
+            "used_for": "CTA and timer labels, Session Topic rows"
+          },
+          {
+            "style": "Slide/Body 32 Medium · Bold",
+            "size": 32,
+            "line_height": "125%",
+            "used_for": "Bullets: Bold accent lead-in + Medium body"
+          },
+          {
+            "style": "Slide/Value 32 SemiBold",
+            "size": 32,
+            "weight": "SemiBold",
+            "note": "UPPER for kickers",
+            "used_for": "Card values, kicker labels"
+          },
+          {
+            "style": "Slide/Kicker 28 SemiBold",
+            "size": 28,
+            "weight": "SemiBold",
+            "case": "UPPER",
+            "used_for": "Topic kicker above a step title"
+          },
+          {
+            "style": "Slide/Label · Pill 24 SemiBold",
+            "size": 24,
+            "weight": "SemiBold",
+            "line_height": "100–120%",
+            "tracking": "0 / −1%",
+            "used_for": "Pills (UPPER), step pills, card headings"
+          },
+          {
+            "style": "Slide/Body 24 Medium",
+            "size": 24,
+            "weight": "Medium",
+            "used_for": "Card body: minimum body size"
+          },
+          {
+            "style": "Slide/Caption 20 · Footnote 16",
+            "size": "20 SemiBold / 16 Medium",
+            "line_height": "135%",
+            "used_for": "Grid captions, sources: absolute minimum 14"
+          }
+        ]
+      },
+      "tags": [
+        "type",
+        "text-styles"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P018",
+        "figma_node": "312:1997",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "The table in Figma leaves some line-height and tracking cells blank; only stated values are recorded. The file has 34 Figtree text styles (P005)."
+    },
+    {
+      "id": "SD-035",
+      "area": "session-decks",
+      "statement": "Emphasis only by weight (Medium → SemiBold or Bold) and colour (accent 500/600, or the kicker colour). No underline, no strikethrough, no text shadow, no outline text.",
+      "check": "automatic",
+      "values": {
+        "banned": [
+          "underline",
+          "strikethrough",
+          "text shadow",
+          "outline text"
+        ]
+      },
+      "tags": [
+        "type",
+        "text"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P019",
+        "figma_node": "312:2203",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-036",
+      "area": "session-decks",
+      "statement": "Sentence case for titles and body. Title Case only for Revit task lines, software features, session names and proper names. ALL CAPS only through the text-case setting on kickers, pills, card headings and topic kickers; type them in sentence case.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "type",
+        "text",
+        "copy"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P019",
+        "figma_node": "312:2203",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-037",
+      "area": "session-decks",
+      "statement": "Tracking: −1% for headings and body; 0 for labels, pills, numbers and Catways.",
+      "check": "automatic",
+      "values": {
+        "headings_body_percent": -1,
+        "labels_pills_numbers_catways_percent": 0
+      },
+      "tags": [
+        "type",
+        "text"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P019",
+        "figma_node": "312:2203",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-038",
+      "area": "session-decks",
+      "statement": "Minimum text sizes: 24 px body, 16 px footnotes and sources, 14 px absolute minimum. 32 px is the target for anything learners must read.",
+      "check": "automatic",
+      "values": {
+        "body_min_px": 24,
+        "footnote_min_px": 16,
+        "absolute_min_px": 14,
+        "target_px": 32
+      },
+      "tags": [
+        "type",
+        "text",
+        "accessibility"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P019",
+        "figma_node": "312:2203",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Target of 32 px from P145."
+    },
+    {
+      "id": "SD-039",
+      "area": "session-decks",
+      "statement": "Text sizing: single-line display text hugs (Auto width) and is centred by position. Anything that can wrap has a fixed width with Auto height. Grid labels use fixed boxes centred both ways.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "type",
+        "text",
+        "layout"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P019",
+        "figma_node": "312:2203",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-040",
+      "area": "session-decks",
+      "statement": "Lists use real list formatting (bullets), list spacing 16, with lead-in words in Bold accent followed by Medium body.",
+      "check": "automatic",
+      "values": {
+        "list_spacing_px": 16
+      },
+      "tags": [
+        "type",
+        "text",
+        "lists"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P019",
+        "figma_node": "312:2203",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-041",
+      "area": "session-decks",
+      "statement": "Punctuation: curly quotes and apostrophes (’), the ellipsis character (…), and exclamation marks on prompts and cues.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "type",
+        "text",
+        "copy"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P019",
+        "figma_node": "312:2203",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-042",
+      "area": "session-decks",
+      "statement": "Slides are 1920 × 1080, clip content on, no layout grid. Outer margin 50 px: content sits between x 50 and x 1870, y 50 and y 1030.",
+      "check": "automatic",
+      "values": {
+        "width_px": 1920,
+        "height_px": 1080,
+        "margin_px": 50,
+        "content_x": [
+          50,
+          1870
+        ],
+        "content_y": [
+          50,
+          1030
+        ],
+        "centre_axis_x": 960,
+        "lowest_content_edge_y": [
+          1004,
+          1030
+        ]
+      },
+      "tags": [
+        "grid",
+        "layout"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P020",
+        "figma_node": "312:2211",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-043",
+      "area": "session-decks",
+      "statement": "Two-column split: text x 50–959 (left column ≤ 909 wide), image x 1009–1870 (861 × 980 at 1009, 50), gutter 50.",
+      "check": "automatic",
+      "values": {
+        "text_x": [
+          50,
+          959
+        ],
+        "text_max_width_px": 909,
+        "image": {
+          "x": 1009,
+          "y": 50,
+          "width_px": 861,
+          "height_px": 980
+        },
+        "gutter_px": 50
+      },
+      "tags": [
+        "grid",
+        "layout",
+        "images"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P020",
+        "figma_node": "312:2211",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-044",
+      "area": "session-decks",
+      "statement": "Content titles are 56 or 64, centred at y 110 on the centre axis (x 960); subtitle 40 Medium at y 192.",
+      "check": "automatic",
+      "values": {
+        "title_sizes_px": [
+          56,
+          64
+        ],
+        "title_y": 110,
+        "subtitle": {
+          "size_px": 40,
+          "weight": "Medium",
+          "y": 192
+        }
+      },
+      "tags": [
+        "grid",
+        "layout",
+        "type"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P020",
+        "figma_node": "312:2211",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-045",
+      "area": "session-decks",
+      "statement": "Walkthrough slides: topic kicker 28 at y 72, step title 56 at y 107, content from y 212 (title band y 72–169).",
+      "check": "automatic",
+      "values": {
+        "kicker_y": 72,
+        "step_title_y": 107,
+        "content_from_y": 212
+      },
+      "tags": [
+        "grid",
+        "layout",
+        "walkthrough"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P020",
+        "figma_node": "312:2211",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-046",
+      "area": "session-decks",
+      "statement": "Agenda grid: left column at x 142; topic rows at x 947 (with icon) or x 1025 (title only).",
+      "check": "automatic",
+      "values": {
+        "left_column_x": 142,
+        "rows_x_with_icon": 947,
+        "rows_x_title_only": 1025
+      },
+      "tags": [
+        "grid",
+        "layout",
+        "agenda"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P020",
+        "figma_node": "312:2211",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-047",
+      "area": "session-decks",
+      "statement": "Corner radius scale: 120 for pills, discs and badges; 24 for topic rows, step pills and connector elbows; 16 for cards, tiles and tree boxes; 12 for kicker tiles, CTA, highlight boxes and the name card; 8 for logo tiles. 32 is for Read Assets cards and banners, never on slide images.",
+      "check": "automatic",
+      "values": {
+        "8": "Images with short side < 300; logo tiles",
+        "12": "Kicker tiles, CTA, highlight boxes, name card",
+        "16": "Images with short side 300–799; cards, tiles, tree boxes",
+        "24": "Images with short side ≥ 800; topic rows, step pills, connector elbows",
+        "32": "Read Assets cards and banners; never on slide images",
+        "120": "Pills, discs, badges (full)"
+      },
+      "tags": [
+        "radius",
+        "shape"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P021",
+        "figma_node": "312:2277",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-048",
+      "area": "session-decks",
+      "statement": "Image and screenshot corner radius goes by the shorter side: 800 px or more → 24; 300–799 px → 16; under 300 px → 8. Corner smoothing 100%. Radius 0 only for edge-to-edge images, illustrations, or inside a masked card.",
+      "check": "automatic",
+      "values": {
+        "short_side_800_plus": 24,
+        "short_side_300_to_799": 16,
+        "short_side_under_300": 8,
+        "corner_smoothing_percent": 100
+      },
+      "tags": [
+        "radius",
+        "images",
+        "screenshots"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P099",
+        "figma_node": "312:7955",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Rule from 27 Oct 2026 feedback (changelog v1.2)."
+    },
+    {
+      "id": "SD-049",
+      "area": "session-decks",
+      "statement": "Strokes are always inside. Cards: accent 300, 3 px. Highlight boxes: accent 500, 4 px.",
+      "check": "automatic",
+      "values": {
+        "align": "inside",
+        "cards": {
+          "colour": "accent 300",
+          "px": 3
+        },
+        "highlight_boxes": {
+          "colour": "accent 500",
+          "px": 4
+        }
+      },
+      "tags": [
+        "stroke",
+        "shape"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P021",
+        "figma_node": "312:2277",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-050",
+      "area": "session-decks",
+      "statement": "Dashed lines: connectors 3 px, dash 12-10, radius 24 at elbows (Gray 300 on agenda, accent 300 in diagrams). Concept tiles 2 px, dash 8-4. Step rails 4 px, dash 8-2.",
+      "check": "automatic",
+      "values": {
+        "connectors": {
+          "px": 3,
+          "dash": [
+            12,
+            10
+          ],
+          "elbow_radius_px": 24,
+          "agenda_colour": "Gray 300",
+          "diagram_colour": "accent 300"
+        },
+        "concept_tiles": {
+          "px": 2,
+          "dash": [
+            8,
+            4
+          ]
+        },
+        "step_rails": {
+          "px": 4,
+          "dash": [
+            8,
+            2
+          ]
+        }
+      },
+      "tags": [
+        "stroke",
+        "arrows",
+        "diagrams"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P021",
+        "figma_node": "312:2277",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-051",
+      "area": "session-decks",
+      "statement": "No shadows, except the mentor's company-logo tile (offset 0/1.8, blur 3.5, black 25%).",
+      "check": "automatic",
+      "values": {
+        "only_exception": "Company Logo Tile",
+        "exception_shadow": {
+          "x": 0,
+          "y": 1.8,
+          "blur": 3.5,
+          "colour": "black 25%"
+        }
+      },
+      "tags": [
+        "effects",
+        "shadow"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P021",
+        "figma_node": "312:2277",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-052",
+      "area": "session-decks",
+      "statement": "Blur is used only on the dark-slide glow ellipses (layer blur 456; 550 on Any Questions).",
+      "check": "automatic",
+      "values": {
+        "layer_blur": 456,
+        "layer_blur_any_questions": 550
+      },
+      "tags": [
+        "effects",
+        "blur"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P021",
+        "figma_node": "312:2277",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-053",
+      "area": "session-decks",
+      "statement": "Blend modes in use: COLOR (accent or Gray 100 tint over images), MULTIPLY (image under a tint), OVERLAY (noise).",
+      "check": "automatic",
+      "values": {
+        "allowed": [
+          "COLOR",
+          "MULTIPLY",
+          "OVERLAY"
+        ]
+      },
+      "tags": [
+        "effects",
+        "blend"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P021",
+        "figma_node": "312:2277",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-054",
+      "area": "session-decks",
+      "statement": "Three background types. Plain white: default for every teaching slide. Light soft: mentor (T04), light statements (T12), topic summary (T20), feedback (T22). Dark: waiting and welcome, section statements, Revit cues, break, any questions.",
+      "check": "automatic",
+      "values": {
+        "plain_white": "T03, T05–T10, T13–T19, T23–T41 (as written on P023)",
+        "light_soft": [
+          "T04",
+          "T12",
+          "T20",
+          "T22"
+        ],
+        "dark": [
+          "T01",
+          "T02",
+          "T11",
+          "T13",
+          "T14",
+          "T21"
+        ]
+      },
+      "tags": [
+        "backgrounds"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P023",
+        "figma_node": "312:2340",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "P023 lists T13 under plain white, but T13 (Revit cue) is specified with a dark background on P056 and in the dark list on the same page."
+    },
+    {
+      "id": "SD-055",
+      "area": "session-decks",
+      "statement": "Dark slides mark transitions (a new part, a change of activity). Teaching always happens on white. Never put body copy, screenshots, diagrams or bullets on a dark slide.",
+      "check": "automatic",
+      "values": {},
+      "tags": [
+        "backgrounds",
+        "dark"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P023",
+        "figma_node": "312:2340",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-056",
+      "area": "session-decks",
+      "statement": "Dark background recipe, bottom to top: black frame fill, soft stars, glow ellipse(s) with blur 456, noise tile on OVERLAY, wordmark. Use the Background / Dark component and swap its variant to the deck's track; the glows are not variable-driven.",
+      "check": "person",
+      "values": {
+        "frame_fill": "#000000",
+        "soft_stars": {
+          "ARCHI": "2 stars, 540–1010 px, rotated 8–18°, opacity 0.3–0.7, one off the left edge, one off the right/bottom",
+          "MEP_CIVIL": "1 star (−191,688, 605 px, 18°), MEP #FAD0C4→#FF9A9E, opacity 0.2"
+        },
+        "glow": {
+          "ARCHI": "1575×2357, blur 456",
+          "MEP_CIVIL": "two: 1669×2498 and 2090×3128, blur 456"
+        },
+        "noise": {
+          "ARCHI": "OVERLAY, opacity 1 (0.5 on openers)",
+          "MEP_CIVIL": "OVERLAY, layer opacity 0.5"
+        },
+        "wordmark": "Dark variant at 50,50; Opener variant on T01/T02",
+        "component_node": "10:170",
+        "opening_layout": "T01–T02: one large flower bottom-left"
+      },
+      "tags": [
+        "backgrounds",
+        "dark"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P024",
+        "figma_node": "312:2357",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-057",
+      "area": "session-decks",
+      "statement": "Light soft background: white (or Gray 50) frame, two soft stars in accent gradients mostly off-canvas in opposite corners, a white glow ellipse on top (blur 456), then the noise tile (OVERLAY). Wordmark: Light variant.",
+      "check": "person",
+      "values": {
+        "stars": "top-left 640 px at 15°, bottom-right 820 px at 12°, opacity 0.5 and 0.7",
+        "glow": "white, rotated −90°, blur 456; 0.9 opacity in MEP",
+        "mentor_slide_T04": "stars at opacity 0.3, glow blur 400",
+        "component_node": "10:171"
+      },
+      "tags": [
+        "backgrounds",
+        "light-soft"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P025",
+        "figma_node": "312:2416",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-058",
+      "area": "session-decks",
+      "statement": "Soft star: always rotated 8–18°, always partly off-canvas, always behind content. Never a bullet, icon, frame or container; never fully on-canvas in the content area.",
+      "check": "person",
+      "values": {
+        "arm_width": "20% of the star size",
+        "corner_radius": "16 up to 650 px, 24 above",
+        "rotation_deg": [
+          8,
+          18
+        ],
+        "opacity": {
+          "dark": "0.2–0.7",
+          "light_soft": "0.5–0.7",
+          "mentor": 0.3
+        },
+        "sparkle": "small white star (≈47 px) allowed next to a headline (Break slide)"
+      },
+      "tags": [
+        "decoration",
+        "soft-star"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P026",
+        "figma_node": "312:2427",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-059",
+      "area": "session-decks",
+      "statement": "Hand-drawn marks are accents, not structure: never more than two per slide, never on dark slides.",
+      "check": "automatic",
+      "values": {
+        "max_per_slide": 2,
+        "underline": "accent 400, under the last line of the mentor bio only",
+        "curved_arrow": "accent 300, links a Catways caption to the thing it describes",
+        "pointer_arrow": "accent 300 for \"You are here\"; Success 500 for \"Last Session\""
+      },
+      "tags": [
+        "decoration",
+        "hand-drawn",
+        "catways"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P027",
+        "figma_node": "312:2436",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-060",
+      "area": "session-decks",
+      "statement": "Always insert an instance of a library component; never redraw one by hand. Never detach instances: override text, fills and visibility only.",
+      "check": "automatic",
+      "values": {
+        "component_count": 26
+      },
+      "tags": [
+        "components",
+        "instances"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P028",
+        "figma_node": "312:2448",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Detach rule from P118 and P126."
+    },
+    {
+      "id": "SD-061",
+      "area": "session-decks",
+      "statement": "Label Pill: Studio = Success 500; current session = accent 500; other sessions = Gray 400. Height 44, padding 12/24, gap 12, radius 120; marker 20×20 + 24 SemiBold UPPER white.",
+      "check": "automatic",
+      "values": {
+        "height_px": 44,
+        "padding": "12/24",
+        "gap_px": 12,
+        "radius_px": 120,
+        "text": "24 SemiBold UPPER white",
+        "fills": {
+          "Studio": "Success 500",
+          "Current session": "accent 500",
+          "Other session": "Gray 400"
+        }
+      },
+      "tags": [
+        "components",
+        "label-pill"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P030",
+        "figma_node": "312:2660",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-062",
+      "area": "session-decks",
+      "statement": "Number Badge: accent 100 fill, accent 300 inside stroke (2 px S/M, 3 px L), number SemiBold accent 500. Diameters 38 / 50 / 66 for S / M / L. Leader lines dashed accent 300, 3 px, dash 12-10.",
+      "check": "automatic",
+      "values": {
+        "diameters_px": {
+          "S": 38,
+          "M": 50,
+          "L": 66
+        },
+        "number_size": {
+          "S": 22.8,
+          "M": 28,
+          "L": 34.2
+        },
+        "leader": {
+          "colour": "accent 300",
+          "px": 3,
+          "dash": [
+            12,
+            10
+          ]
+        }
+      },
+      "tags": [
+        "components",
+        "number-badge"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P030",
+        "figma_node": "312:2660",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-063",
+      "area": "session-decks",
+      "statement": "Step Pill: Active = accent 100 fill + accent 600 text. Not yet reached = Gray 100 + Gray 400 text. Fixed width (223 in a left rail, or the width of the screenshot below it), padding 24, radius 24. Do not reuse the old #ececed + near-white style: unreadable.",
+      "check": "automatic",
+      "values": {
+        "rail_width_px": 223,
+        "padding_px": 24,
+        "radius_px": 24,
+        "active": {
+          "fill": "accent 100",
+          "text": "accent 600"
+        },
+        "upcoming": {
+          "fill": "Gray 100",
+          "text": "Gray 400"
+        }
+      },
+      "tags": [
+        "components",
+        "step-pill"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P030",
+        "figma_node": "312:2660",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-064",
+      "area": "session-decks",
+      "statement": "Timer Chip: accent 950 fill, radius 16, padding 20/36, gap 12; stopwatch 32 + 40 SemiBold accent 300. Centred above the Revit title.",
+      "check": "automatic",
+      "values": {
+        "fill": "accent 950",
+        "radius_px": 16,
+        "padding": "20/36",
+        "text": "40 SemiBold accent 300"
+      },
+      "tags": [
+        "components",
+        "timer-chip",
+        "T13"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P031",
+        "figma_node": "312:2692",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-065",
+      "area": "session-decks",
+      "statement": "CTA Button: Welcome-slide button: accent 700, radius 12, padding 20/32, gap 10; play 32 + 40 SemiBold accent 100.",
+      "check": "automatic",
+      "values": {
+        "fill": "accent 700",
+        "radius_px": 12,
+        "padding": "20/32",
+        "text": "40 SemiBold accent 100"
+      },
+      "tags": [
+        "components",
+        "cta-button",
+        "T02"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P031",
+        "figma_node": "312:2692",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-066",
+      "area": "session-decks",
+      "statement": "Icon Disc: House-rules disc 232×232 (padding 56, icon 120 white). Fills in order: Success 500, Warning 500, Blue 500, Purple 500; fixed, not track colours. LMS disc 128×128, padding 32, Error 500, log-in-02 icon 64.",
+      "check": "automatic",
+      "values": {
+        "size_px": 232,
+        "fills_in_order": [
+          "Success 500",
+          "Warning 500",
+          "Blue 500",
+          "Purple 500"
+        ],
+        "lms_disc": {
+          "size_px": 128,
+          "fill": "Error 500",
+          "icon": "log-in-02"
+        }
+      },
+      "tags": [
+        "components",
+        "icon-disc",
+        "T03"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P031",
+        "figma_node": "312:2692",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-067",
+      "area": "session-decks",
+      "statement": "Image Placeholder: Stand-in for any raster. Fill it with the real image (CROP or FILL) and remove the dashed stroke. Never ship a slide with a placeholder visible.",
+      "check": "automatic",
+      "values": {},
+      "tags": [
+        "components",
+        "image-placeholder",
+        "images"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P032",
+        "figma_node": "312:2711",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-068",
+      "area": "session-decks",
+      "statement": "Screenshot Frame: IMAGE fill (CROP), Gray 300 3 px inside stroke, corner smoothing 100%, radius by the shorter side (24 / 16 / 8).",
+      "check": "automatic",
+      "values": {
+        "scale_mode": "CROP",
+        "stroke": "Gray 300 3 px inside"
+      },
+      "tags": [
+        "components",
+        "screenshot-frame",
+        "screenshots"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P032",
+        "figma_node": "312:2711",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-069",
+      "area": "session-decks",
+      "statement": "Highlight Box: Place exactly over the UI element on a screenshot. Two layers: accent 500 fill with blend COLOR + accent 500 4 px inside stroke. Radius 12 (24 large, 8 small). One highlight box per screenshot. Leader to a label: dashed accent 400, 4 px, dash 8-4.",
+      "check": "automatic",
+      "values": {
+        "fill": "accent 500, blend COLOR",
+        "stroke": "accent 500 4 px inside",
+        "radius_px": 12,
+        "max_per_screenshot": 1,
+        "leader": {
+          "colour": "accent 400",
+          "px": 4,
+          "dash": [
+            8,
+            4
+          ]
+        }
+      },
+      "tags": [
+        "components",
+        "highlight-box",
+        "screenshots"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P032",
+        "figma_node": "312:2711",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-070",
+      "area": "session-decks",
+      "statement": "Callout Label: accent 200, radius 16, padding 20/32, 36 Medium Gray 800. Connector: elbow, accent 400, 4 px, dash 8-4, radius 16. MEP variant uses filled accent 500 with white 32 SemiBold.",
+      "check": "automatic",
+      "values": {
+        "fill": "accent 200",
+        "radius_px": 16,
+        "text": "36 Medium Gray 800",
+        "connector": {
+          "colour": "accent 400",
+          "px": 4,
+          "dash": [
+            8,
+            4
+          ],
+          "radius_px": 16
+        }
+      },
+      "tags": [
+        "components",
+        "callout-label",
+        "diagrams"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P032",
+        "figma_node": "312:2711",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-071",
+      "area": "session-decks",
+      "statement": "Session Topics: Agenda row with four states: Default, Current, Upcoming, Completed. Title pill 845 wide, padding 24/32, radius 24, stroke 4 inside, 36 SemiBold line height 125%, one line with ellipsis. With icon: 48 icon + 30 gap + pill = 923 wide. Rows at x 947 (with icon) or 1025 (title only), pitch 133.",
+      "check": "automatic",
+      "values": {
+        "states": [
+          "Default",
+          "Current",
+          "Upcoming",
+          "Completed"
+        ],
+        "pill": {
+          "width_px": 845,
+          "padding": "24/32",
+          "radius_px": 24,
+          "stroke_px": 4,
+          "text": "36 SemiBold, lh 125%, one line, ellipsis"
+        },
+        "row_with_icon_width_px": 923,
+        "row_pitch_px": 133,
+        "rail": {
+          "x": 971,
+          "px": 4,
+          "colour": "Gray 300",
+          "length_px": 532,
+          "completed_colour": "Success 500"
+        },
+        "icons": {
+          "current": "accent 400 on accent 100",
+          "default_upcoming": "Gray 300 on Gray 100",
+          "completed": "check-verified-02 in Success 500 on a white 39 px circle"
+        }
+      },
+      "tags": [
+        "components",
+        "session-topics",
+        "agenda",
+        "progress",
+        "T08",
+        "T09",
+        "T35",
+        "T40"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P033",
+        "figma_node": "312:2734",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-072",
+      "area": "session-decks",
+      "statement": "Session Card: 366×214: Box 366×192 at y 22 (Gray 50, radius 16, padding 54/24/24/24) + label pill at (24,0) + 116×115 play disc inside the Box with clip content on, at (270,−20), so the card corner trims it.",
+      "check": "automatic",
+      "values": {
+        "width_px": 366,
+        "height_px": 214,
+        "box": {
+          "fill": "Gray 50",
+          "radius_px": 16
+        },
+        "disc": {
+          "size": "116×115",
+          "position": "(270,−20)",
+          "clipped": true
+        }
+      },
+      "tags": [
+        "components",
+        "session-card",
+        "session-cards"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P033",
+        "figma_node": "312:2734",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-073",
+      "area": "session-decks",
+      "statement": "Module Card: 634×202 (Gray 50, radius 16, padding 24, gap 12): 24 SemiBold UPPER Gray 400 heading + 32 SemiBold Gray 800 value. Success 100 disc with layers icon in Success 300, clipped by the card corner. Cards stack at (50,257) and (50,509) under the Studio pill at (50,190).",
+      "check": "automatic",
+      "values": {
+        "width_px": 634,
+        "height_px": 202,
+        "fill": "Gray 50",
+        "radius_px": 16
+      },
+      "tags": [
+        "components",
+        "module-card",
+        "T06",
+        "T07",
+        "T39",
+        "T41"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P033",
+        "figma_node": "312:2734",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-074",
+      "area": "session-decks",
+      "statement": "Tree Box: Root accent 500 + 48 SemiBold white; child accent 400 + 40 SemiBold white; leaf accent 100 + 24 SemiBold accent 500. Not-yet-revealed = Gray 400 at 20% fill. Padding 20/40 (leaf 20/24), radius 16. Connectors dashed 3 px, dash 12-10, radius 24, accent 300.",
+      "check": "automatic",
+      "values": {
+        "variants": [
+          "Root",
+          "Child",
+          "Leaf",
+          "Not revealed"
+        ],
+        "not_revealed": "Gray 400 at 20%"
+      },
+      "tags": [
+        "components",
+        "tree-box",
+        "diagrams",
+        "T18",
+        "T25"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P034",
+        "figma_node": "312:2760",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-075",
+      "area": "session-decks",
+      "statement": "Summary Card: 535 wide × 228 (row 1) or 286 (row 2); Gray 100, stroke accent 300 3 px, radius 16. Badge L straddles the top edge. Title 40 Bold accent 500; body 24 Medium Gray 800. Grid x 75/693/1311, rows y 350/651.",
+      "check": "automatic",
+      "values": {
+        "width_px": 535,
+        "grid_x": [
+          75,
+          693,
+          1311
+        ],
+        "grid_y": [
+          350,
+          651
+        ]
+      },
+      "tags": [
+        "components",
+        "summary-card"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P034",
+        "figma_node": "312:2760",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-076",
+      "area": "session-decks",
+      "statement": "Concept Tile: 279×279 tiles in a 3×3 grid at x 471/822/1171, y 72/411/751. Outer tiles: dashed accent 500 2 px (dash 8-4), radius 16, caption 20 SemiBold accent 300. Centre tile: accent 100 + 32 SemiBold accent 500.",
+      "check": "automatic",
+      "values": {
+        "size_px": 279,
+        "grid_x": [
+          471,
+          822,
+          1171
+        ],
+        "grid_y": [
+          72,
+          411,
+          751
+        ]
+      },
+      "tags": [
+        "components",
+        "concept-tile",
+        "T17",
+        "T20"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P034",
+        "figma_node": "312:2760",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-077",
+      "area": "session-decks",
+      "statement": "Definition Chip and Definition Card: Chip 633×98 at (108,270): white, accent 500 stroke 4, radius 16, 48 Bold accent 500 UPPER. Card 660×400 at (95,410): accent 500, radius 16, 36 Bold white heading + 36 Regular white body, centred, line height 120%.",
+      "check": "automatic",
+      "values": {
+        "chip": {
+          "x": 108,
+          "y": 270,
+          "width_px": 633,
+          "height_px": 98
+        },
+        "card": {
+          "x": 95,
+          "y": 410,
+          "width_px": 660,
+          "height_px": 400
+        }
+      },
+      "tags": [
+        "components",
+        "definition-chip-and-definition-card",
+        "T24"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P035",
+        "figma_node": "312:2789",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-078",
+      "area": "session-decks",
+      "statement": "Match Bar: Left bars 840×100 (accent 500) at x 218 with A–E discs; right bars 394×100 (Blue 500) at x 1308 with 1–5 discs. Pitch ≈128 from y 244. 40 SemiBold white, radius 16.",
+      "check": "automatic",
+      "values": {
+        "left": {
+          "fill": "accent 500"
+        },
+        "right": {
+          "fill": "Blue 500"
+        },
+        "pitch_px": 128
+      },
+      "tags": [
+        "components",
+        "match-bar",
+        "T33"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P035",
+        "figma_node": "312:2789",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-079",
+      "area": "session-decks",
+      "statement": "Phase Pill: 250×134, radius 120, 26 SemiBold white, centred; 270 pitch. Past phases warm tints (Warning 200→400), current = accent 500, future = Gray 400.",
+      "check": "automatic",
+      "values": {
+        "width_px": 250,
+        "height_px": 134,
+        "pitch_px": 270
+      },
+      "tags": [
+        "components",
+        "phase-pill",
+        "T36"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P035",
+        "figma_node": "312:2789",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-080",
+      "area": "session-decks",
+      "statement": "Side Tab: Tabs 453×150 at x 50, y 249 + 187·n, radius 16. Active: accent 500 + accent 400 stroke 3 + white text. Inactive: Gray 50 + Gray 100 stroke + Gray 400 text.",
+      "check": "automatic",
+      "values": {
+        "width_px": 453,
+        "height_px": 150,
+        "x": 50,
+        "y_first": 249,
+        "pitch_px": 187
+      },
+      "tags": [
+        "components",
+        "side-tab",
+        "T37"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P036",
+        "figma_node": "312:2815",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-081",
+      "area": "session-decks",
+      "statement": "Mentor set: Speech Bubble 332×217 at (761,245): accent 200 fill, accent 400 stroke 2, radius 16, 45 SemiBold accent 700. Name Card 485×119 at (1358,698): accent 25, accent 400 stroke 2, radius 12; name 51 Bold Gray 800, role 30 Regular Gray 600. Company Logo Tile 224×103 at (885,796): accent 25, accent 400 stroke 3, radius 8, the only drop shadow in the system.",
+      "check": "automatic",
+      "values": {},
+      "tags": [
+        "components",
+        "mentor-set",
+        "T04",
+        "mentor"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P036",
+        "figma_node": "312:2815",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-082",
+      "area": "session-decks",
+      "statement": "Kicker placement: at x 50, first thing below the wordmark. Tile 80×80 (radius 12, icon 56) at y 212; label 32 SemiBold UPPER at y 312; divider 4 px, 660–909 wide, at y 398; content starts at y 446. Compact placement: tile at y 129–149 when the slide needs the height.",
+      "check": "automatic",
+      "values": {
+        "x": 50,
+        "tile": {
+          "y": 212,
+          "size_px": 80,
+          "radius_px": 12,
+          "icon_px": 56
+        },
+        "label": {
+          "y": 312,
+          "text": "32 SemiBold UPPER"
+        },
+        "divider": {
+          "y": 398,
+          "px": 4,
+          "width_px": [
+            660,
+            909
+          ]
+        },
+        "content_y": 446,
+        "compact_tile_y": [
+          129,
+          149
+        ]
+      },
+      "tags": [
+        "kickers",
+        "layout"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P038",
+        "figma_node": "312:2848",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Turn the Divider property off when the title sits beside, not below, the kicker."
+    },
+    {
+      "id": "SD-083",
+      "area": "session-decks",
+      "statement": "One kicker per slide. Never stack two kickers. Never use a kicker on a dark slide.",
+      "check": "automatic",
+      "values": {
+        "max_per_slide": 1
+      },
+      "tags": [
+        "kickers"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P038",
+        "figma_node": "312:2848",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Exception on P040: a corner kicker may combine with a left kicker only when the slide is a Recall."
+    },
+    {
+      "id": "SD-084",
+      "area": "session-decks",
+      "statement": "Twelve kicker types, each with a fixed colour family.",
+      "check": "automatic",
+      "values": {
+        "types": [
+          {
+            "type": "Mentor",
+            "use": "Mentor intro slide (T04)",
+            "colour": "accent"
+          },
+          {
+            "type": "Summary",
+            "use": "Let's summarise / topic summary",
+            "colour": "accent"
+          },
+          {
+            "type": "Recap",
+            "use": "Last-session recap (T40)",
+            "colour": "accent"
+          },
+          {
+            "type": "Quiz",
+            "use": "Quiz instructions before the poll",
+            "colour": "accent"
+          },
+          {
+            "type": "Discuss",
+            "use": "Open question to the room; answers in chat",
+            "colour": "Warning"
+          },
+          {
+            "type": "Recall",
+            "use": "Retrieval of an earlier concept",
+            "colour": "Warning"
+          },
+          {
+            "type": "Do you remember",
+            "use": "Softer recall of an older session",
+            "colour": "Warning"
+          },
+          {
+            "type": "Think",
+            "use": "Reflection prompt; no answer expected",
+            "colour": "secondary (ARCHI Blue · MEP Orange dark · CIVIL Teal or Warning)"
+          },
+          {
+            "type": "Key slide",
+            "use": "The one slide to screenshot",
+            "colour": "Error"
+          },
+          {
+            "type": "Remember",
+            "use": "Rule or gotcha that must stick",
+            "colour": "Error"
+          },
+          {
+            "type": "Checkpoint",
+            "use": "End-of-part check before moving on",
+            "colour": "Success"
+          },
+          {
+            "type": "Milestone",
+            "use": "Project milestone or deliverable",
+            "colour": "Green"
+          }
+        ]
+      },
+      "tags": [
+        "kickers",
+        "colour"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P039",
+        "figma_node": "312:2868",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Colour meaning (P040): accent = course structure; Warning = learner participation; Error = must-remember content; Success/Green = progress."
+    },
+    {
+      "id": "SD-085",
+      "area": "session-decks",
+      "statement": "Kicker label text is fixed per type; do not edit it. Approved wording: \"Let's recall!\", \"Let's think\", \"Let's discuss!\", \"Do you remember?\", \"Note down\", \"Remember\". No other phrasings. Type in sentence case; the component renders UPPER.",
+      "check": "automatic",
+      "values": {
+        "approved_wording": [
+          "Let’s recall!",
+          "Let’s think",
+          "Let’s discuss!",
+          "Do you remember?",
+          "Note down",
+          "Remember"
+        ]
+      },
+      "tags": [
+        "kickers",
+        "copy"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P040",
+        "figma_node": "312:9225",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-086",
+      "area": "session-decks",
+      "statement": "Corner kickers sit top-right: tile at (1790,136), label right-aligned ending at x 1870, y 236, no divider. Note down (Blue 700) = learners should copy this down. Question (Error) = a quiz-style question on a teaching slide.",
+      "check": "automatic",
+      "values": {
+        "tile": {
+          "x": 1790,
+          "y": 136
+        },
+        "label_right_edge_x": 1870,
+        "label_y": 236,
+        "types": {
+          "Note down": "Blue 700",
+          "Question": "Error"
+        }
+      },
+      "tags": [
+        "kickers",
+        "corner-kicker",
+        "T30",
+        "T31"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P040",
+        "figma_node": "312:9225",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-087",
+      "area": "session-decks",
+      "statement": "T01 Waiting & readability check: Dark background, Opener wordmark. Only slide where the Opener wordmark is used besides T02. Readability-check line must be legible from the back row: keep it 48 px+. Add the two GIFs at runtime in Google Slides; do not bake them into the frame.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "templates",
+        "T01"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P044",
+        "figma_node": "312:3083",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "The layer table on the same page lists the readability line at 24 Medium, while the rule says 48 px+. Vignesh to confirm."
+    },
+    {
+      "id": "SD-088",
+      "area": "session-decks",
+      "statement": "T02 Welcome to today’s session: Line 1 of the headline stays white; line 2 uses the track text gradient (ARCHI #FF6C6C→#DD7BFF, MEP #FECFEF→#FF989C). Artwork sits under the noise layer, flush to the right edge. Session title, not module title, goes in the sub-line.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "templates",
+        "T02"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P045",
+        "figma_node": "312:3160",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-089",
+      "area": "session-decks",
+      "statement": "T03 House rules: Icon disc colours are fixed (Success, Warning, Blue), never track coloured. Exactly three rules, centred on x 496 / 960 / 1424; captions max two lines. LMS reminder stays at the bottom.",
+      "check": "automatic",
+      "values": {
+        "rule_count": 3,
+        "disc_centres_x": [
+          496,
+          960,
+          1424
+        ],
+        "caption_max_lines": 2
+      },
+      "tags": [
+        "templates",
+        "T03"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P046",
+        "figma_node": "312:3237",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-090",
+      "area": "session-decks",
+      "statement": "T04 Meet your mentor: Light soft background. Portrait must be background-removed and clipped in the accent 300 card. Underline mark only under the last bio line. Max one company logo tile.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "templates",
+        "T04"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P047",
+        "figma_node": "312:3359",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Card radius: P047 says r16; P100 says r32. Vignesh to confirm."
+    },
+    {
+      "id": "SD-091",
+      "area": "session-decks",
+      "statement": "T05 Mentor projects: First session of a module only. Up to three project photos, radius 16, equal height. Catways captions with curved arrows; one caption per photo.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "templates",
+        "T05"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P048",
+        "figma_node": "312:3463",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-092",
+      "area": "session-decks",
+      "statement": "T06 Studio & module map: Use only when studio context is needed. One module card per module; current module first. Studio pill uses Success 500.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "templates",
+        "T06"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P049",
+        "figma_node": "312:3567",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-093",
+      "area": "session-decks",
+      "statement": "T07 Module sessions (A · B · C): Three versions. A · All sessions: every session card in the current (purple) state, no pointer. B · Last session: sessions 2+ only; previous session card green with a green \"Last Session\" pointer; every other card at 40% with Gray pills. C · You are here: session 1 only; session 1 card purple with a purple \"You are here!\" pointer; every other card at 40% with Gray pills. B and C are never used in the same session. Connectors are dashed with arrowheads. Session 1: A → C → T39. Session 2 onwards: A → B → T40 → recap → T39.",
+      "check": "automatic",
+      "values": {
+        "versions": {
+          "A": "All sessions",
+          "B": "Last session (sessions 2+)",
+          "C": "You are here (session 1)"
+        },
+        "order_session_1": [
+          "T07 A",
+          "T07 C",
+          "T39"
+        ],
+        "order_session_2_plus": [
+          "T07 A",
+          "T07 B",
+          "T40",
+          "T39"
+        ]
+      },
+      "tags": [
+        "templates",
+        "T07",
+        "session-cards",
+        "you-are-here"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P050",
+        "figma_node": "312:3635",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Draft 2 change. The older page has a single T07. T41 Last session pointer still exists as a template and overlaps with T07 B; see README open questions."
+    },
+    {
+      "id": "SD-094",
+      "area": "session-decks",
+      "statement": "T09 Agenda progress: Repeat before every topic and update the row states each time: completed = Success green with check, current = accent, upcoming = grey. Title \"Let's start with the first topic!\" for the first topic, then \"Let's head to the next topic!\".",
+      "check": "automatic",
+      "values": {
+        "title_first": "Let’s start with the first topic!",
+        "title_next": "Let’s head to the next topic!"
+      },
+      "tags": [
+        "templates",
+        "T09",
+        "progress",
+        "agenda"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P052",
+        "figma_node": "312:3906",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-095",
+      "area": "session-decks",
+      "statement": "T10 Let’s discuss: Discuss kicker; one keyword in Warning 400. Image fills the right half (861×980, radius 24). Question ends with a question mark; max three lines.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "templates",
+        "T10"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P053",
+        "figma_node": "312:4019",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-096",
+      "area": "session-decks",
+      "statement": "T13 Let’s head to Revit: Timer chip always on, reads \"10 mins\", centred above the title. \"Let's head to Revit\" (or the course software) 64 Bold, centred; task line 96 Bold, 14 px below it. Task wording: \"To\" + verb + object, Title Case, ≤ 5 words.",
+      "check": "automatic",
+      "values": {
+        "timer_text": "10 mins",
+        "task_max_chars": 30
+      },
+      "tags": [
+        "templates",
+        "T13",
+        "revit-cue"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P056",
+        "figma_node": "312:4160",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-097",
+      "area": "session-decks",
+      "statement": "T14 Break: Exactly one per session, roughly halfway. Break illustration + timer; nothing else. Dark background, track glow.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "templates",
+        "T14"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P057",
+        "figma_node": "312:4228",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-098",
+      "area": "session-decks",
+      "statement": "T15 Screenshot walkthrough (step rail): Topic kicker 28 SemiBold UPPER + step title 56 Bold accent, both centred. Left rail: one Step Pill per step; active = accent. One highlight box per screenshot.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "templates",
+        "T15"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P058",
+        "figma_node": "312:4287",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-099",
+      "area": "session-decks",
+      "statement": "T16 Numbered callouts: Numbered badges (size by screenshot scale) with dashed leaders to the exact UI element. Max three screenshots side by side. Numbers follow reading order.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "templates",
+        "T16"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P059",
+        "figma_node": "312:4454",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-100",
+      "area": "session-decks",
+      "statement": "T17 Concept grid (3×3): Centre tile filled = concept; eight dashed tiles = examples. Build tiles in reveal order as separate slides. Captions 20 SemiBold, one line.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "templates",
+        "T17"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P060",
+        "figma_node": "312:4603",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-101",
+      "area": "session-decks",
+      "statement": "T18 Hierarchy tree: Root → child → leaf; dashed elbow connectors. Reveal level by level; unrevealed = Gray 400 at 20%. Catways note optional.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "templates",
+        "T18"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P061",
+        "figma_node": "312:4716",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-102",
+      "area": "session-decks",
+      "statement": "T19 Bullets + screenshot: Lead-in words Bold accent, body Medium Gray 800, 32 px, line height 125%. Max five bullets. Screenshot right, Gray 300 3 px stroke, radius 16.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "templates",
+        "T19"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P063",
+        "figma_node": "312:4874",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "P063 says max five bullets; P143 says avoid more than four bullets."
+    },
+    {
+      "id": "SD-103",
+      "area": "session-decks",
+      "statement": "T20 Topic summary: SUMMARY kicker + wide divider. Two columns of bulleted headings with small visuals. Ends every topic.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "templates",
+        "T20",
+        "summary"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P064",
+        "figma_node": "312:4942",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "See SD-002: the handoff starter rule may conflict with this."
+    },
+    {
+      "id": "SD-104",
+      "area": "session-decks",
+      "statement": "T21 Any questions? + breakout timer: Notched tab top-right announces the breakout countdown. Dark background. Title: \"Any questions?\". The countdown must match the breakout length announced by the mentor.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "templates",
+        "T21"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P065",
+        "figma_node": "312:5073",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-105",
+      "area": "session-decks",
+      "statement": "T22 Feedback please!: Rating illustration from Learning Design Repo node 14:86133. Light Soft background.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "templates",
+        "T22"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P066",
+        "figma_node": "312:5150",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-106",
+      "area": "session-decks",
+      "statement": "T23 Concept split: Term + explanation left, one image card right (861×980 at 1009,50, radius 24). Accent COLOR tint on the image is optional (highlighter). Body max 5 lines.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "templates",
+        "T23"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P067",
+        "figma_node": "312:5200",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-107",
+      "area": "session-decks",
+      "statement": "T24 Definition card: Outline chip names the term; filled card defines it. Often paired with a screenshot on the right. Definition max 4 lines.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "templates",
+        "T24"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P068",
+        "figma_node": "312:5259",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-108",
+      "area": "session-decks",
+      "statement": "T25 Recall + diagram: Recall kicker + title left, tree diagram right. Reuse the original diagram from the earlier session. Unrevealed boxes at Gray 400 20%.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "templates",
+        "T25"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P069",
+        "figma_node": "312:5318",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-109",
+      "area": "session-decks",
+      "statement": "T26 Statement + wide image: One sentence above one wide image. Keyword in bold secondary (Let's Think colour) or accent. Image full content width, radius 16.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "templates",
+        "T26"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P070",
+        "figma_node": "312:5503",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-110",
+      "area": "session-decks",
+      "statement": "T27 Comparison grid with reveal: Side-by-side variants of one thing. Second row at 30% until revealed (next slide). Same crop and scale for every variant.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "templates",
+        "T27"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P071",
+        "figma_node": "312:5553",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-111",
+      "area": "session-decks",
+      "statement": "T28 Statement + side screenshot: Bold statement left with alternating accent phrases. Tall screenshot right with an accent row highlight. Statement max four lines.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "templates",
+        "T28"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P072",
+        "figma_node": "312:5675",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-112",
+      "area": "session-decks",
+      "statement": "T29 Horizontal steps + screenshots: Steps across the top, each above its screenshot. Reached steps accent; upcoming grey. Inactive screenshots greyed with a Gray 100 COLOR-blend layer.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "templates",
+        "T29"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P073",
+        "figma_node": "312:5743",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-113",
+      "area": "session-decks",
+      "statement": "T30 Note down walkthrough: Note down corner kicker. Dimmed ribbon screenshot with one highlighted crop. One numbered badge per highlight.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "templates",
+        "T30"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P074",
+        "figma_node": "312:5883",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-114",
+      "area": "session-decks",
+      "statement": "T31 Vertical progress rail walkthrough: Current node = three concentric circles. Menu path line at the bottom reveals step by step. One step per slide.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "templates",
+        "T31"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P075",
+        "figma_node": "312:5969",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-115",
+      "area": "session-decks",
+      "statement": "T32 Where we are in the program: Current studio filled accent; others muted. Bottom bar = Novatr Way of Learning. Reuse unchanged across modules.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "templates",
+        "T32"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P076",
+        "figma_node": "312:6109",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-116",
+      "area": "session-decks",
+      "statement": "T33 Match the following: Lettered items accent (A–E), numbered items Blue 500 (1–5). Five pairs max. Answers revealed on the next slide.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "templates",
+        "T33"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P077",
+        "figma_node": "312:6258",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-117",
+      "area": "session-decks",
+      "statement": "T34 Quiz instructions: Quiz kicker; large LMS screenshot. Catways callouts point at the start button.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "templates",
+        "T34"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P078",
+        "figma_node": "312:6389",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-118",
+      "area": "session-decks",
+      "statement": "T35 Let’s summarise the session: All topics shown completed. Title: \"Let's summarise the session\". Followed by the quiz.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "templates",
+        "T35",
+        "summary",
+        "progress"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P079",
+        "figma_node": "312:6493",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "P079 says \"all five topics\"; see SD-010 on the topic count."
+    },
+    {
+      "id": "SD-119",
+      "area": "session-decks",
+      "statement": "T36 Milestone timeline: Past phases warm tints, current accent, future grey. Tinted brackets group phases. Max seven phases.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "templates",
+        "T36"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P080",
+        "figma_node": "312:6597",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-120",
+      "area": "session-decks",
+      "statement": "T37 Side-tab list: Active tab filled accent; rest Gray 50. Image card right in the T23 position. One slide per active tab.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "templates",
+        "T37"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P081",
+        "figma_node": "312:6755",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-121",
+      "area": "session-decks",
+      "statement": "T38 Definition list: Term accent SemiBold, description Medium Gray 600, 36 px. Max five terms. Terms in reading order.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "templates",
+        "T38"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P082",
+        "figma_node": "312:6859",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-122",
+      "area": "session-decks",
+      "statement": "T39 Session introduction: Studio pill, module card, enlarged session card (549×321), learning objective, hero image right. Objective starts \"By the end of this session, you will…\".",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "templates",
+        "T39",
+        "session-introduction"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P083",
+        "figma_node": "312:6909",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-123",
+      "area": "session-decks",
+      "statement": "T40 What we learned in the last session: Sessions 2+ only. Same grid as the agenda; session card and topic rows green (completed). Dashed brackets with arrowheads. Topic titles copied from the last session.",
+      "check": "automatic",
+      "values": {},
+      "tags": [
+        "templates",
+        "T40",
+        "recap"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P084",
+        "figma_node": "312:6995",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-124",
+      "area": "session-decks",
+      "statement": "T41 Last session pointer: Sessions 2+ only, before T40. Previous session green; Catways \"Last Session\" pointer in Success 500. Others at 40%.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "templates",
+        "T41"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P085",
+        "figma_node": "312:7135",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Overlaps with T07 version B added in Draft 2. Vignesh to confirm whether T41 is still used."
+    },
+    {
+      "id": "SD-125",
+      "area": "session-decks",
+      "statement": "T42 Concept split + kicker: T23 with a Kicker slot and content starting at y 446. Set the Kicker Type.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "templates",
+        "T42"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P134",
+        "figma_node": "312:9617",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-126",
+      "area": "session-decks",
+      "statement": "T43 Definition card + kicker: T24 with a Kicker slot and content starting at y 446. Set the Kicker Type.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "templates",
+        "T43"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P134",
+        "figma_node": "312:9617",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-127",
+      "area": "session-decks",
+      "statement": "T44 Definition list + kicker: T38 with a Kicker slot and content starting at y 446. Set the Kicker Type.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "templates",
+        "T44"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P134",
+        "figma_node": "312:9617",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-128",
+      "area": "session-decks",
+      "statement": "T45 Process flow: Uses the Flow Node (Primary / Secondary / Muted) and Flow Arrow components.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "templates",
+        "T45"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P134",
+        "figma_node": "312:9617",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-129",
+      "area": "session-decks",
+      "statement": "T46 Comparison table: 4 × 5 comparison table: header accent 500, first column accent 50.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "templates",
+        "T46"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P134",
+        "figma_node": "312:9617",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-130",
+      "area": "session-decks",
+      "statement": "K01 Vision split (photo + accent panel): Full-bleed photo with 50% dark overlay. Left panel accent 700; highlight bars Warning 300 Bold Italic.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "templates",
+        "K01"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P086",
+        "figma_node": "312:7248",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "P086 says \"max one per section\"; P110 says \"max one expressive slide per topic\"."
+    },
+    {
+      "id": "SD-131",
+      "area": "session-decks",
+      "statement": "K02 Stat statement (dark): Lead line 64 Medium, headline 96 Bold. Gradient words Bold Italic (#F29E62→#C263B5→#8A57FD). One donut stat.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "templates",
+        "K02"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P087",
+        "figma_node": "312:7343",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-132",
+      "area": "session-decks",
+      "statement": "K03 Bar chart: Bars accent 600 (Indigo 600 in Kickoff); value label inside the bar top. No axes or gridlines. Max ten bars.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "templates",
+        "K03"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P088",
+        "figma_node": "312:7429",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-133",
+      "area": "session-decks",
+      "statement": "K04 Week planner: Seven 120×120 day tiles on a 5 px Gray 300 line. Tile colour = activity; legend below. Title 80 Bold with a Bold Italic accent lead phrase.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "templates",
+        "K04"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P089",
+        "figma_node": "312:7569",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-134",
+      "area": "session-decks",
+      "statement": "K05 Phase cards (indigo): Three phase cards on Indigo 800 (#2D31A6). Title 84 SemiBold Warning 300. Card Indigo 700, stroke Indigo 500 3, radius 24; month chip Indigo 200 straddling the top edge.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "templates",
+        "K05"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P090",
+        "figma_node": "312:9281",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-135",
+      "area": "session-decks",
+      "statement": "Opening sequence, in this order: T01 Waiting → T02 Welcome → T03 House rules → T04 Meet your mentor → (T05 Mentor projects, module session 1 only) → (T06 Studio details, if needed) → T07 A All sessions → session 1: T07 C You are here; session 2 onwards: T07 B Last session, then T40 last session's concepts → T39 Session introduction → T08 Today's topics.",
+      "check": "automatic",
+      "values": {
+        "session_1": [
+          "T01",
+          "T02",
+          "T03",
+          "T04",
+          "T05",
+          "(T06)",
+          "T07 A",
+          "T07 C",
+          "T39",
+          "T08"
+        ],
+        "session_2_plus": [
+          "T01",
+          "T02",
+          "T03",
+          "T04",
+          "(T06)",
+          "T07 A",
+          "T07 B",
+          "T40",
+          "T39",
+          "T08"
+        ]
+      },
+      "tags": [
+        "flow",
+        "opening"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P093",
+        "figma_node": "312:7776",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Draft 2 version. P006 Quick start and P092 still describe the older order using T41."
+    },
+    {
+      "id": "SD-136",
+      "area": "session-decks",
+      "statement": "Teaching loop, repeated for each topic: T09 agenda progress → T11 section statement → teaching slides (T15–T19, T23–T38) with kicker moments between them → T13 Revit cues → T20 topic summary.",
+      "check": "automatic",
+      "values": {
+        "loop": [
+          "T09",
+          "T11",
+          "teaching slides",
+          "T13",
+          "T20"
+        ]
+      },
+      "tags": [
+        "flow",
+        "teaching-loop"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P094",
+        "figma_node": "312:7820",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-137",
+      "area": "session-decks",
+      "statement": "Closing sequence: T35 Let's summarise the session → T34 Quiz instructions → LMS quiz → T22 Feedback please! → T21 Any questions? + breakout timer. The breakout room follows the last slide.",
+      "check": "automatic",
+      "values": {
+        "order": [
+          "T35",
+          "T34",
+          "T22",
+          "T21"
+        ]
+      },
+      "tags": [
+        "flow",
+        "closing"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P095",
+        "figma_node": "312:7851",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-138",
+      "area": "session-decks",
+      "statement": "Exactly one break (T14) per session, at the topic boundary nearest the halfway point.",
+      "check": "automatic",
+      "values": {
+        "template": "T14",
+        "count": 1
+      },
+      "tags": [
+        "flow",
+        "break",
+        "T14"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P094",
+        "figma_node": "312:7820",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-139",
+      "area": "session-decks",
+      "statement": "Every reveal step is its own slide; there is no limit on the number of steps. Not-yet-revealed content stays visible as Gray 400 at 20% (or 30–40% opacity): never hidden. No animation within one slide.",
+      "check": "automatic",
+      "values": {
+        "not_revealed": "Gray 400 at 20%",
+        "inactive_opacity": [
+          0.3,
+          0.4
+        ]
+      },
+      "tags": [
+        "flow",
+        "reveals",
+        "builds"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P092",
+        "figma_node": "312:7743",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Also P094, P130."
+    },
+    {
+      "id": "SD-140",
+      "area": "session-decks",
+      "statement": "Session variants. T05 Mentor projects: module session 1 and first session of a studio only. T06: if needed; yes in the first session of a studio. T40 and T41: sessions 2+ only. T32: optional; yes in the first session of a studio.",
+      "check": "automatic",
+      "values": {
+        "T05": {
+          "module_session_1": "Yes",
+          "sessions_2_plus": "No",
+          "first_session_of_studio": "Yes"
+        },
+        "T06": {
+          "module_session_1": "If needed",
+          "sessions_2_plus": "If needed",
+          "first_session_of_studio": "Yes"
+        },
+        "T41": {
+          "module_session_1": "No",
+          "sessions_2_plus": "Yes",
+          "first_session_of_studio": "No"
+        },
+        "T40": {
+          "module_session_1": "No",
+          "sessions_2_plus": "Yes",
+          "first_session_of_studio": "No"
+        },
+        "T32": {
+          "module_session_1": "Optional",
+          "sessions_2_plus": "Optional",
+          "first_session_of_studio": "Yes"
+        }
+      },
+      "tags": [
+        "flow",
+        "variants"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P096",
+        "figma_node": "312:7874",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-141",
+      "area": "session-decks",
+      "statement": "Session length is 120–150 minutes. Revit cues (T13) as often as the content needs: after every skill the mentor demonstrates (about 5–10 per session).",
+      "check": "person",
+      "values": {
+        "minutes": [
+          120,
+          150
+        ],
+        "revit_cues_per_session": [
+          5,
+          10
+        ]
+      },
+      "tags": [
+        "flow",
+        "revit-cue",
+        "T13"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P092",
+        "figma_node": "312:7743",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "P092 also says \"five topics per session\"; see SD-010."
+    },
+    {
+      "id": "SD-142",
+      "area": "session-decks",
+      "statement": "Participation: one Discuss, Recall or Think slide every 8–12 teaching slides.",
+      "check": "person",
+      "values": {
+        "every_n_teaching_slides": [
+          8,
+          12
+        ]
+      },
+      "tags": [
+        "flow",
+        "participation",
+        "kickers"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P133",
+        "figma_node": "312:9437",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-143",
+      "area": "session-decks",
+      "statement": "Expressive K layouts are for programme, career or industry moments only (vision, stats, schedules, phases). Max one expressive slide per topic. Never use K layouts for software teaching; use T15, T16, T19 or T29 instead.",
+      "check": "person",
+      "values": {
+        "max_per_topic": 1
+      },
+      "tags": [
+        "flow",
+        "expressive",
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K05"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P110",
+        "figma_node": "312:8340",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-144",
+      "area": "session-decks",
+      "statement": "Charts: no axes, no gridlines, value labels inside bars, one highlighted series at most.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "expressive",
+        "charts",
+        "K03"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P110",
+        "figma_node": "312:8340",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-145",
+      "area": "session-decks",
+      "statement": "Expressive emphasis is Bold Italic + gradient, or Warning 300 on dark; never underline. Expressive palette: Indigo 800 #2D31A6 (phase background), Indigo 700 #3538CD (cards), Indigo 600 #444CE7 (bars), Indigo 500 #6172F3 (stroke), Indigo 200 #C7D7FE (chips), Warning 300 #FEC84B (titles), Warning 400 #FDB022 (keywords), Purple 700 #5925DC (panels).",
+      "check": "person",
+      "values": {
+        "Indigo 800": "#2D31A6",
+        "Indigo 700": "#3538CD",
+        "Indigo 600": "#444CE7",
+        "Indigo 500": "#6172F3",
+        "Indigo 200": "#C7D7FE",
+        "Warning 300": "#FEC84B",
+        "Warning 400": "#FDB022",
+        "Purple 700": "#5925DC",
+        "headline_gradient": "#F29E62 → #C263B5 → #8A57FD"
+      },
+      "tags": [
+        "expressive",
+        "colour"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P111",
+        "figma_node": "312:8363",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-146",
+      "area": "session-decks",
+      "statement": "Screenshots: capture at maximum resolution (Retina / 200%+), then crop; never upscale a small capture. Crop out personal data, unrelated toolbars and OS chrome. Crop to the region being taught and enlarge the UI area to at least 2× its default size.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "screenshots",
+        "images"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P098",
+        "figma_node": "312:7945",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Enlarging rule from P145."
+    },
+    {
+      "id": "SD-147",
+      "area": "session-decks",
+      "statement": "Inactive or not-yet-reached steps on screenshots are shown greyed (Gray 100 COLOR-blend layer) or at 30–40% opacity: never hidden.",
+      "check": "automatic",
+      "values": {
+        "grey_layer": "Gray 50/100, blend COLOR",
+        "opacity": [
+          0.3,
+          0.4
+        ]
+      },
+      "tags": [
+        "screenshots",
+        "reveals"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P098",
+        "figma_node": "312:7945",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-148",
+      "area": "session-decks",
+      "statement": "Image scale mode: CROP; FILL for full-bleed; FIT only for logos.",
+      "check": "automatic",
+      "values": {
+        "default": "CROP",
+        "full_bleed": "FILL",
+        "logos": "FIT"
+      },
+      "tags": [
+        "images"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P099",
+        "figma_node": "312:7955",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-149",
+      "area": "session-decks",
+      "statement": "Accent tint on images is an optional highlighter: a rectangle on top with accent fill and blend COLOR. The image layer uses MULTIPLY when it sits on a tint.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "images",
+        "blend"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P099",
+        "figma_node": "312:7955",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-150",
+      "area": "session-decks",
+      "statement": "One illustration set: flat-vector, purple-dominant character scenes (presenter-at-screen for Revit cues, phone/music for break, rating scene for feedback). MEP decks recolour the same scenes rose/peach.",
+      "check": "person",
+      "values": {
+        "welcome_artwork_source_node": "14:77973 (Learning Design Repo)",
+        "feedback_scene_source_node": "14:86133 (Learning Design Repo)"
+      },
+      "tags": [
+        "illustrations",
+        "images"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P100",
+        "figma_node": "312:8023",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-151",
+      "area": "session-decks",
+      "statement": "No stock photography on teaching slides: only real-world references (products, buildings). Project photos: plain radius 16, no tint. Mentor portraits: background-removed, clipped in an accent 300 card, head breaking out above the top.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "photos",
+        "images"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P100",
+        "figma_node": "312:8023",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "P100 gives real-world reference frames as \"r16–r32\" and the mentor card as r32; P021 says 32 is never used on slide images and P047 gives the mentor card r16. Vignesh to confirm."
+    },
+    {
+      "id": "SD-152",
+      "area": "session-decks",
+      "statement": "Annotating images: numbers follow reading order (left → right, top → bottom); number badge size S / M / L chosen by screenshot scale; leaders go to the exact UI pixel. Never annotate with red circles, stock-pack arrows, drop shadows or underlined text.",
+      "check": "person",
+      "values": {
+        "banned": [
+          "red circles",
+          "arrows from stock packs",
+          "drop shadows on screenshots",
+          "underlined text"
+        ]
+      },
+      "tags": [
+        "annotation",
+        "screenshots"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P101",
+        "figma_node": "312:8033",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-153",
+      "area": "session-decks",
+      "statement": "To theme a deck: set the Track variable mode (ARCHI, MEP or CIVIL) on the whole section, and swap the Background / Dark variant on dark slides to the same track. Combined (BIM programme) decks use ARCHI. Never mix two tracks in one section.",
+      "check": "automatic",
+      "values": {
+        "modes": [
+          "ARCHI",
+          "MEP",
+          "CIVIL"
+        ],
+        "combined_decks": "ARCHI",
+        "track_collection_node": "3:137"
+      },
+      "tags": [
+        "track",
+        "theming"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P113",
+        "figma_node": "312:8405",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-154",
+      "area": "session-decks",
+      "statement": "Adding or finalising a track follows the steps on P115, including a contrast check: white on accent 500 must be at least 4.5:1 for 24 px text; if not, use accent 600 fills.",
+      "check": "person",
+      "values": {
+        "min_contrast": 4.5
+      },
+      "tags": [
+        "track",
+        "theming",
+        "accessibility"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P115",
+        "figma_node": "312:8502",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-155",
+      "area": "session-decks",
+      "statement": "Build decks from templates only: plan the deck as a list of template codes in lesson-flow order, instantiate templates from the 🧩 Slide Templates page, never draw a slide from primitives, never start from a blank canvas.",
+      "check": "automatic",
+      "values": {},
+      "tags": [
+        "build",
+        "mcp",
+        "templates"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P117",
+        "figma_node": "312:8517",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-156",
+      "area": "session-decks",
+      "statement": "A built slide is a 1920 × 1080 frame (clip on) holding one template instance at 0,0, never detached, plus optional overlays (corner kicker, extra callout). Overlays never sit on template text.",
+      "check": "automatic",
+      "values": {
+        "instance_x": 0,
+        "instance_y": 0
+      },
+      "tags": [
+        "build",
+        "mcp",
+        "anatomy"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P136",
+        "figma_node": "312:9840",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-157",
+      "area": "session-decks",
+      "statement": "Copy that overflows is rewritten, never shrunk. Overflow order: tighten the copy → move detail to the Read Asset → split into two slides of the same template → use the next template down the chooser. Never shrink type below the template size.",
+      "check": "person",
+      "values": {
+        "order": [
+          "tighten the copy",
+          "move detail to the Read Asset",
+          "split into two slides of the same template",
+          "take the next rule down"
+        ]
+      },
+      "tags": [
+        "build",
+        "copy",
+        "overflow"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P133",
+        "figma_node": "312:9437",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-158",
+      "area": "session-decks",
+      "statement": "Choose the template from the content, first match wins. One teaching point = one template. If nothing matches, use T23.",
+      "check": "person",
+      "values": {
+        "chooser": [
+          {
+            "content": "A hands-on instruction",
+            "use": "T13",
+            "capacity": "Task ≤ 30 chars, \"To …\""
+          },
+          {
+            "content": "A transition into a new part",
+            "use": "T11",
+            "capacity": "≤ 28 chars"
+          },
+          {
+            "content": "An open question for the chat",
+            "use": "T10",
+            "capacity": "≤ 90 chars"
+          },
+          {
+            "content": "A question, no answer expected",
+            "use": "T12",
+            "capacity": "≤ 60 chars"
+          },
+          {
+            "content": "A path to copy down",
+            "use": "T30 / T31",
+            "capacity": "≤ 50 chars"
+          },
+          {
+            "content": "A UI procedure, 3–6 clicks",
+            "use": "T15",
+            "capacity": "5 steps × 20 chars"
+          },
+          {
+            "content": "2–4 steps, one screenshot each",
+            "use": "T29",
+            "capacity": "4 steps"
+          },
+          {
+            "content": "Several UI elements on one screen",
+            "use": "T16",
+            "capacity": "4 callouts"
+          },
+          {
+            "content": "2–4 points + one screenshot",
+            "use": "T19",
+            "capacity": "\"Lead-in: text\", ≤ 70 chars"
+          },
+          {
+            "content": "A term + definition",
+            "use": "T24 / T43",
+            "capacity": "term ≤ 20, body ≤ 140"
+          },
+          {
+            "content": "2–6 terms with short definitions",
+            "use": "T38 / T44",
+            "capacity": "≤ 90 chars each"
+          },
+          {
+            "content": "A term + explanation + image",
+            "use": "T23 / T42",
+            "capacity": "title ≤ 18 chars"
+          },
+          {
+            "content": "One concept, 4–8 examples",
+            "use": "T17",
+            "capacity": "caption ≤ 16"
+          },
+          {
+            "content": "A classification tree",
+            "use": "T18 / T25",
+            "capacity": "≤ 8 boxes"
+          },
+          {
+            "content": "2–6 visual variants",
+            "use": "T27",
+            "capacity": "caption ≤ 18"
+          },
+          {
+            "content": "A category, members one by one",
+            "use": "T37",
+            "capacity": "4–5 tabs"
+          },
+          {
+            "content": "One key sentence + wide image",
+            "use": "T26",
+            "capacity": "≤ 160 chars"
+          },
+          {
+            "content": "A bold claim + tall screenshot",
+            "use": "T28",
+            "capacity": "≤ 75 chars"
+          },
+          {
+            "content": "Stages over time",
+            "use": "T36",
+            "capacity": "7 phases"
+          },
+          {
+            "content": "A 3–5 step process",
+            "use": "T45",
+            "capacity": "label ≤ 14"
+          },
+          {
+            "content": "A side-by-side comparison",
+            "use": "T46",
+            "capacity": "4 × 5 cells"
+          },
+          {
+            "content": "Matching exercise",
+            "use": "T33",
+            "capacity": "5 pairs"
+          },
+          {
+            "content": "End of a topic",
+            "use": "T20",
+            "capacity": "6 tiles / 6 cards"
+          }
+        ],
+        "fallback": "T23"
+      },
+      "tags": [
+        "build",
+        "templates",
+        "chooser"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P133",
+        "figma_node": "312:9437",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-159",
+      "area": "session-decks",
+      "statement": "MCP build practice: run one slide (or one small group) per call and screenshot after each; load every font style before editing text; bind any new colour to a variable. Raster images cannot be fetched by the MCP: leave the placeholder and list it in the handoff note.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "build",
+        "mcp"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P118",
+        "figma_node": "312:8525",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-160",
+      "area": "session-decks",
+      "statement": "Run the QA checklist before every handoff.",
+      "check": "person",
+      "values": {
+        "checklist": [
+          "Every slide is an instance of a template; nothing detached.",
+          "Track mode set on the whole section; dark backgrounds match the track.",
+          "Lesson flow follows Section 06; conditional slides only where they apply.",
+          "Exactly five topics; T09 states correct before each topic.",
+          "Exactly one break; Revit cues where skills are shown.",
+          "Builds are separate slides; unrevealed state Gray 400 at 20%.",
+          "Frame names BIMA/BIMM/BIMC_Mxx_LVxx_nn, sequential, no gaps.",
+          "No black text: Gray 800 main, Gray 600 secondary.",
+          "Body ≥ 24, footnotes ≥ 16, nothing below 14.",
+          "Titles 56 or 64 (statements per template).",
+          "No white text on light tints.",
+          "Kicker wording from the approved list; one kicker per slide.",
+          "Screenshots at max resolution; Gray 300 3 px stroke; radius 24 / 16 / 8 by size; corner smoothing 100%; one highlight box.",
+          "No placeholder visible; Catways layers set to Catways (or Figtree fallback noted).",
+          "Spelling: British/Indian English (summarise, colour); Revit terms as in Revit."
+        ]
+      },
+      "tags": [
+        "qa",
+        "handoff"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P120",
+        "figma_node": "312:8892",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "The checklist item \"Exactly five topics\" was not updated in Draft 2; see SD-010."
+    },
+    {
+      "id": "SD-161",
+      "area": "session-decks",
+      "statement": "The playbook defines a deck linter with these checks and levels.",
+      "check": "automatic",
+      "values": {
+        "checks": [
+          {
+            "check": "Every slide holds one library template at 0,0 (not detached / hand-built)",
+            "level": "Error"
+          },
+          {
+            "check": "Frame names PREFIX_Mmm_LVll_nn, sequential",
+            "level": "Error / warning"
+          },
+          {
+            "check": "1920 × 1080",
+            "level": "Error"
+          },
+          {
+            "check": "Max one kicker; no kicker on dark slides; overlays never on template text",
+            "level": "Error"
+          },
+          {
+            "check": "Two template text layers overlap (copy too long)",
+            "level": "Error"
+          },
+          {
+            "check": "Text < 14 px (error), < 16 px (warning); fonts other than Figtree / Catways",
+            "level": "Error"
+          },
+          {
+            "check": "Black text; white text on a light background",
+            "level": "Error"
+          },
+          {
+            "check": "Text running off the slide",
+            "level": "Warning"
+          },
+          {
+            "check": "Empty image placeholders; Catways notes still in Figtree",
+            "level": "Warning / info"
+          },
+          {
+            "check": "Flow: opening T01–T04, agenda, session intro, one break, T09 per topic, Revit cues, closing T35 T34 T22 T21, T40/T41 for sessions 2+",
+            "level": "Error / warning"
+          }
+        ],
+        "policy": "Fix every error; fix or justify every warning."
+      },
+      "tags": [
+        "linter",
+        "qa"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P137",
+        "figma_node": "312:9884",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "The playbook says the linter code lives in the \"novatr-session-deck-builder\" skill and runs through the Figma MCP. This matters for Part B (the Playbook Linter plugin)."
+    },
+    {
+      "id": "SD-162",
+      "area": "session-decks",
+      "statement": "The golden session (BIMA M08 LV01, 96 slides, on the page \"⭐ Golden session · BIMA M08 LV01\") is the reference for density, rhythm and copy length. It is lint-clean apart from image placeholders.",
+      "check": "person",
+      "values": {
+        "slides": 96,
+        "teaching": 49,
+        "revit_cues": 11,
+        "participation": 12,
+        "breaks": 1,
+        "T09": 5,
+        "page_node": "50:15",
+        "draft2_page_node": "312:16310"
+      },
+      "tags": [
+        "golden-session",
+        "reference"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P138",
+        "figma_node": "312:9948",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-163",
+      "area": "session-decks",
+      "statement": "Rebranding an old Google Slides deck: map old patterns to templates, then add the opening and closing sequences, T09 before every topic, T11 statements, kickers, T20 summaries and one break. Note \"old slide n, image m\" in each placeholder.",
+      "check": "person",
+      "values": {
+        "mapping": [
+          {
+            "old_pattern": "\"Today's Session\" + topic list",
+            "new_template": "T08 (exactly five topics)"
+          },
+          {
+            "old_pattern": "Section title slide",
+            "new_template": "T11"
+          },
+          {
+            "old_pattern": "Title + one big screenshot",
+            "new_template": "T23, or T19 with 2–4 points"
+          },
+          {
+            "old_pattern": "Screenshot + labelled ribbon/panel parts",
+            "new_template": "T16, or T15 for a click sequence"
+          },
+          {
+            "old_pattern": "4–8 labelled icons / thumbnails",
+            "new_template": "T17"
+          },
+          {
+            "old_pattern": "Long bullet list (> 5) + image",
+            "new_template": "split into T19 × 2, or T38 / T46"
+          },
+          {
+            "old_pattern": "Two images compared",
+            "new_template": "T27"
+          },
+          {
+            "old_pattern": "Step screenshots",
+            "new_template": "T15 or T29"
+          },
+          {
+            "old_pattern": "\"Let's head to Revit\"",
+            "new_template": "T13 (\"To …\", Title Case)"
+          },
+          {
+            "old_pattern": "Question to the class",
+            "new_template": "T10"
+          },
+          {
+            "old_pattern": "Thank you / Q&A",
+            "new_template": "T35 → T34 → T22 → T21"
+          }
+        ]
+      },
+      "tags": [
+        "rebrand",
+        "build"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P139",
+        "figma_node": "312:10004",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Still says \"exactly five topics\" for T08; see SD-010."
+    },
+    {
+      "id": "SD-164",
+      "area": "session-decks",
+      "statement": "Icons come only from Untitled UI Icons PRO, line style. Never mix in another icon set, emoji or clip-art. Sizes 24 / 32 / 48 / 56 / 64 / 120. Stroke grows with size: 32 px or less → 2; 48 → 3.5; 56 → 4; 64 → 5; 120 → 8.",
+      "check": "automatic",
+      "values": {
+        "library": "Untitled UI Icons – PRO",
+        "style": "line",
+        "sizes_px": [
+          24,
+          32,
+          48,
+          56,
+          64,
+          120
+        ],
+        "stroke_by_size": {
+          "48": 3.5,
+          "56": 4,
+          "64": 5,
+          "120": 8,
+          "≤32": 2
+        },
+        "colour": "accent 600 on an accent 50/100 tile; white inside discs; Gray 500 in tables; card discs use the 300 shade on the 100 disc"
+      },
+      "tags": [
+        "icons"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P135",
+        "figma_node": "312:9640",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-165",
+      "area": "session-decks",
+      "statement": "System icons have fixed roles and are not repurposed.",
+      "check": "automatic",
+      "values": {
+        "play": "Session card",
+        "clock-stopwatch": "Timer",
+        "layers-three-01": "Module card",
+        "check-verified-02": "Completed / checklist",
+        "lightbulb-05": "Let’s think",
+        "message-dots-circle": "Let’s discuss",
+        "repeat-04": "Let’s recall",
+        "list": "Summary / Recap",
+        "grid-01": "Quiz",
+        "pencil-line": "Note down",
+        "target-04": "Key slide / HOW?",
+        "star-04": "Remember",
+        "flag-02": "Checkpoint / insight",
+        "star-06": "Milestone",
+        "user-01": "Mentor",
+        "video-recorder": "House rule: camera",
+        "chart-breakout-circle": "House rule: mindset",
+        "file-06": "House rule: notes",
+        "phone-01": "House rule: mobile",
+        "log-in-02": "LMS log-in"
+      },
+      "tags": [
+        "icons"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P135",
+        "figma_node": "312:9640",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "\"phone-01 · House rule: mobile\" is still listed although the mobile house rule was removed in Draft 2 (SD-018)."
+    },
+    {
+      "id": "SD-166",
+      "area": "session-decks",
+      "statement": "Content icons approved for topic visuals.",
+      "check": "automatic",
+      "values": {
+        "building-05": "Building",
+        "building-07": "Building (tall)",
+        "cube-01": "3D model",
+        "cube-outline": "Element",
+        "layers-three-02": "Layers",
+        "dataflow-03": "Workflow",
+        "cpu-chip-01": "Technology",
+        "command": "Shortcut",
+        "cursor-box": "Selection",
+        "edit-05": "Edit",
+        "settings-01": "Settings",
+        "eye": "Visibility",
+        "filter-funnel-02": "Filter",
+        "folder-check": "Organised files",
+        "file-check-02": "Approved document",
+        "horizontal-bar-chart-03": "Data",
+        "line-chart-up-03": "Growth",
+        "coins-stacked-04": "Cost / quantities",
+        "briefcase-01": "Career",
+        "users-01": "Team / collaboration",
+        "award-03": "Certification",
+        "hourglass-01": "Duration",
+        "alert-triangle": "Warning",
+        "info-square": "Info",
+        "x-square": "Don’t",
+        "link-external-01": "External link",
+        "atom-02": "Software tip"
+      },
+      "tags": [
+        "icons"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P135",
+        "figma_node": "312:9640",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-167",
+      "area": "session-decks",
+      "statement": "Voice: conversational, question-led, short, encouraging, precise. One idea per slide; titles under about 8 words; body under 5 lines. Exclamation marks on invitations and kickers only, never in explanations. Software terms exactly as in the UI.",
+      "check": "person",
+      "values": {
+        "title_max_words": 8,
+        "body_max_lines": 5
+      },
+      "tags": [
+        "voice",
+        "copy"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P122",
+        "figma_node": "312:8936",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-168",
+      "area": "session-decks",
+      "statement": "Fixed wording patterns for recurring moments.",
+      "check": "automatic",
+      "values": {
+        "agenda": "What we’ll learn today",
+        "progress": "Let’s start with the first topic! / Let’s head to the next topic!",
+        "section_statement": "So, let’s… / Let’s understand <topic>",
+        "revit_cue": "Let’s head to Revit to <verb> <object>",
+        "break": "Let’s take a <n>-minute break!",
+        "objective": "By the end of this session, you will…",
+        "discussion": "Open question ending in \"?\"",
+        "closing": "Any questions? · Feedback please!"
+      },
+      "tags": [
+        "voice",
+        "copy",
+        "wording"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P123",
+        "figma_node": "312:8958",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-169",
+      "area": "session-decks",
+      "statement": "Spelling: British/Indian English (summarise, colour). Revit terms as in Revit. Plain English, short sentences; spell out abbreviations on first use. No banned-word list: judge by clarity.",
+      "check": "person",
+      "values": {
+        "spelling": "British/Indian English"
+      },
+      "tags": [
+        "voice",
+        "copy",
+        "spelling"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P123",
+        "figma_node": "312:8958",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-170",
+      "area": "session-decks",
+      "statement": "How to write each slide type.",
+      "check": "person",
+      "values": {
+        "guide": [
+          {
+            "slide": "Learning objective (T39)",
+            "write": "\"By the end of this session, you will be able to…\" with observable verbs: identify, create, modify, apply, compare, organise",
+            "avoid": "\"understand\", \"know\", \"learn about\"; more than one sentence"
+          },
+          {
+            "slide": "Topic titles (T08)",
+            "write": "Parallel noun phrases, ≤ 32 chars",
+            "avoid": "Mixed forms (\"How to…\", \"Views?\"), two lines"
+          },
+          {
+            "slide": "Discussion (T10)",
+            "write": "Open question from learners’ experience; answer revealed on the next slide",
+            "avoid": "Yes/no questions with no follow-up; trick questions"
+          },
+          {
+            "slide": "Revit cue (T13)",
+            "write": "\"To\" + verb + object, Title Case, ≤ 5 words",
+            "avoid": "Full sentences; instructions that belong on a teaching slide"
+          },
+          {
+            "slide": "Definition (T24/T38)",
+            "write": "Term → category → what makes it different, ≤ 25 words",
+            "avoid": "Circular definitions; marketing language"
+          },
+          {
+            "slide": "Bullets (T19)",
+            "write": "\"Lead-in: what it does\"; lead-in is the UI name; ≤ 70 chars; parallel",
+            "avoid": "Full paragraphs; more than four bullets"
+          },
+          {
+            "slide": "Quiz (T33 / LMS)",
+            "write": "One correct answer; distractors from real mistakes",
+            "avoid": "\"All of the above\"; negatives (\"Which is NOT…\")"
+          },
+          {
+            "slide": "Summary (T20/T35)",
+            "write": "Restate what was taught, in the same words",
+            "avoid": "New information; vague takeaways"
+          },
+          {
+            "slide": "Image descriptions",
+            "write": "What it shows + where it comes from",
+            "avoid": "\"Image here\", \"screenshot\""
+          }
+        ]
+      },
+      "tags": [
+        "writing",
+        "copy"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P143",
+        "figma_node": "312:10171",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-171",
+      "area": "session-decks",
+      "statement": "Slide frames are named <PREFIX>_M<mm>_LV<ll>_<nn>: two digits, sequential, no gaps. Prefixes: BIMA = Architecture, BIMM = MEP, BIMC = Civil, BIM = combined programme / Kickoff. Each build step is its own frame with the next number.",
+      "check": "automatic",
+      "values": {
+        "pattern": "<PREFIX>_M<mm>_LV<ll>_<nn>",
+        "regex": "^(BIMA|BIMM|BIMC|BIM)_M\\d{2}_LV\\d{2}_\\d{2,}$",
+        "prefixes": {
+          "BIMA": "Architecture",
+          "BIMM": "MEP",
+          "BIMC": "Civil",
+          "BIM": "combined programme / Kickoff"
+        },
+        "example": "BIMA_M08_LV01_07",
+        "kickoff_pattern": "BIM_Kickoff_<n>"
+      },
+      "tags": [
+        "naming"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P125",
+        "figma_node": "312:9037",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "The regex is my reading of the pattern, added for the linter. The playbook lists only BIM prefixes; the handoff mentions ETABS decks named like ACP_M01_LV01_07, so other course prefixes exist that are not in the playbook. Vignesh to supply the full prefix list."
+    },
+    {
+      "id": "SD-172",
+      "area": "session-decks",
+      "statement": "One Figma page per module, named <TRACK> - M<mm> - PPT Assets. One section per session, named LV<ll> (two digits; never LV1 or \"Section 1\"). Slides laid out left → right in presentation order.",
+      "check": "automatic",
+      "values": {
+        "page_pattern": "<TRACK> - M<mm> - PPT Assets",
+        "section_pattern": "LV<ll>",
+        "example_page": "ARCHI - M08 - PPT Assets"
+      },
+      "tags": [
+        "naming",
+        "files"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P125",
+        "figma_node": "312:9037",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "P117 (MCP workflow) names the section \"BIMA_M08_LV01\" instead of \"LV01\"."
+    },
+    {
+      "id": "SD-173",
+      "area": "session-decks",
+      "statement": "File hygiene. Do: name the layers that carry meaning (Title, Body, Kicker, Screenshot, Highlight); keep instances linked to the library; keep raw captures in a hidden \"_source\" section. Don't: leave default names (Frame 1000012528) on slides you hand off; detach templates to tweak them (propose a variant instead); nest slides inside other frames or groups; paste screenshots as flattened groups with annotations baked in.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "files",
+        "layers"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P126",
+        "figma_node": "312:9109",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-174",
+      "area": "session-decks",
+      "statement": "Handoff workflow: 1 Build in Figma from templates → 2 QA with the checklist → 3 Review (share the section link with the mentor / LD lead) → 4 Sync to Google Slides with Figma's \"Sync to Slides\" → 5 Present from Google Slides (GIFs added on T01) → 6 Archive (mark the section ✅ and note the date + version in its name). Decks are not exported as .pptx.",
+      "check": "person",
+      "values": {
+        "steps": [
+          "Build",
+          "QA",
+          "Review",
+          "Sync",
+          "Present",
+          "Archive"
+        ]
+      },
+      "tags": [
+        "handoff",
         "process"
       ],
       "source": {
-        "type": "handoff",
-        "ref": "Handoff and PRD, 2026-12-23 (starter rule)",
-        "figma_node": null,
-        "verified": false
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P127",
+        "figma_node": "312:9122",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-175",
+      "area": "session-decks",
+      "statement": "Every new deck is reviewed by one designer and one content reviewer (lint result + visual check) before Sync to Slides.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "governance",
+        "review"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P146",
+        "figma_node": "312:10432",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-176",
+      "area": "session-decks",
+      "statement": "Changes to tokens, templates and rules are approved by the system owner (Learning Design lead). Change process: request → check it is not covered by an existing template → prototype in a Figma branch → review with two real slides → merge, publish, add to the changelog and the template index. Deprecate before deleting: mark the component \"DEPRECATED – use Txx\" for one release, then remove.",
+      "check": "person",
+      "values": {
+        "versioning": {
+          "major": "breaking: renamed slots, removed templates",
+          "minor": "new templates/components",
+          "patch": "fixes"
+        }
+      },
+      "tags": [
+        "governance"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P146",
+        "figma_node": "312:10432",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-177",
+      "area": "session-decks",
+      "statement": "No white text on light tints (accent 50–200, Gray 50–200) or on any light background.",
+      "check": "automatic",
+      "values": {
+        "light_tints": [
+          "accent 50–200",
+          "Gray 50–200"
+        ]
+      },
+      "tags": [
+        "accessibility",
+        "colour",
+        "text"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P129",
+        "figma_node": "312:9162",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-178",
+      "area": "session-decks",
+      "statement": "Contrast targets (WCAG 2): 4.5:1 for body text; 3:1 for large text (≥ 24 px bold or ≥ 32 px regular: kickers, pills, titles).",
+      "check": "automatic",
+      "values": {
+        "body_min": 4.5,
+        "large_text_min": 3,
+        "large_text_definition": "≥ 24 px bold or ≥ 32 px regular"
+      },
+      "tags": [
+        "accessibility",
+        "contrast"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P144",
+        "figma_node": "312:10249",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "P144 lists pairs that currently fail (Warning 500/400 labels, white on Success 500, CIVIL and MEP white-on-accent) with proposed fixes that \"need sign-off\". Those fixes are NOT rules yet."
+    },
+    {
+      "id": "SD-179",
+      "area": "session-decks",
+      "statement": "Never use colour alone to carry meaning: completed / current / upcoming rows also change icon; correct / wrong answers also say \"Correct\" / \"Not quite\". Never show green vs red as the only difference.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "accessibility",
+        "colour"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P145",
+        "figma_node": "312:10424",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "SD-180",
+      "area": "session-decks",
+      "statement": "Motion: builds are slide-by-slide; no animated transitions beyond Google Slides \"dissolve\"; no flashing GIFs (T01 GIFs ≤ 3 flashes per second).",
+      "check": "person",
+      "values": {
+        "max_flashes_per_second": 3
+      },
+      "tags": [
+        "accessibility",
+        "motion"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P145",
+        "figma_node": "312:10424",
+        "verified": true
       },
       "status": "active"
     }
