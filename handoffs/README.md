@@ -9,7 +9,7 @@ Part A: the Brain
 2. Session deck playbook fully extracted from Figma. Done 2026-12-23 (questions in `playbooks/session-decks/README.md` still open).
 3. Read asset, imagery and video playbooks extracted. Done 2026-12-23 (questions in each playbook README still open).
 4. Novatr for Work and motion rules and tokens extracted. **Partly done 2026-12-23: no written source found for either. Waiting for Vignesh (see `playbooks/novatr-for-work/README.md` and `playbooks/motion/README.md`).**
-5. Skills written, then tested by answering sample questions using only the repo.
+5. Skills written, then tested by answering sample questions using only the repo. **Done 2026-12-23, waiting for check-in. Test record: `skills/TESTS.md`.**
 
 Part B: Playbook Linter (starts only after Part A milestone 2)
 1. Plugin skeleton and three checks, with install steps.
