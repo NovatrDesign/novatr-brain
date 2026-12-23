@@ -168,7 +168,7 @@ One more false alarm found and fixed: on M02_LV02, 98 "text runs off the slide" 
 The same patterns repeat on every page:
 
 - Picture corner radius 32 (527 pictures) and pictures with no border (258). Both have a Fix button.
-- Every page holds a BIMC deck built on older template copies: statement text narrower than 1400 and below the middle (89 slides), an agenda where every topic has its own arrow from the session card, 4-topic progress slides whose boxes start at the top row instead of the second row, and a current session card with a grey play disc.
+- Every page holds a BIMC deck built on older template copies (confirmed 2026-12-23: these are old decks, so the findings are real): statement text narrower than 1400 and below the middle (89 slides), an agenda where every topic has its own arrow from the session card, 4-topic progress slides whose boxes start at the top row instead of the second row, and a current session card with a grey play disc.
 - "Keep your mobile handy" with four house rules, "Put all your questions in the chat box" and a "Let's summarise what we learned" slide between topics, in every BIMC deck.
 - Progress slides with 6 or 2 topic boxes on two pages.
 - Gray 700 (#344054) text on 5 slides, which SD-027 lists as not allowed.

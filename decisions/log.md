@@ -6,6 +6,13 @@ Newest first. Never delete an entry. When a decision is replaced, change its sta
 Format:
 
 ```
+## 2026-12-23: The BIMC decks in the ETABS and STAAD.Pro file are old decks
+- Status: active
+- Decided by: Vignesh Pillai (in chat, after the linter run on all eight session pages)
+- Decision: The BIMC decks in "Structural Analysis with ETABS & STAAD.Pro" are old decks built on older template copies. Where they differ from the current playbook (statement text box, agenda arrows, 4-topic progress rows, grey play disc, retired lines), the playbook is right and the decks are out of date. No rule changed.
+- Why: The linter found the same differences in the BIMC deck on every page, so the question was whether the rules or the decks were out of date.
+- Affects: SD-008, SD-011, SD-013, SD-016, SD-017, SD-018, SD-021, SD-002 (all confirmed). The Playbook Linter keeps reporting these as "must fix". Not decided: whether or when the BIMC decks get rebuilt.
+
 ## 2026-12-23: Image corner radius 32 is retired
 - Status: active
 - Decided by: Vignesh Pillai (in chat, after the linter run on the ETABS and STAAD.Pro decks)
