@@ -1,7 +1,1270 @@
 {
   "playbook": "read-assets",
-  "title": "Read asset playbook",
-  "figma_source": null,
-  "source_note": "Read Asset Design Guidelines (Figma): link not yet provided. LUE content assets: https://www.figma.com/design/CeJMtTHanlAAUXYAWhaTWo/LUE---Content-Assets. To be extracted in milestone 3.",
-  "rules": []
+  "title": "Read Asset Design Guidelines",
+  "figma_source": "https://www.figma.com/design/xvpbMN5ox0hz6NSwBSKlt2/Read-Asset-Design-Guidelines",
+  "figma_file_key": "xvpbMN5ox0hz6NSwBSKlt2",
+  "source_note": "Extracted 2026-12-23 from the page \"📘 Guidelines\" (node 2:2), v1.0 of 29 Oct 2026, pages R002 to R025, read in full. This file replaces Section 08 of the Learning Design Playbook, which is marked superseded there.",
+  "rules": [
+    {
+      "id": "RA-001",
+      "area": "read-assets",
+      "statement": "There are nine Read asset types: Concept guide, Numbered guide, Software guide, Course overview, Module overview, Module summary, Answer key, Career guide and PSO guide. Use the right template for the type and keep the blocks in the template's order.",
+      "check": "person",
+      "values": {
+        "types": [
+          {
+            "type": "Concept guide",
+            "for": "One topic taught as WHY? → WHAT? → HOW? (→ STANDARDS). ARCHI Quick Notes, BIM guides, 4D/5D/6D, PSO.",
+            "naming": "PREFIX_Mnn_Tnn_PSCn_Title",
+            "length": "8–15k px"
+          },
+          {
+            "type": "Numbered guide",
+            "for": "Long technical topics in numbered parts (#1, #2…) with L1/L2 banners. MEP default.",
+            "naming": "PREFIX_Mnn_Tnn_PSCn_Title",
+            "length": "12–20k px"
+          },
+          {
+            "type": "Software guide",
+            "for": "Step-by-step software procedure: numbered sections + software tips box.",
+            "naming": "PREFIX_Mnn_Tnn_BSCn_Title",
+            "length": "6–15k px"
+          },
+          {
+            "type": "Course overview",
+            "for": "Journey map of the programme: studios, checkpoints, \"You are here\".",
+            "naming": "PREFIX_M00_Tnn_PSCn_Title",
+            "length": "4–8k px"
+          },
+          {
+            "type": "Module overview",
+            "for": "One module at a glance: objectives, sessions, tools, icon row.",
+            "naming": "PREFIX_Mnn_MO_Title",
+            "length": "≈5k px"
+          },
+          {
+            "type": "Module summary",
+            "for": "What the module covered, with recap cards and Food for Thought.",
+            "naming": "PREFIX_Mnn_SUM_Title",
+            "length": "6–17k px"
+          },
+          {
+            "type": "Answer key",
+            "for": "Questions with the correct option and the reasoning; correct / incorrect states.",
+            "naming": "PREFIX_Mnn_AK_Title",
+            "length": "any; split above 25k"
+          },
+          {
+            "type": "Career guide",
+            "for": "Career Studio reading (CAREER track).",
+            "naming": "CAR_Mnn_Tnn_Cnn_Title",
+            "length": "≈12k px"
+          },
+          {
+            "type": "PSO guide",
+            "for": "Project Strategy & Optimisation topic, WHAT / WHY / HOW sections (PSO track).",
+            "naming": "PSO_Mnn_Tnn_Cnn_Title",
+            "length": "7–23k px"
+          }
+        ]
+      },
+      "tags": [
+        "read-assets",
+        "types",
+        "templates"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R003",
+        "figma_node": "3:136",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Length ranges differ slightly between R003 and the template pages (for example Module summary 6–17k on R003, 6–12k on R018; Software guide naming uses Tnn on R003 and Lnn on R015)."
+    },
+    {
+      "id": "RA-002",
+      "area": "read-assets",
+      "statement": "Canvas: 2352 px wide for every new asset (existing 2322-wide assets stay as they are). Never resize the width. One tall frame, vertical auto-layout, hug height, white fill, with the Read Track mode set on the frame.",
+      "check": "automatic",
+      "values": {
+        "width_px": 2352,
+        "legacy_width_px": 2322,
+        "fill": "White",
+        "layout": "vertical auto-layout, HUG height"
+      },
+      "tags": [
+        "read-assets",
+        "canvas"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R004",
+        "figma_node": "3:194",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "RA-003",
+      "area": "read-assets",
+      "statement": "Margins are 100 px left, right, top and bottom; content width 2152 (x 100 → 2252). 120 px between blocks; 40 px inside a block between head, definition and body.",
+      "check": "automatic",
+      "values": {
+        "margin_px": 100,
+        "content_width_px": 2152,
+        "content_x": [
+          100,
+          2252
+        ],
+        "block_gap_px": 120,
+        "inner_gap_px": 40
+      },
+      "tags": [
+        "read-assets",
+        "canvas",
+        "spacing"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R004",
+        "figma_node": "3:194",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "RA-004",
+      "area": "read-assets",
+      "statement": "Header: title at y 100 (135 Bold, centred on x 1176); subtitle at y 263; first block at y 453. Ending: Sources pill centred, 100 px from the bottom edge.",
+      "check": "automatic",
+      "values": {
+        "title_y": 100,
+        "title_centre_x": 1176,
+        "subtitle_y": 263,
+        "first_block_y": 453,
+        "sources_pill_bottom_margin_px": 100
+      },
+      "tags": [
+        "read-assets",
+        "canvas",
+        "header"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R004",
+        "figma_node": "3:194",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "RA-005",
+      "area": "read-assets",
+      "statement": "Height is set by content. Aim for under 20,000 px; split anything over 25,000 px into parts (Part 1, Part 2…).",
+      "check": "automatic",
+      "values": {
+        "target_max_px": 20000,
+        "split_above_px": 25000
+      },
+      "tags": [
+        "read-assets",
+        "canvas",
+        "length"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R004",
+        "figma_node": "3:194",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "RA-006",
+      "area": "read-assets",
+      "statement": "Export as PNG or PDF at 1×, with the file name exactly the same as the frame name. Upload to the LMS as is.",
+      "check": "person",
+      "values": {
+        "formats": [
+          "PNG",
+          "PDF"
+        ],
+        "scale": "1×"
+      },
+      "tags": [
+        "read-assets",
+        "export"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R004",
+        "figma_node": "3:194",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "RA-007",
+      "area": "read-assets",
+      "statement": "Read assets use the Read type scale (text styles named Read/…). Line height 125% (105% for the title).",
+      "check": "automatic",
+      "values": {
+        "styles": [
+          {
+            "style": "Read/Title",
+            "spec": "135 Bold",
+            "used_for": "Page title (one per asset)"
+          },
+          {
+            "style": "Read/Subtitle",
+            "spec": "64 Medium Italic",
+            "used_for": "Line under the title"
+          },
+          {
+            "style": "Read/Section label",
+            "spec": "64 SemiBold",
+            "used_for": "WHAT? WHY? HOW? labels, UPPER"
+          },
+          {
+            "style": "Read/Question",
+            "spec": "56 SemiBold",
+            "used_for": "Question or sub-head inside a section"
+          },
+          {
+            "style": "Read/Body",
+            "spec": "48 Regular",
+            "used_for": "Body text (all tracks, incl. Civil)"
+          },
+          {
+            "style": "Read/Body emphasis",
+            "spec": "48 SemiBold",
+            "used_for": "Lead-ins and key words"
+          },
+          {
+            "style": "Read/Definition",
+            "spec": "48 Medium Italic",
+            "used_for": "Definitions and asides"
+          },
+          {
+            "style": "Read/Caption",
+            "spec": "40 Regular",
+            "used_for": "Captions, table notes, diagram labels"
+          },
+          {
+            "style": "Read/Small",
+            "spec": "32 SemiBold",
+            "used_for": "Floor: nothing smaller, ever"
+          },
+          {
+            "style": "Read/Short body",
+            "spec": "56 Regular",
+            "used_for": "Module overviews and summaries only"
+          },
+          {
+            "style": "Read/AK Question",
+            "spec": "60 SemiBold",
+            "used_for": "Answer keys: the question"
+          },
+          {
+            "style": "Read/AK Answer",
+            "spec": null,
+            "used_for": "Answer keys: options and reasoning"
+          }
+        ],
+        "line_height_percent": 125,
+        "title_line_height_percent": 105,
+        "hand_notes": "Catways 48–60 (set font: Catways Regular)"
+      },
+      "tags": [
+        "read-assets",
+        "type",
+        "text-styles"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R005",
+        "figma_node": "3:239",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "The size of Read/AK Answer is not readable from the page text; left as null."
+    },
+    {
+      "id": "RA-008",
+      "area": "read-assets",
+      "statement": "Fonts: Figtree for everything; Catways only for hand notes and sticky notes (48–60). Never Sweet Biscuit, Clash Grotesk, Manrope, Inter, Poppins or General Sans.",
+      "check": "automatic",
+      "values": {
+        "fonts": [
+          "Figtree",
+          "Catways"
+        ],
+        "banned_fonts": [
+          "Sweet Biscuit",
+          "Clash Grotesk",
+          "Manrope",
+          "Inter",
+          "Poppins",
+          "General Sans"
+        ]
+      },
+      "tags": [
+        "read-assets",
+        "fonts"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R006",
+        "figma_node": "3:308",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "RA-009",
+      "area": "read-assets",
+      "statement": "Text colour: titles, questions and emphasis Gray 800; body Gray 600; definitions in the section colour (accent 600). Never pure black (#000000), near-black (#060507) or loose greys (#cccccc, #d9d9d9, #263238). Never the old purple tints (#b99ef2, #a283e9, #d8c4f7).",
+      "check": "automatic",
+      "values": {
+        "titles": "Gray 800",
+        "body": "Gray 600",
+        "definitions": "accent 600",
+        "banned_hex": [
+          "#000000",
+          "#060507",
+          "#cccccc",
+          "#d9d9d9",
+          "#263238",
+          "#b99ef2",
+          "#a283e9",
+          "#d8c4f7"
+        ]
+      },
+      "tags": [
+        "read-assets",
+        "colour",
+        "text"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R006",
+        "figma_node": "3:308",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Old purple tints and near-black from R023."
+    },
+    {
+      "id": "RA-010",
+      "area": "read-assets",
+      "statement": "Text size: body 48 Regular everywhere; captions 40; nothing below 32. Short assets (Module overview, Module summary) may use 56.",
+      "check": "automatic",
+      "values": {
+        "body_px": 48,
+        "caption_px": 40,
+        "min_px": 32,
+        "short_asset_body_px": 56
+      },
+      "tags": [
+        "read-assets",
+        "type",
+        "text"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R006",
+        "figma_node": "3:308",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "RA-011",
+      "area": "read-assets",
+      "statement": "Sentence case. UPPER only through the text-case setting on labels, pills and banners. Emphasis by weight (Regular → SemiBold) or accent colour: no underline, no outline text, no shadow.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "read-assets",
+        "type",
+        "text"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R006",
+        "figma_node": "3:308",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "RA-012",
+      "area": "read-assets",
+      "statement": "Lists use real list formatting with SemiBold lead-in words; max 6 items before a new block. Body runs at most 2152 wide (1255 beside an image). One idea per paragraph, 4 lines max.",
+      "check": "person",
+      "values": {
+        "list_max_items": 6,
+        "body_max_width_px": 2152,
+        "body_beside_image_width_px": 1255,
+        "paragraph_max_lines": 4
+      },
+      "tags": [
+        "read-assets",
+        "text",
+        "lists"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R006",
+        "figma_node": "3:308",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "RA-013",
+      "area": "read-assets",
+      "statement": "Language: British/Indian spelling (colour, summarise); abbreviations spelled out on first use; software terms exactly as on screen.",
+      "check": "person",
+      "values": {
+        "spelling": "British/Indian English"
+      },
+      "tags": [
+        "read-assets",
+        "copy",
+        "spelling"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R006",
+        "figma_node": "3:308",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "RA-014",
+      "area": "read-assets",
+      "statement": "Read assets use their own \"Read Track\" colour set with five tracks. ARCHI: accent Purple, secondary Blue. MEP: accent Rose, secondary Orange dark. CIVIL: accent Teal, secondary Teal. CAREER (Career Studio): accent Indigo. PSO: accent Error (red), secondary Warning. Set the mode on the asset frame.",
+      "check": "automatic",
+      "values": {
+        "ARCHI": {
+          "for": "Architecture, 4D/5D/6D",
+          "accent": "Purple",
+          "secondary": "Blue"
+        },
+        "MEP": {
+          "accent": "Rose",
+          "secondary": "Orange dark"
+        },
+        "CIVIL": {
+          "accent": "Teal",
+          "secondary": "Teal"
+        },
+        "CAREER": {
+          "for": "Career Studio",
+          "accent": "Indigo",
+          "secondary": null
+        },
+        "PSO": {
+          "for": "Project Strategy & Optimisation",
+          "accent": "Error (red)",
+          "secondary": "Warning"
+        }
+      },
+      "tags": [
+        "read-assets",
+        "colour",
+        "track"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R007",
+        "figma_node": "3:343",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "ARCHI, MEP and CIVIL alias the same Primitives as the session playbook. CAREER and PSO exist only for Read assets. The CAREER secondary is not readable from the page text."
+    },
+    {
+      "id": "RA-015",
+      "area": "read-assets",
+      "statement": "Fixed colour meanings across tracks: Success = correct / completed; Error = incorrect (answer keys); Warning = Food for Thought sticky notes.",
+      "check": "person",
+      "values": {
+        "Success": "correct / completed",
+        "Error": "incorrect (answer keys)",
+        "Warning": "Food for Thought sticky notes"
+      },
+      "tags": [
+        "read-assets",
+        "colour",
+        "system-colours"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R007",
+        "figma_node": "3:343",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "RA-016",
+      "area": "read-assets",
+      "statement": "Radius scale: 120 for pills, discs and badges; 32 for large panels, banners and Food for Thought paper; 24 for cards and images with a short side ≥ 800; 16 for images 300–799, table pills and small cards; 8 for images under 300 and logo tiles. Never radii off the scale (12, 18, 20, 36, 349…).",
+      "check": "automatic",
+      "values": {
+        "scale_px": [
+          8,
+          16,
+          24,
+          32,
+          120
+        ],
+        "banned_px": [
+          12,
+          18,
+          20,
+          36,
+          349
+        ]
+      },
+      "tags": [
+        "read-assets",
+        "radius"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R008",
+        "figma_node": "4:39",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "RA-017",
+      "area": "read-assets",
+      "statement": "Strokes are always inside, and only 3 px or 5 px. Images and screenshots: Gray 300 3 px. Cards: accent 300 or Gray 300, 3 px. Banners: accent 400 3 px. Tips box and tint panels: 5 px (accent 200 / accent 100). Section rule: 5 px left stroke in the section colour. Never 1, 2, 4 or 10 px.",
+      "check": "automatic",
+      "values": {
+        "allowed_px": [
+          3,
+          5
+        ],
+        "banned_px": [
+          1,
+          2,
+          4,
+          10
+        ],
+        "align": "inside"
+      },
+      "tags": [
+        "read-assets",
+        "stroke"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R008",
+        "figma_node": "4:39",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "RA-018",
+      "area": "read-assets",
+      "statement": "Corner smoothing is 100% on every image, card, panel and banner. No shadows anywhere: never drop shadows on images, cards or text. Blend modes: COLOR for an accent highlighter over an image; nothing else.",
+      "check": "automatic",
+      "values": {
+        "corner_smoothing_percent": 100,
+        "shadows": false,
+        "blend_modes": [
+          "COLOR"
+        ]
+      },
+      "tags": [
+        "read-assets",
+        "effects"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R008",
+        "figma_node": "4:39",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "RA-019",
+      "area": "read-assets",
+      "statement": "Framed images: Gray 300 3 px inside stroke, 100% smoothing, radius by the shorter side (≥ 800 → 24; 300–799 → 16; under 300 → 8). Same rule as session decks. Unframed (full-width visuals 2152 wide or bleeding to the edge, illustrations, cut-outs): square corners, no stroke.",
+      "check": "automatic",
+      "values": {
+        "short_side_800_plus": 24,
+        "short_side_300_to_799": 16,
+        "short_side_under_300": 8,
+        "stroke": "Gray 300 3 px inside"
+      },
+      "tags": [
+        "read-assets",
+        "images"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R009",
+        "figma_node": "4:77",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "RA-020",
+      "area": "read-assets",
+      "statement": "Image quality: export or capture at 2× and crop; never upscale. Max width 2152; beside text 830–900. Captions: 40 Regular Gray 600, 24 px below the image, centred under it. Screenshots: one accent highlight box per UI element taught.",
+      "check": "person",
+      "values": {
+        "max_width_px": 2152,
+        "beside_text_width_px": [
+          830,
+          900
+        ],
+        "caption": "40 Regular Gray 600, 24 px below"
+      },
+      "tags": [
+        "read-assets",
+        "images",
+        "screenshots"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R009",
+        "figma_node": "4:77",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "RA-021",
+      "area": "read-assets",
+      "statement": "Cards and panels. Accent card: white, accent 300 3 px, radius 24, padding 40. Neutral card: Gray 50, Gray 300 3 px, radius 24. Tint panel: accent 50, accent 100 5 px, radius 32 (40 full-bleed). Padding 40 inside cards, 56/72 inside panels and key-takeaway bands. Card grids: rows of 2 (1056 each) or 3 (696 each) with 32 gaps across 2152.",
+      "check": "automatic",
+      "values": {
+        "accent_card": {
+          "fill": "White",
+          "stroke": "accent 300 3 px",
+          "radius_px": 24,
+          "padding_px": 40
+        },
+        "neutral_card": {
+          "fill": "Gray 50",
+          "stroke": "Gray 300 3 px",
+          "radius_px": 24
+        },
+        "tint_panel": {
+          "fill": "accent 50",
+          "stroke": "accent 100 5 px",
+          "radius_px": 32,
+          "radius_full_bleed_px": 40
+        },
+        "grid": {
+          "two_up_width_px": 1056,
+          "three_up_width_px": 696,
+          "gap_px": 32
+        }
+      },
+      "tags": [
+        "read-assets",
+        "cards",
+        "components"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R010",
+        "figma_node": "4:106",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "RA-022",
+      "area": "read-assets",
+      "statement": "Icons come only from the Read icon set (plus the session-deck set on Playbook P135 where needed), at 48 or 64 (stroke 3.5 / 5). Colour: accent 600 on an accent 50 tile, white inside accent discs, Gray 500 in tables. No emoji or clip-art.",
+      "check": "automatic",
+      "values": {
+        "sizes_px": [
+          48,
+          64
+        ],
+        "stroke_by_size": {
+          "48": 3.5,
+          "64": 5
+        },
+        "icons": {
+          "flag-02": "Key takeaway disc; checklist head",
+          "check-verified-02": "Checklist tick; completed",
+          "check": "Tick in tables (not in a published library yet: use check-verified-02 at 48 until added)",
+          "book-open-01": "Sources pill; read more",
+          "file-question-02": "Question / WHY? marker",
+          "help-square": "Answer key: question",
+          "pencil-02": "Answer key: reasoning",
+          "marker-pin-05": "Course overview: You are here",
+          "flag-01": "Course overview: checkpoint",
+          "play": "Live session",
+          "play-square": "Recorded video",
+          "cpu-chip-01": "Module overview: technology",
+          "clock-fast-forward": "Module overview: duration",
+          "coins-stacked-01": "Module overview: value / cost",
+          "cube-01": "Module overview: 3D model",
+          "building-06": "Module overview: project",
+          "atom-02": "Software tips box",
+          "command": "Software shortcut",
+          "target-04": "Objective",
+          "filter-funnel-02": "Filter / narrowing down",
+          "users-02": "People, roles (Career)",
+          "calendar": "Schedule, timeline (PSO)"
+        }
+      },
+      "tags": [
+        "read-assets",
+        "icons"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R011",
+        "figma_node": "4:135",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "RA-023",
+      "area": "read-assets",
+      "statement": "B2B Digital Training keeps its own client-facing style and is not themed by Read Track. Colours: primary purple #6016b3, deep purple #5a15a8, purple tint #efedff, pill stroke #cec8ff, sky accent #41b8ff, deep green #126404, light green #7eea8b, text #1d2939. Type: Figtree; title Bold 128; body Medium 60; heads SemiBold 56 / Bold 60; same 32 px floor. Pills: white, #cec8ff 10 px stroke, full radius. No near-black (#060507, #030203, #020202).",
+      "check": "automatic",
+      "values": {
+        "colours": {
+          "primary_purple": "#6016b3",
+          "deep_purple": "#5a15a8",
+          "purple_tint": "#efedff",
+          "pill_stroke": "#cec8ff",
+          "sky_accent": "#41b8ff",
+          "deep_green": "#126404",
+          "light_green": "#7eea8b",
+          "text": "#1d2939"
+        },
+        "type": {
+          "title": "Bold 128",
+          "body": "Medium 60",
+          "heads": "SemiBold 56 / Bold 60",
+          "min_px": 32
+        },
+        "banned_hex": [
+          "#060507",
+          "#030203",
+          "#020202"
+        ]
+      },
+      "tags": [
+        "read-assets",
+        "b2b",
+        "colour"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R012",
+        "figma_node": "4:283",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Everything else (canvas, images, QA) follows the main guidelines."
+    },
+    {
+      "id": "RA-024",
+      "area": "read-assets",
+      "statement": "Concept guide template. Use for: ARCHI (Quick Notes, BIM guides, 4D/5D/6D); also PSO with labels WHAT IT IS / WHY IT MATTERS / HOW IT HELPS. Block order: 1. Header: title + subtitle; 2. WHY? section: why it matters, one figure; 3. WHAT? section: definition, 2–3 cards or a figure; 4. HOW? section: process, table or steps; 5. STANDARDS section (optional): codes, norms; 6. Food for Thought: one per guide, after the core; 7. Points to Remember: 3–5 points; 8. Key Takeaways: 1–2 sentences; 9. Sources pill: last block.",
+      "check": "person",
+      "values": {
+        "template": "Concept guide",
+        "block_order": [
+          "Header: title + subtitle",
+          "WHY? section: why it matters, one figure",
+          "WHAT? section: definition, 2–3 cards or a figure",
+          "HOW? section: process, table or steps",
+          "STANDARDS section (optional): codes, norms",
+          "Food for Thought: one per guide, after the core",
+          "Points to Remember: 3–5 points",
+          "Key Takeaways: 1–2 sentences",
+          "Sources pill: last block"
+        ],
+        "naming": "PREFIX_Mnn_Tnn_PSCn_Title (ARCHI foundation topics: \"Quick Notes - Topic\")",
+        "length": "8–15k px",
+        "template_node": "8:123"
+      },
+      "tags": [
+        "read-assets",
+        "templates",
+        "concept-guide"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R013",
+        "figma_node": "9:21",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "RA-025",
+      "area": "read-assets",
+      "statement": "Numbered guide template. Use for: MEP default; any long technical topic with distinct parts. Block order: 1. Header; 2. Banner L1 \"#1 · Part name\" per part; 3. Inside a part: WHAT? / HOW? sections, figures, Banner L2 sub-topics, tables, timeline steps; 4. Key Takeaways at the end (or one per part if more than 3 parts); 5. Sources pill.",
+      "check": "person",
+      "values": {
+        "template": "Numbered guide",
+        "block_order": [
+          "Header",
+          "Banner L1 \"#1 · Part name\" per part",
+          "Inside a part: WHAT? / HOW? sections, figures, Banner L2 sub-topics, tables, timeline steps",
+          "Key Takeaways at the end (or one per part if more than 3 parts)",
+          "Sources pill"
+        ],
+        "naming": "PREFIX_Mnn_Tnn_PSCn_Title",
+        "length": "12–20k px; split into Part 1 / Part 2 above 25k",
+        "template_node": "8:207"
+      },
+      "tags": [
+        "read-assets",
+        "templates",
+        "numbered-guide"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R014",
+        "figma_node": "9:233",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "RA-026",
+      "area": "read-assets",
+      "statement": "Software guide template. Use for: Procedures in Revit and other tools (Civil BSC, software Quick Notes). Block order: 1. Header; 2. Banner L2 \"Before you start\" + checklist rows; 3. Banner L1 \"#1 · Procedure\" per procedure; 4. Timeline steps (one action each, terms exactly as on screen); 5. Screenshot figure after the step it shows; one highlight box per UI element; 6. Software Tips box; 7. Points to Remember; 8. Sources pill.",
+      "check": "person",
+      "values": {
+        "template": "Software guide",
+        "block_order": [
+          "Header",
+          "Banner L2 \"Before you start\" + checklist rows",
+          "Banner L1 \"#1 · Procedure\" per procedure",
+          "Timeline steps (one action each, terms exactly as on screen)",
+          "Screenshot figure after the step it shows; one highlight box per UI element",
+          "Software Tips box",
+          "Points to Remember",
+          "Sources pill"
+        ],
+        "naming": "PREFIX_Mnn_Lnn_BSCn_Title",
+        "length": "6–15k px",
+        "template_node": "8:262"
+      },
+      "tags": [
+        "read-assets",
+        "templates",
+        "software-guide"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R015",
+        "figma_node": "9:404",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "RA-027",
+      "area": "read-assets",
+      "statement": "Course overview template. Use for: Module 00 and programme kickoff: where the learner is in the whole programme. Track = the programme's track. Block order: 1. Header: a question title (\"How will your next 7 months look?\"); 2. \"You are here!\" marker (Catways) on the current stop; 3. Journey stops in rows of 3: Done (Success) · Current (accent) · Next (grey); 4. Checkpoints between rows (flag-01, Warning); 5. Closing line as Key Takeaways.",
+      "check": "person",
+      "values": {
+        "template": "Course overview",
+        "block_order": [
+          "Header: a question title (\"How will your next 7 months look?\")",
+          "\"You are here!\" marker (Catways) on the current stop",
+          "Journey stops in rows of 3: Done (Success) · Current (accent) · Next (grey)",
+          "Checkpoints between rows (flag-01, Warning)",
+          "Closing line as Key Takeaways"
+        ],
+        "naming": "PREFIX_M00_Tnn_PSCn_Title",
+        "length": "4–8k px",
+        "template_node": "11:65"
+      },
+      "tags": [
+        "read-assets",
+        "templates",
+        "course-overview"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R016",
+        "figma_node": "11:173",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "RA-028",
+      "area": "read-assets",
+      "statement": "Module overview template. Use for: One module at a glance, before the first session (all programmes). Block order: 1. Header: \"Module nn · Name\"; 2. Overview icon row: software, duration, value, model, project, live sessions, recordings; 3. Banner L2 \"By the end of this module, you will…\" + 3–5 checklist outcomes; 4. Banner L2 \"Sessions in this module\" + session cards (current = Accent, others = Neutral).",
+      "check": "person",
+      "values": {
+        "template": "Module overview",
+        "block_order": [
+          "Header: \"Module nn · Name\"",
+          "Overview icon row: software, duration, value, model, project, live sessions, recordings",
+          "Banner L2 \"By the end of this module, you will…\" + 3–5 checklist outcomes",
+          "Banner L2 \"Sessions in this module\" + session cards (current = Accent, others = Neutral)"
+        ],
+        "naming": "PREFIX_Mnn_MO_Title",
+        "length": "≈5k px; body may use Read/Short body 56",
+        "template_node": "11:137"
+      },
+      "tags": [
+        "read-assets",
+        "templates",
+        "module-overview"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R017",
+        "figma_node": "11:232",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "RA-029",
+      "area": "read-assets",
+      "statement": "Module summary template. Use for: After the last session: what the module covered, for revision. Block order: 1. Header: \"Module nn summary\"; 2. Banner L2 \"What we covered\"; 3. Recap cards, 2 per row, one per topic; 4. One key figure; 5. Food for Thought; 6. Key Takeaways.",
+      "check": "person",
+      "values": {
+        "template": "Module summary",
+        "block_order": [
+          "Header: \"Module nn summary\"",
+          "Banner L2 \"What we covered\"",
+          "Recap cards, 2 per row, one per topic",
+          "One key figure",
+          "Food for Thought",
+          "Key Takeaways"
+        ],
+        "naming": "PREFIX_Mnn_SUM_Title",
+        "length": "6–12k px; body may use 56",
+        "template_node": "11:172"
+      },
+      "tags": [
+        "read-assets",
+        "templates",
+        "module-summary"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R018",
+        "figma_node": "11:312",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "RA-030",
+      "area": "read-assets",
+      "statement": "Answer key template. Use for: Quiz and assignment answer keys (all programmes; track = programme). Block order: 1. Header: \"Module nn · Quiz answer key\"; 2. Per question: AK Question (60 SemiBold, help-square); 3. Options: Default; the right one in State=Correct (Success); Incorrect only when showing a common mistake; 4. AK Reasoning (pencil-02): why, and which session covered it; 5. Sources pill: where the questions come from.",
+      "check": "person",
+      "values": {
+        "template": "Answer key",
+        "block_order": [
+          "Header: \"Module nn · Quiz answer key\"",
+          "Per question: AK Question (60 SemiBold, help-square)",
+          "Options: Default; the right one in State=Correct (Success); Incorrect only when showing a common mistake",
+          "AK Reasoning (pencil-02): why, and which session covered it",
+          "Sources pill: where the questions come from"
+        ],
+        "naming": "PREFIX_Mnn_AK_Title",
+        "length": "Any; split above 25k px (≈ 15 questions)",
+        "template_node": "12:69"
+      },
+      "tags": [
+        "read-assets",
+        "templates",
+        "answer-key"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R019",
+        "figma_node": "12:178",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "RA-031",
+      "area": "read-assets",
+      "statement": "Career guide template. Use for: Career Studio readings (CAREER track, Indigo). Block order: 1. Header; 2. WHY? section: the career question; 3. Career map figure; 4. Banner L2 \"How to read the career map\" + timeline steps; 5. Role cards, 2 per row; 6. Food for Thought; 7. Key Takeaways; 8. Sources pill.",
+      "check": "person",
+      "values": {
+        "template": "Career guide",
+        "block_order": [
+          "Header",
+          "WHY? section: the career question",
+          "Career map figure",
+          "Banner L2 \"How to read the career map\" + timeline steps",
+          "Role cards, 2 per row",
+          "Food for Thought",
+          "Key Takeaways",
+          "Sources pill"
+        ],
+        "naming": "CAR_Mnn_Tnn_Cnn_Title",
+        "length": "≈10–13k px",
+        "template_node": "12:125"
+      },
+      "tags": [
+        "read-assets",
+        "templates",
+        "career-guide"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R020",
+        "figma_node": "12:240",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "RA-032",
+      "area": "read-assets",
+      "statement": "PSO guide template. Use for: Project Strategy and Optimisation readings (PSO track, red). Block order: 1. Header; 2. Section Block (WHAT) labelled \"What it is\"; 3. Section Block (WHY) labelled \"Why it matters\"; 4. Figure; 5. Section Block (HOW) labelled \"How it helps\"; 6. Food for Thought; 7. Key Takeaways; 8. Sources pill.",
+      "check": "person",
+      "values": {
+        "template": "PSO guide",
+        "block_order": [
+          "Header",
+          "Section Block (WHAT) labelled \"What it is\"",
+          "Section Block (WHY) labelled \"Why it matters\"",
+          "Figure",
+          "Section Block (HOW) labelled \"How it helps\"",
+          "Food for Thought",
+          "Key Takeaways",
+          "Sources pill"
+        ],
+        "naming": "PSO_Mnn_Tnn_Cnn_Title",
+        "length": "7–15k px",
+        "template_node": "12:177"
+      },
+      "tags": [
+        "read-assets",
+        "templates",
+        "pso-guide"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R021",
+        "figma_node": "12:310",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "RA-033",
+      "area": "read-assets",
+      "statement": "To start an asset: duplicate the template from the 🧩 Page templates page (or insert it from the library), rename it, set the Read Track mode on the frame, then edit or reorder the block instances. Never hand-build repeated blocks: use the RA components so a fix happens once.",
+      "check": "automatic",
+      "values": {},
+      "tags": [
+        "read-assets",
+        "build",
+        "components"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R024",
+        "figma_node": "14:127",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "RA-034",
+      "area": "read-assets",
+      "statement": "Labelled devices come only from this set: WHAT? WHY? HOW? STANDARDS, Food for Thought, Points to Remember, Key Takeaways. Every guide has at least one Food for Thought, and ends with Key Takeaways and Sources.",
+      "check": "person",
+      "values": {
+        "devices": [
+          "WHAT?",
+          "WHY?",
+          "HOW?",
+          "STANDARDS",
+          "Food for Thought",
+          "Points to Remember",
+          "Key Takeaways"
+        ]
+      },
+      "tags": [
+        "read-assets",
+        "components",
+        "devices"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R022",
+        "figma_node": "14:29",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "RA-035",
+      "area": "read-assets",
+      "statement": "Run the Read QA checklist (12 checks) before publish.",
+      "check": "person",
+      "values": {
+        "checklist": [
+          "Right template for the asset type; blocks in the template’s order",
+          "Width 2352, 100 px margins, 120 px between blocks; Read Track mode set on the frame",
+          "Only Figtree and Catways; text uses the Read/* styles; body 48 (56 only on MO/SUM); nothing below 32",
+          "No pure black, loose greys or unlinked colours; everything from Read Track or Primitives",
+          "Framed images: Gray 300 3 px, radius by size (24/16/8), 100% smoothing; full-width visuals square",
+          "Cards and panels: 3 or 5 px strokes, radii on the scale, no shadows",
+          "Labelled devices only from the set (WHAT? WHY? HOW? STANDARDS, Food for Thought, Points to Remember, Key Takeaways)",
+          "Icons only from page 011, at 48 or 64 with the matching stroke",
+          "One Food for Thought at least; Key Takeaways and Sources at the end",
+          "British/Indian spelling; abbreviations spelled out; software terms exactly as on screen",
+          "No placeholder left; images sharp (2× source); new wording marked NEW COPY and approved",
+          "Named to section 05 naming; under 20k px (split above 25k); exported PNG/PDF at 1×"
+        ]
+      },
+      "tags": [
+        "read-assets",
+        "qa"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R022",
+        "figma_node": "14:29",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "RA-036",
+      "area": "read-assets",
+      "statement": "Read the whole asset before export: no copy-pasted text from another asset left in place. New wording is marked NEW COPY and approved.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "read-assets",
+        "qa",
+        "copy"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R023",
+        "figma_node": "14:89",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "RA-037",
+      "area": "read-assets",
+      "statement": "Asset name: PREFIX_Mnn_Tnn_TYPEn_Title. PREFIX = BIMA / BIMM / BIMC / CAR / PSO. TYPE = PSC (concept or numbered), BSC (software), MO (module overview), SUM (summary), AK (answer key). Course overview uses M00.",
+      "check": "automatic",
+      "values": {
+        "pattern": "PREFIX_Mnn_Tnn_TYPEn_Title",
+        "prefixes": [
+          "BIMA",
+          "BIMM",
+          "BIMC",
+          "CAR",
+          "PSO"
+        ],
+        "types": {
+          "PSC": "concept / numbered",
+          "BSC": "software",
+          "MO": "module overview",
+          "SUM": "summary",
+          "AK": "answer key"
+        }
+      },
+      "tags": [
+        "read-assets",
+        "naming"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R024",
+        "figma_node": "14:127",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "RA-038",
+      "area": "read-assets",
+      "statement": "Figma page: \"<TRACK> - Read Assets\"; one frame per asset; sections per module. Images: drop real images into placeholders, keep the frame and stroke, and note the source in the caption or Sources pill.",
+      "check": "person",
+      "values": {
+        "page_pattern": "<TRACK> - Read Assets"
+      },
+      "tags": [
+        "read-assets",
+        "naming",
+        "files",
+        "images"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R024",
+        "figma_node": "14:127",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "RA-039",
+      "area": "read-assets",
+      "statement": "Review order: writer content approved first; designer builds; Editor runs the QA checklist before publish. Anything the guidelines do not cover: ask the Learning Design lead, then log it in the changelog.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "read-assets",
+        "process",
+        "review"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R024",
+        "figma_node": "14:127",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "RA-040",
+      "area": "read-assets",
+      "statement": "Existing assets (2322-wide Civil assets and other legacy assets) are not reworked; apply the guidelines when an asset is next edited.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "read-assets",
+        "legacy"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R025",
+        "figma_node": "14:159",
+        "verified": true
+      },
+      "status": "active"
+    }
+  ]
 }

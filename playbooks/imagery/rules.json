@@ -1,7 +1,1155 @@
 {
   "playbook": "imagery",
-  "title": "Image Generation Playbook",
+  "title": "Novatr Image Generation Playbook v3.0",
   "figma_source": "https://www.figma.com/design/Zy4BYrf4eUBn7cVOnSdv4w/Novatr-Image-Generation-Playbook",
-  "source_note": "To be extracted in milestone 3.",
-  "rules": []
+  "figma_file_key": "Zy4BYrf4eUBn7cVOnSdv4w",
+  "source_note": "Extracted 2026-12-23 from the page \"📘 Image Generation Playbook v3.0\" (node 2043:28), dated 5 Nov 2026, pages IG001 to IG084. v3.0 replaces all earlier drafts (decision 5 on IG082); the archive pages in the file were not read. Rules pages were read in full; the 30 prompt pages were copied by script into prompts.json.",
+  "rules": [
+    {
+      "id": "IM-001",
+      "area": "imagery",
+      "statement": "No text inside images: no words, letters, numbers, typography, captions or pseudo-text. Put every label in the layout around the image.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "imagery",
+        "rules",
+        "generation"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG008",
+        "figma_node": "2043:125",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "IM-002",
+      "area": "imagery",
+      "statement": "No annotations or overlays inside a generated image: no labels, callouts, arrows, pointers, legends, dimensions, UI overlays or diagram marks.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "imagery",
+        "rules",
+        "generation"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG008",
+        "figma_node": "2043:125",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "IM-003",
+      "area": "imagery",
+      "statement": "Stay faithful to the reference: match the category's subject, composition, viewpoint, lighting, colour, materials and rendering style. Prompts are category-specific: never force one look onto every category.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "imagery",
+        "rules",
+        "generation"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG008",
+        "figma_node": "2043:125",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "IM-004",
+      "area": "imagery",
+      "statement": "Add nothing unnecessary: no extra props, decoration or background detail unless the reference has it or the lesson needs it.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "imagery",
+        "rules",
+        "generation"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG008",
+        "figma_node": "2043:125",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "IM-005",
+      "area": "imagery",
+      "statement": "Real things stay real: never generate software screens, real drawings, logos or named buildings and landmarks. Mark AI-generated images \"AI-generated\" in the file.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "imagery",
+        "rules",
+        "generation",
+        "ai-generated"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG008",
+        "figma_node": "2043:125",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "IM-006",
+      "area": "imagery",
+      "statement": "First decide the route for every image. Generate: photography, editorial scenes, isometric scenes, 3D model visuals, product cut-outs, characters, sketch art, materials, scale figures. Capture: software UI, Revit/CAD viewports, 2D technical drawings. Build in Figma: labelled diagrams, infographics, process flows, colour scales, icons. Source: logos and standards marks, named buildings and landmarks, third-party artwork.",
+      "check": "person",
+      "values": {
+        "generate": "Photography, editorial scenes, isometric scenes, 3D model visuals, product cut-outs, characters, sketch art, materials, scale figures",
+        "capture": "Software UI, Revit/CAD viewports, 2D technical drawings: screenshot or export from the real model",
+        "build_in_figma": "Labelled diagrams, infographics, process flows, colour scales, icons: from Playbook components",
+        "source": "Logos and standards marks, named buildings and landmarks, third-party artwork: licensed or official files only"
+      },
+      "tags": [
+        "imagery",
+        "route"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG012",
+        "figma_node": "2043:309",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "IM-007",
+      "area": "imagery",
+      "statement": "Choosing the route by lesson moment: a software step is always captured; a model or element concept is captured first and generated only for generic, non-software concepts; a labelled process, comparison or stage list is built in Figma, not an image; mentor portrait, projects and company logos are sourced; a named product, project or published figure uses the official image with a credit line.",
+      "check": "person",
+      "values": {
+        "table": [
+          {
+            "moment": "A software step, panel or dialog",
+            "route": "Capture",
+            "use": "Screenshot from the real software (≈60% of slide images)"
+          },
+          {
+            "moment": "A model or element concept (wall, duct, view)",
+            "route": "Capture first",
+            "use": "Export a Revit / Navisworks 3D view of a real or sample model; generate only for generic, non-software concepts"
+          },
+          {
+            "moment": "Real-world context, site, people at work",
+            "route": "Generate",
+            "use": "Photography"
+          },
+          {
+            "moment": "A product or component",
+            "route": "Generate or source",
+            "use": "Product cut-out; manufacturer image if a real product is named"
+          },
+          {
+            "moment": "An idea, analogy or motivation",
+            "route": "Generate",
+            "use": "Editorial scene or the illustration set"
+          },
+          {
+            "moment": "A labelled process, comparison or stage list",
+            "route": "Build in Figma",
+            "use": "Playbook diagram templates, not an image"
+          },
+          {
+            "moment": "Mentor portrait, mentor projects, company",
+            "route": "Source",
+            "use": "From the mentor; logos from official kits"
+          },
+          {
+            "moment": "A named product, project or published figure",
+            "route": "Source",
+            "use": "Official image + credit line (\"Source: Autodesk\")"
+          }
+        ]
+      },
+      "tags": [
+        "imagery",
+        "route",
+        "slides"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG013",
+        "figma_node": "2043:333",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "IM-008",
+      "area": "imagery",
+      "statement": "Slide image slots. Generate or export at the slot's ratio and at 2× the slot size (a 7:8 card → 1722 × 1960). Never stretch; crop only (CROP scale mode).",
+      "check": "automatic",
+      "values": {
+        "slots": [
+          {
+            "templates": "T23 / T42 concept split",
+            "slot_px": "861 × 980",
+            "ratio": "7:8 portrait",
+            "content": "3D view, product cut-out, real photo, isometric"
+          },
+          {
+            "templates": "T10 discuss · T37 side tab",
+            "slot_px": "861 × 980",
+            "ratio": "7:8 portrait",
+            "content": "Photo, editorial scene, character · product"
+          },
+          {
+            "templates": "T39 session intro",
+            "slot_px": "861 × 980",
+            "ratio": "7:8 portrait",
+            "content": "Hero: isometric scene or 3D model of the topic"
+          },
+          {
+            "templates": "T24 / T43 definition",
+            "slot_px": "861 × 980",
+            "ratio": "7:8 portrait",
+            "content": "Screenshot or product cut-out"
+          },
+          {
+            "templates": "T26 statement + wide image",
+            "slot_px": "1425 × 556",
+            "ratio": "≈ 5:2",
+            "content": "Photo, isometric, 3D series"
+          },
+          {
+            "templates": "T19 bullets + screenshot",
+            "slot_px": "971 × 513",
+            "ratio": "≈ 2:1",
+            "content": "Capture"
+          },
+          {
+            "templates": "T28 side screenshot",
+            "slot_px": "432 × 624",
+            "ratio": "2:3",
+            "content": "Capture (tall panel)"
+          },
+          {
+            "templates": "T15 / T30 ribbon",
+            "slot_px": "1550 × 231 · 1622 × 360",
+            "ratio": "7:1 · 9:2",
+            "content": "Capture (ribbon crop)"
+          },
+          {
+            "templates": "T16 numbered callouts",
+            "slot_px": "≈ 400 × 560 (×4)",
+            "ratio": "5:7",
+            "content": "Capture (dialogs)"
+          },
+          {
+            "templates": "T27 comparison grid",
+            "slot_px": "420 × 300 (×6)",
+            "ratio": "7:5",
+            "content": "Capture or a 3D series"
+          },
+          {
+            "templates": "T05 mentor projects",
+            "slot_px": "773 × 692 · 397 × 265 · 397 × 397",
+            "ratio": "10:9 · 3:2 · 1:1",
+            "content": "Mentor’s own project photos"
+          },
+          {
+            "templates": "T04 mentor · T02 welcome · T22 feedback",
+            "slot_px": "600 × 583 · 1123 × 1123 · 1039 × 644",
+            "ratio": "≈1:1 · 1:1 · 8:5",
+            "content": "Portrait · fixed artwork · fixed illustration"
+          },
+          {
+            "templates": "K01 vision",
+            "slot_px": "1920 × 1080",
+            "ratio": "16:9",
+            "content": "Full-bleed photo under a 50% dark overlay"
+          }
+        ],
+        "export_scale": 2
+      },
+      "tags": [
+        "imagery",
+        "slots",
+        "slides"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG015",
+        "figma_node": "2043:794",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Template codes here are translated to the current Learning Design Playbook numbering. The image playbook itself uses an older numbering that is one higher from T19 onwards (it writes T24 for Concept split, T40 for Session introduction, T47 for Comparison table). The translation was done by matching template names; Vignesh to confirm. The session intro slot is given as 861 × 980 here; the Learning Design Playbook Draft 2 fixes it at 860 × 980 (SD-009)."
+    },
+    {
+      "id": "IM-009",
+      "area": "imagery",
+      "statement": "Border means \"it is a screenshot\": screenshots get Gray 300, 3 px, inside. Photos, renders, cut-outs and illustrations get no border.",
+      "check": "automatic",
+      "values": {
+        "screenshot_border": "Gray 300 3 px inside",
+        "other_images_border": "none"
+      },
+      "tags": [
+        "imagery",
+        "treatment",
+        "screenshots",
+        "border"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG016",
+        "figma_node": "2043:930",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Decided 4 Nov 2026 (IG082 decision 1). The Learning Design Playbook P021 says \"Images and screenshots: Gray 300 3 px\" without the no-border rule for photos; this page is more specific."
+    },
+    {
+      "id": "IM-010",
+      "area": "imagery",
+      "statement": "Image treatment on slides: no drop shadows (the company-logo tile is the only exception), no rotation, no polaroid frames, no gradients over images except the K01 50% overlay. Keep the subject clear of the outer 5% of the slot.",
+      "check": "automatic",
+      "values": {
+        "safe_margin_percent": 5
+      },
+      "tags": [
+        "imagery",
+        "treatment",
+        "slides"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG016",
+        "figma_node": "2043:930",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "IG016 gives corner radius as \"16 default, 32 for half-slide cards and heroes, 24 for wide strips, 12 / 8 for small crops\". This DIFFERS from the Learning Design Playbook rule (radius by the shorter side: 24 / 16 / 8; SD-048, and radius 24 on the concept image, SD-106). Vignesh to confirm which stands; the radius values are not recorded as a rule here."
+    },
+    {
+      "id": "IM-011",
+      "area": "imagery",
+      "statement": "One look per slide: all images on one slide share a category and finish. Across consecutive build slides an image keeps its position, scale and crop; only its state changes.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "imagery",
+        "treatment",
+        "slides",
+        "builds"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG016",
+        "figma_node": "2043:930",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "IM-012",
+      "area": "imagery",
+      "statement": "Image states. Accent tint (accent 500, blend COLOR) is standard on generated and photographic concept images; never on screenshots, mentor or project photos, safety-red products or the illustration set. Greyed state: Gray 100 COLOR layer for an inactive step. Dimmed for builds: opacity 30–40% until revealed; never hidden.",
+      "check": "automatic",
+      "values": {
+        "accent_tint": {
+          "fill": "accent 500",
+          "blend": "COLOR",
+          "never_on": [
+            "screenshots",
+            "mentor photos",
+            "project photos",
+            "safety-red products",
+            "the illustration set"
+          ]
+        },
+        "greyed": "Gray 100, blend COLOR",
+        "dimmed_opacity": [
+          0.3,
+          0.4
+        ]
+      },
+      "tags": [
+        "imagery",
+        "treatment",
+        "tint",
+        "states"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG017",
+        "figma_node": "2043:1011",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Decision 2 on IG082. The Learning Design Playbook (P067, P099) calls the accent tint \"optional\"; this playbook calls it \"standard\" on generated and photographic concept images."
+    },
+    {
+      "id": "IM-013",
+      "area": "imagery",
+      "statement": "An image that may be tinted must be mid-key and close to neutral: no strong colour casts, no pure black or white areas. Images placed on a tinted card can use MULTIPLY so their white background disappears.",
+      "check": "person",
+      "values": {
+        "prompt_modifier": "neutral mid-tone palette"
+      },
+      "tags": [
+        "imagery",
+        "tint",
+        "generation"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG017",
+        "figma_node": "2043:1011",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "IM-014",
+      "area": "imagery",
+      "statement": "Labels go on top of images as live Figma layers, never inside: hand notes (Catways 32–60, accent 500, curved arrow, max two per slide), Callout Labels, Number Badges, Highlight boxes, and pills above a series. Leave 15–20% clear space on the side where labels will sit, keep parts you will point at unobstructed and large, and use a plain or softly blurred background.",
+      "check": "person",
+      "values": {
+        "clear_space_percent": [
+          15,
+          20
+        ],
+        "hand_notes_max_per_slide": 2
+      },
+      "tags": [
+        "imagery",
+        "annotation",
+        "slides"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG018",
+        "figma_node": "2043:1038",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "IM-015",
+      "area": "imagery",
+      "statement": "Concept images for the 7:8 card (861 × 980): vertical composition, subject centred and filling 70–80% of the height, nothing important in the outer 5%, one large simple subject, plain or softly blurred background. Generate at 7:8 (or 4:5 and crop), 1722 × 1960 px or larger.",
+      "check": "person",
+      "values": {
+        "subject_height_percent": [
+          70,
+          80
+        ],
+        "export_px": "1722 × 1960"
+      },
+      "tags": [
+        "imagery",
+        "slots",
+        "generation",
+        "7:8"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG019",
+        "figma_node": "2043:1416",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "IM-016",
+      "area": "imagery",
+      "statement": "Dark slides carry no photos: section statements, Revit cues, breaks and Q&A (T11, T13, T14, T21) show only the illustration set, never photos, screenshots or diagrams. Light statements (T12) have no image. Never generate a background, texture or gradient for a slide: backgrounds are brand assets from the Background / Dark component.",
+      "check": "automatic",
+      "values": {
+        "no_photo_templates": [
+          "T11",
+          "T13",
+          "T14",
+          "T21"
+        ],
+        "no_image_templates": [
+          "T12"
+        ]
+      },
+      "tags": [
+        "imagery",
+        "slides",
+        "dark",
+        "backgrounds"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG020",
+        "figma_node": "2043:1496",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Template codes here are translated to the current Learning Design Playbook numbering. The image playbook itself uses an older numbering that is one higher from T19 onwards (it writes T24 for Concept split, T40 for Session introduction, T47 for Comparison table). The translation was done by matching template names; Vignesh to confirm."
+    },
+    {
+      "id": "IM-017",
+      "area": "imagery",
+      "statement": "Full-bleed photos are only for vision, industry or motivation moments (K01): a calm, low-detail photo with a 50% dark overlay on the text side; white text over the darkest third.",
+      "check": "person",
+      "values": {
+        "overlay_percent": 50
+      },
+      "tags": [
+        "imagery",
+        "slides",
+        "K01",
+        "expressive"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG020",
+        "figma_node": "2043:1496",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "IM-018",
+      "area": "imagery",
+      "statement": "Plan first: write the image list from the slide plan before generating anything. Most images in a session are captures, fixed assets or reuses. Generate only for: session intro hero, discussion, concept, definition (product cut-out), comparison series, Let's think / checkpoint, and vision / industry slides.",
+      "check": "person",
+      "values": {
+        "by_moment": [
+          {
+            "moment": "Welcome",
+            "template": "T02",
+            "image": "Hands-and-puzzle artwork (fixed)",
+            "route": "Fixed asset"
+          },
+          {
+            "moment": "Meet your mentor · projects",
+            "template": "T04 · T05",
+            "image": "Portrait · project photos",
+            "route": "Source"
+          },
+          {
+            "moment": "Session intro",
+            "template": "T39",
+            "image": "Hero of the session topic, 7:8",
+            "route": "Isometric scene · 3D model visual · photo"
+          },
+          {
+            "moment": "Discussion",
+            "template": "T10",
+            "image": "Something learners recognise from their own work",
+            "route": "Photo · editorial scene · illustration-set scene"
+          },
+          {
+            "moment": "Concept",
+            "template": "T23 / T42",
+            "image": "The thing itself",
+            "route": "Captured 3D view · product cut-out · photo · isometric"
+          },
+          {
+            "moment": "Definition",
+            "template": "T24 / T43",
+            "image": "The term in the software or the object",
+            "route": "Capture · product cut-out"
+          },
+          {
+            "moment": "Software step",
+            "template": "T15 · T16 · T19 · T28 · T29 · T30",
+            "image": "The real UI, cropped to the step",
+            "route": "Capture only"
+          },
+          {
+            "moment": "Comparison / variants",
+            "template": "T27",
+            "image": "A series with identical view and scale",
+            "route": "Capture (preferred) · 3D model series"
+          },
+          {
+            "moment": "Recall · hierarchy · process",
+            "template": "T25 · T18 · T45 · T46",
+            "image": "No image: a diagram",
+            "route": "Build in Figma"
+          },
+          {
+            "moment": "Let’s think · checkpoint",
+            "template": "T42",
+            "image": "An analogy or a scene",
+            "route": "Illustration-set scene · editorial scene · photo"
+          },
+          {
+            "moment": "Revit cue · break · feedback",
+            "template": "T13 · T14 · T22",
+            "image": "The illustration set",
+            "route": "Fixed asset"
+          },
+          {
+            "moment": "Topic summary",
+            "template": "T20",
+            "image": "Small thumbnails of images already used in the topic",
+            "route": "Reuse (same crop)"
+          },
+          {
+            "moment": "Quiz",
+            "template": "T34",
+            "image": "The LMS screen",
+            "route": "Capture"
+          },
+          {
+            "moment": "Vision / industry",
+            "template": "K01 · K02",
+            "image": "Calm full-bleed photo or none",
+            "route": "Photo (+50% overlay)"
+          }
+        ]
+      },
+      "tags": [
+        "imagery",
+        "slides",
+        "route",
+        "planning"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG021",
+        "figma_node": "2043:1635",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Template codes here are translated to the current Learning Design Playbook numbering. The image playbook itself uses an older numbering that is one higher from T19 onwards (it writes T24 for Concept split, T40 for Session introduction, T47 for Comparison table). The translation was done by matching template names; Vignesh to confirm."
+    },
+    {
+      "id": "IM-019",
+      "area": "imagery",
+      "statement": "Track colour in imagery: one accent per image, written into the prompt as [track accent]. ARCHI #7A5AF8, prompt word \"soft violet\"; MEP #F63D68, \"rose pink\"; CIVIL #15B79E, \"teal\". Never grade the whole image. Screenshots and captures are never recoloured; mentor and project photos are never tinted. An image with two accent colours, or the wrong track's accent, fails QC.",
+      "check": "person",
+      "values": {
+        "ARCHI": {
+          "hex": "#7A5AF8",
+          "prompt_word": "soft violet"
+        },
+        "MEP": {
+          "hex": "#F63D68",
+          "prompt_word": "rose pink"
+        },
+        "CIVIL": {
+          "hex": "#15B79E",
+          "prompt_word": "teal"
+        }
+      },
+      "tags": [
+        "imagery",
+        "track",
+        "colour"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG022",
+        "figma_node": "2043:1780",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "IM-020",
+      "area": "imagery",
+      "statement": "The session illustration set is a small, fixed set of flat-vector scenes, reused and never regenerated: presenter at a screen (T13 Revit cue), learner with phone and music (T14 Break), rating scene (T22 Feedback), hands-and-puzzle artwork (T02 Welcome). Never redraw, re-pose or crop a scene; keep it at the template position. Recolour the whole scene by track.",
+      "check": "person",
+      "values": {
+        "palette_ARCHI": {
+          "Ink": "#311250",
+          "Deep violet": "#5942BA",
+          "Violet": "#736BD3",
+          "Lilac": "#B18AF1",
+          "Skin light": "#E5A4A0",
+          "Skin": "#E68998"
+        },
+        "style": "flat shapes, no outlines, simple faces, soft two-tone shading, purple-dominant (or the track family)"
+      },
+      "tags": [
+        "imagery",
+        "illustration-set",
+        "people"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG024",
+        "figma_node": "2043:1850",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Template codes here are translated to the current Learning Design Playbook numbering. The image playbook itself uses an older numbering that is one higher from T19 onwards (it writes T24 for Concept split, T40 for Session introduction, T47 for Comparison table). The translation was done by matching template names; Vignesh to confirm."
+    },
+    {
+      "id": "IM-021",
+      "area": "imagery",
+      "statement": "No other characters on slides: stock or third-party flat characters are replaced with a scene from the illustration set, or a new scene drawn in its style. The v1 character and cartoon prompts are retired for slides.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "imagery",
+        "illustration-set",
+        "people",
+        "characters"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG024",
+        "figma_node": "2043:1850",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Decision 4 on IG082."
+    },
+    {
+      "id": "IM-022",
+      "area": "imagery",
+      "statement": "Mentor imagery is sourced, never generated. Portrait: a real photo of the mentor, background removed, shoulders up, looking at the camera, at least 1500 px tall, in an accent 300 card with the head breaking out above. Project photos: the mentor's own (or credited) photos, radius 16, no tint, no border, one Catways caption each. Company logo: official file only, never redrawn or recoloured.",
+      "check": "person",
+      "values": {
+        "portrait_min_height_px": 1500
+      },
+      "tags": [
+        "imagery",
+        "mentor",
+        "source"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG025",
+        "figma_node": "2043:2005",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "IG025 gives the mentor card as r32; see the mentor card radius question in playbooks/session-decks/README.md."
+    },
+    {
+      "id": "IM-023",
+      "area": "imagery",
+      "statement": "Capture rules: use the program file or an approved sample model; screen at 100% scale, clean workspace, default theme; crop to the area being taught; export PNG at 2× the placed size; hide personal data, licences, file paths and client names; match the software version taught in the course; add highlights and callouts in Figma, not on the capture.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "imagery",
+        "capture",
+        "screenshots"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG027",
+        "figma_node": "2043:2102",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "IM-024",
+      "area": "imagery",
+      "statement": "Build in Figma anything a learner reads: every label is live text, spell-checked and editable; leader lines and arrows are vectors, not generated; numbers and units are checked by the SME; one idea per diagram with a 10% clear margin. A generated image may be the base layer; all text goes on top.",
+      "check": "person",
+      "values": {
+        "clear_margin_percent": 10
+      },
+      "tags": [
+        "imagery",
+        "build",
+        "diagrams"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG028",
+        "figma_node": "2043:2127",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "IM-025",
+      "area": "imagery",
+      "statement": "Sourced images: use the owner's official media kit, or licensed stock or Wikimedia Commons with a clear licence; keep the original file and its source link; add a credit line in the asset; log the source in the asset's image sheet; never redraw, recolour or distort a logo or mark. If you cannot license it, use a generic generated alternative.",
+      "check": "person",
+      "values": {
+        "credit_example": "Image: Name / Source, CC BY 4.0"
+      },
+      "tags": [
+        "imagery",
+        "source",
+        "rights"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG029",
+        "figma_node": "2043:2152",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "IM-026",
+      "area": "imagery",
+      "statement": "Every prompt follows the 10-part formula, in this order: 1 Category & medium; 2 Subject; 3 What it must teach; 4 Setting; 5 View; 6 Light & mood; 7 Palette + track accent; 8 Slide wording; 9 Slot & label space; 10 No text.",
+      "check": "person",
+      "values": {
+        "parts": [
+          "Category & medium",
+          "Subject",
+          "What it must teach",
+          "Setting",
+          "View",
+          "Light & mood",
+          "Palette + track accent",
+          "Slide wording",
+          "Slot & label space",
+          "No text"
+        ]
+      },
+      "tags": [
+        "imagery",
+        "prompts",
+        "generation"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG031",
+        "figma_node": "2043:2193",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "IM-027",
+      "area": "imagery",
+      "statement": "Add the universal negative prompt to every image, on top of the prompt's own negative.",
+      "check": "person",
+      "values": {
+        "universal_negative": "text, letters, words, numbers, captions, handwriting, signage with words, gibberish text, logos, brand names, watermark, signature, labels, callouts, arrows, annotations, dimensions, UI elements, frames and borders, low resolution, blur, noise, distorted hands, extra fingers, extra limbs, deformed faces, warped perspective, impossible geometry, duplicate objects, cropped critical parts, oversaturated colours"
+      },
+      "tags": [
+        "imagery",
+        "prompts",
+        "negative",
+        "generation"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG032",
+        "figma_node": "2043:2245",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "IM-028",
+      "area": "imagery",
+      "statement": "Change one thing at a time when making variations. For a series or a build sequence, save the prompt and seed of every approved image, reuse both, and change only the [bracket] that should differ.",
+      "check": "person",
+      "values": {
+        "dimensions": {
+          "View": "plan · axonometric · section cut · eye level · one-point perspective",
+          "Fidelity": "line sketch · flat vector · shaded model · photoreal render",
+          "Context": "isolated object · system in the building · site",
+          "Highlight": "monochrome · one track accent · existing vs new",
+          "Composition": "hero crop · comparison series · exploded · detail inset"
+        }
+      },
+      "tags": [
+        "imagery",
+        "prompts",
+        "variations",
+        "series"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG032",
+        "figma_node": "2043:2245",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "IM-029",
+      "area": "imagery",
+      "statement": "Pre-generation check: the image teaches the point of the slide and does not just decorate it; the view type is right for the idea; the geometry will survive an SME's look; the palette is neutrals plus at most one track accent; every label will be live text in Figma; if it is not a real capture, it is clearly illustrative and logged as AI-generated.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "imagery",
+        "prompts",
+        "qa"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG032",
+        "figma_node": "2043:2245",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "IM-030",
+      "area": "imagery",
+      "statement": "Tool syntax. ChatGPT: no negative field, add a final line \"Avoid: …\"; ask for the shape in words. Midjourney: add --no with the negative list and --ar for the ratio, --style raw for a plainer result, parameters at the very end. Adobe Firefly: negative words in the Exclude option; choose the aspect ratio in settings; set Content type to match the category. Stable Diffusion: negative list in Negative prompt; set width × height; fix the seed for a matching series.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "imagery",
+        "prompts",
+        "tools"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG033",
+        "figma_node": "2043:2303",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "IM-031",
+      "area": "imagery",
+      "statement": "Slot presets are added to the end of any category prompt for a session slide. Two modifiers go on every slide image: Zoom-safe and Tint-ready. Make 4 options and keep the seed of the one you pick.",
+      "check": "person",
+      "values": {
+        "presets": [
+          {
+            "slot": "7:8 card (T23, T10, T37, T39, T24)",
+            "export": "7:8 · 1722 × 1960",
+            "add": "vertical composition, subject centred with even margins, plain light background",
+            "midjourney": "--ar 7:8",
+            "chatgpt_firefly": "\"portrait 4:5\", then crop to 7:8",
+            "stable_diffusion": "896 × 1024"
+          },
+          {
+            "slot": "Wide strip (T26)",
+            "export": "5:2 · 2850 × 1112",
+            "add": "wide panoramic composition, subject across the middle band, calm empty sky or ground",
+            "midjourney": "--ar 5:2",
+            "chatgpt_firefly": "\"wide landscape 16:9\", then crop",
+            "stable_diffusion": "1536 × 640"
+          },
+          {
+            "slot": "Grid tile (T27, T20)",
+            "export": "7:5 or 1:1 · 840 × 600",
+            "add": "identical camera, light and scale across the set, subject centred",
+            "midjourney": "--ar 7:5 (same seed for the set)",
+            "chatgpt_firefly": "\"landscape 4:3\", then crop",
+            "stable_diffusion": "1024 × 736"
+          },
+          {
+            "slot": "Full-bleed (K01)",
+            "export": "16:9 · 3840 × 2160",
+            "add": "low-detail, calm, darker on the [left] third for text",
+            "midjourney": "--ar 16:9",
+            "chatgpt_firefly": "\"landscape 16:9\"",
+            "stable_diffusion": "1344 × 768 (upscale)"
+          }
+        ],
+        "zoom_safe": "one large subject, simple shapes, strong contrast between subject and background, little fine detail",
+        "tint_ready": "neutral mid-tone palette, soft even light, no strong colour cast, no pure black or pure white areas",
+        "options_per_image": 4
+      },
+      "tags": [
+        "imagery",
+        "prompts",
+        "slots",
+        "presets"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG034",
+        "figma_node": "2043:2328",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Template codes here are translated to the current Learning Design Playbook numbering. The image playbook itself uses an older numbering that is one higher from T19 onwards (it writes T24 for Concept split, T40 for Session introduction, T47 for Comparison table). The translation was done by matching template names; Vignesh to confirm."
+    },
+    {
+      "id": "IM-032",
+      "area": "imagery",
+      "statement": "The prompt library has 30 prompts (P01 to P30) in these groups: photography, editorial scenes, isometric scenes, 3D model visuals, product cut-outs, the illustration set, concept sketch, materials, scale figures. Full text in prompts.json.",
+      "check": "person",
+      "values": {
+        "count": 30,
+        "file": "playbooks/imagery/prompts.json"
+      },
+      "tags": [
+        "imagery",
+        "prompts",
+        "library"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG035",
+        "figma_node": "2043:2423",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "IM-033",
+      "area": "imagery",
+      "statement": "Every generated image that reaches a slide is logged (one sheet per module, kept next to the deck): layer name, prompt ID + filled brackets, full prompt + negative, tool · model · seed, slot · export size, track, QC result, status. Search the log and reuse before you generate.",
+      "check": "person",
+      "values": {
+        "fields": {
+          "Layer name": "AI-generated · P20 · BIMM_M02_LV01_24",
+          "Prompt ID + filled brackets": "P20 · \"AHU with fan section cut away; labels left\"",
+          "Full prompt + negative": "(pasted as used)",
+          "Tool · model · seed": "Midjourney · seed 482113",
+          "Slot · export size": "T24 · 7:8 · 1722 × 1960",
+          "Track": "MEP (rose)",
+          "QC result": "Passed QC · SME initials + date",
+          "Status": "Placed · replaced · retired"
+        },
+        "layer_name_pattern": "AI-generated · <prompt id> · <slide frame name>"
+      },
+      "tags": [
+        "imagery",
+        "log",
+        "ai-generated",
+        "naming"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG076",
+        "figma_node": "2043:3058",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Example values are copied as written and use the image playbook's older template numbering."
+    },
+    {
+      "id": "IM-034",
+      "area": "imagery",
+      "statement": "Image QC before use (six groups). A fail in groups 1–3 means regenerate; the rest can be fixed in Figma.",
+      "check": "person",
+      "values": {
+        "regenerate_if_failed": {
+          "1 · No text or marks": [
+            "No letters, numbers or fake words anywhere (zoom in)",
+            "No logos, watermarks or signatures",
+            "No arrows, labels or callouts"
+          ],
+          "2 · Technically correct": [
+            "Elements are real and in the right place",
+            "Proportions and scale are believable",
+            "An SME has checked technical images"
+          ],
+          "3 · Rights & respect": [
+            "No real named building, person or brand",
+            "People shown respectfully and diversely",
+            "Licence and credit recorded for sourced images"
+          ]
+        },
+        "fix_or_regenerate": {
+          "4 · Category match": [
+            "Medium, view and light match the category page",
+            "Same style as other images in the asset",
+            "Track accent used, not random colours"
+          ],
+          "5 · Anatomy & artefacts": [
+            "Hands, faces and limbs are correct",
+            "No melted, merged or floating objects",
+            "No blur, noise or seams"
+          ],
+          "6 · Ready to place": [
+            "Right aspect ratio; space left for overlay text",
+            "At least 2× the placed size",
+            "Saved with name, prompt and tool in the image log"
+          ]
+        }
+      },
+      "tags": [
+        "imagery",
+        "qa",
+        "qc"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG078",
+        "figma_node": "2043:3148",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "IM-035",
+      "area": "imagery",
+      "statement": "Slide QC (six more groups), checked on the slide at the size learners will see it.",
+      "check": "person",
+      "values": {
+        "groups": {
+          "7 · Readable at screen-share size": [
+            "View the slide at 960 px wide: the subject is still clear",
+            "Screenshots are cropped to the step and the UI is at least 2× its default size",
+            "Nothing important within 5% of the slot edge"
+          ],
+          "8 · Fits the slot": [
+            "Exported at the slot ratio and 2× the slot size",
+            "CROP scale mode; never stretched",
+            "Radius and border match page 016"
+          ],
+          "9 · Ready for the annotation layer": [
+            "Clear space where the hand notes, callouts or badges go",
+            "Parts to be pointed at are visible and large",
+            "No labels baked into the image"
+          ],
+          "10 · Consistent in the sequence": [
+            "Same crop and scale through every build slide",
+            "Same style as the other images on the slide and in the topic",
+            "Summary thumbnails reuse the topic’s images"
+          ],
+          "11 · Right for the track": [
+            "One accent element, in the deck’s track colour",
+            "Illustration set recoloured as a whole for MEP / CIVIL",
+            "Concept images carry the accent tint; parts and labels stay legible"
+          ],
+          "12 · Logged or described": [
+            "Layer named and marked \"AI-generated\" where it applies",
+            "Prompt, tool and seed saved in the image log",
+            "If the image isn’t ready, the Image Placeholder description says exactly what it should show"
+          ]
+        }
+      },
+      "tags": [
+        "imagery",
+        "qa",
+        "qc",
+        "slides"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG079",
+        "figma_node": "2043:3181",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "IM-036",
+      "area": "imagery",
+      "statement": "Do: export a real Revit or Navisworks 3D view for model concepts; show variants as a series with identical view, scale and light; reuse the topic's images as summary thumbnails with the same crop; credit sourced figures on the slide; write an exact placeholder description when the image is not ready. Don't: put a full-window screenshot in a slot; stretch an image to fill a slot; add drop shadows, frames or rotation; use a generated image with baked-in labels, fake text or the wrong track colour.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "imagery",
+        "do-dont",
+        "slides"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG080",
+        "figma_node": "2043:3208",
+        "verified": true
+      },
+      "status": "active"
+    }
+  ]
 }

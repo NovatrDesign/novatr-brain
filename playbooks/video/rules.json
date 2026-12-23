@@ -1,7 +1,849 @@
 {
   "playbook": "video",
-  "title": "Video Production Playbook",
+  "title": "Video Production Playbook and session video kit",
   "figma_source": "https://www.figma.com/design/gZW92mNsYaCUWlNuevXCPK/Video-Production-Playbook",
-  "source_note": "To be extracted in milestone 3.",
-  "rules": []
+  "figma_file_key": "gZW92mNsYaCUWlNuevXCPK",
+  "source_note": "Extracted 2026-12-23. VD-001 to VD-028 come from the page \"Playbook\" (node 0:1) of the Video Production Playbook, published 1 January 2024, read in full. The other pages of that file (For Mentors, Assets, Typography, Colors & Gradients, Iconography, For Print, Workspace) were not read. VD-029 and VD-030 come from the Learning Design Playbook (HsY3BURFNTqquTrWf8TBQJ), page P140 and the Video Kit page.",
+  "rules": [
+    {
+      "id": "VD-001",
+      "area": "video",
+      "statement": "Acceptable aspect ratios: 16:9, 1:1 and 9:16. Resolutions for 16:9: 1920 × 1080 (minimum), 2560 × 1440, 3840 × 2160. For 9:16: 1080 × 1920, 1440 × 2560, 2160 × 3840. For 1:1: 1080 × 1080, 1920 × 1920, 2560 × 2560.",
+      "check": "automatic",
+      "values": {
+        "aspect_ratios": [
+          "16:9",
+          "1:1",
+          "9:16"
+        ],
+        "resolutions": {
+          "16:9": [
+            "1920 × 1080 (minimum)",
+            "2560 × 1440",
+            "3840 × 2160"
+          ],
+          "9:16": [
+            "1080 × 1920",
+            "1440 × 2560",
+            "2160 × 3840"
+          ],
+          "1:1": [
+            "1080 × 1080",
+            "1920 × 1920",
+            "2560 × 2560"
+          ]
+        }
+      },
+      "tags": [
+        "video",
+        "specs",
+        "resolution"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 55",
+        "figma_node": "472:3992",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "VD-002",
+      "area": "video",
+      "statement": "All videos are ideally recorded, edited and animated at 60 fps. All animation projects are executed at 60 fps. If footage exists only at a lower frame rate (minimum 24), set the main sequence to 60 fps and use Optical Flow time interpolation on each clip and on export.",
+      "check": "automatic",
+      "values": {
+        "fps": 60,
+        "min_source_fps": 24
+      },
+      "tags": [
+        "video",
+        "specs",
+        "fps"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 55",
+        "figma_node": "472:3992",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "CONFLICT with the handoff starter rule MO-001 (\"YouTube delivery is 4K at 25 fps\"). The Video Production Playbook was published on 1 January 2024. Vignesh to say which stands."
+    },
+    {
+      "id": "VD-003",
+      "area": "video",
+      "statement": "Video codec H.264. Format .mp4 only; .mov only when an alpha channel is needed. Encoding: Variable Bitrate (VBR), 1 pass; target bitrate between 2 and 25 Mbps. Record footage at the highest bitrate available.",
+      "check": "automatic",
+      "values": {
+        "codec": "H.264",
+        "format": ".mp4",
+        "alpha_format": ".mov",
+        "encoding": "VBR 1 pass",
+        "target_bitrate_mbps": [
+          2,
+          25
+        ]
+      },
+      "tags": [
+        "video",
+        "specs",
+        "export"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 56",
+        "figma_node": "475:4028",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "VD-004",
+      "area": "video",
+      "statement": "Standard export preset. Video: H.264, 1920 × 1080, 60 fps, progressive, VBR 1 pass, target 12 Mbps. Audio: AAC, 320 kbps, 48 kHz, stereo.",
+      "check": "automatic",
+      "values": {
+        "video": {
+          "codec": "H.264",
+          "resolution": "1920 × 1080",
+          "fps": 60,
+          "scan": "Progressive",
+          "encoding": "VBR 1 pass",
+          "target_mbps": 12
+        },
+        "audio": {
+          "codec": "AAC",
+          "bitrate_kbps": 320,
+          "sample_rate_hz": 48000,
+          "channels": "Stereo"
+        }
+      },
+      "tags": [
+        "video",
+        "specs",
+        "export"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 61",
+        "figma_node": "478:4178",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Audio export settings repeated on Page 32."
+    },
+    {
+      "id": "VD-005",
+      "area": "video",
+      "statement": "Raw footage is at least 1920 × 1080 so no upscaling is needed. Never up-res footage by simply scaling it up. Final videos are graded to natural colours: not over- or under-saturated.",
+      "check": "person",
+      "values": {
+        "min_raw_resolution": "1920 × 1080"
+      },
+      "tags": [
+        "video",
+        "specs",
+        "colour",
+        "footage"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 57",
+        "figma_node": "475:4063",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "VD-006",
+      "area": "video",
+      "statement": "Ballpark video lengths and file sizes by video type.",
+      "check": "person",
+      "values": {
+        "types": {
+          "Website Product Videos": {
+            "length": "60–90 seconds",
+            "size": "120–150 MB"
+          },
+          "Instagram Reel / YouTube Shorts": {
+            "length": "60 seconds",
+            "size": "45–75 MB"
+          },
+          "Launch Campaigns": {
+            "length": null,
+            "size": "180–210 MB"
+          },
+          "YouTube Videos": {
+            "length": "5–7 minutes",
+            "size": "500–750 MB"
+          },
+          "Unplugged Campaign Videos": {
+            "length": "45–60 seconds",
+            "size": "45–60 MB"
+          },
+          "Testimonials": {
+            "length": null,
+            "size": null
+          },
+          "Performance Marketing Ads": {
+            "length": "15–30 seconds",
+            "size": "30–45 MB"
+          },
+          "Webinar - atomized versions": {
+            "length": "3–5 minutes",
+            "size": null
+          },
+          "Module Preview Videos": {
+            "length": "45–75 seconds",
+            "size": "45–75 MB"
+          },
+          "Course Videos - Animated": {
+            "length": "3–4 minutes",
+            "size": "200–250 MB"
+          },
+          "Module 0 - Talking Face Videos": {
+            "length": "2–3 minutes",
+            "size": "120–150 MB"
+          },
+          "Module 0 - Animated Videos": {
+            "length": "90–120 seconds",
+            "size": null
+          },
+          "Course Videos - Screen Recording": {
+            "length": "5–6 minutes",
+            "size": "300–400 MB"
+          },
+          "Software Walkthroughs/Tutorials": {
+            "length": null,
+            "size": "80–120 MB"
+          }
+        }
+      },
+      "tags": [
+        "video",
+        "specs",
+        "length"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 53",
+        "figma_node": "471:3360",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Continues on Page 54. The Figma table leaves some cells to be read from the row above; those are null here rather than guessed. Deviation is allowed at the designer's discretion."
+    },
+    {
+      "id": "VD-007",
+      "area": "video",
+      "statement": "File naming. Raw files: YYYYMMDD_word_word_word_### with the FILMING date. Edited files: YYYYMMDD_title of video_version### with the DEADLINE/RELEASE date; include DRAFT in the name until final. Underscores instead of spaces; 2–3 words when possible; names describe the content.",
+      "check": "automatic",
+      "values": {
+        "raw_pattern": "YYYYMMDD_word_word_word_###",
+        "raw_example": "20231016_BIMC_Bonus Module_Adaptive Components_01",
+        "edited_pattern": "YYYYMMDD_title of video_version###",
+        "edited_examples": [
+          "20231016_Why do Civil Engineers need BIM_FINAL",
+          "20231016_BIMC_Bonus Module_Adaptive Components_DRAFT 02"
+        ]
+      },
+      "tags": [
+        "video",
+        "naming",
+        "files"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 58",
+        "figma_node": "475:4090",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Edited-file rules on Page 59."
+    },
+    {
+      "id": "VD-008",
+      "area": "video",
+      "statement": "Delivery. Novatr team members deliver: the final MP4, the video script (voice-over and on-screen text) and a zip of all other assets. External designers and agencies deliver final videos in two sizes (HD 1080 and HD 720, .mp4), the script, a source file zip, a super-less master (full resolution without graphics) plus the full version, logos and overlays separately with alpha, and licence files for stock images, video and music.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "video",
+        "delivery",
+        "handoff"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 59",
+        "figma_node": "475:4117",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "External deliverables on Page 60."
+    },
+    {
+      "id": "VD-009",
+      "area": "video",
+      "statement": "Lower thirds: text stays inside the title-safe area; three elements (name; designation or expertise; firm, company or course); appears the first time the speaker is seen; stays up about 3 seconds per line. Name is the first line, bold, the largest text. The second line is regular or medium weight.",
+      "check": "person",
+      "values": {
+        "seconds_per_line": 3
+      },
+      "tags": [
+        "video",
+        "lower-thirds"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 49",
+        "figma_node": "465:21",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "VD-010",
+      "area": "video",
+      "statement": "Lower third content by speaker type. Learners/alumni: name; designation, course and cohort. Mentors/IGs: name; designation/expertise, firm/company. Hiring partners: name; designation, firm/company. Internal team: name; designation, Novatr. Other collaborators: name; designation/expertise, firm/company/course.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "video",
+        "lower-thirds"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 50",
+        "figma_node": "465:99",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "VD-011",
+      "area": "video",
+      "statement": "Lower third photograph: a high-quality photo of the speaker inside the Novatr O element, background removed along the silhouette. If no photo is available, delete the O element and adjust the text inside the rounded rectangle.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "video",
+        "lower-thirds"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 51",
+        "figma_node": "465:127",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "VD-012",
+      "area": "video",
+      "statement": "Lower third don'ts: no underline or italics; no multiple fonts in the same lower third; never placed directly on top of the subject.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "video",
+        "lower-thirds",
+        "donts"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 52",
+        "figma_node": "465:160",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "VD-013",
+      "area": "video",
+      "statement": "Supers and graphic overlays (marketing and social videos): Clash Grotesk, maximum 120 px, minimum 45 px. A solid colour or gradient layer with suitable opacity may sit behind for readability. Use graphic overlays only when they help tell the story.",
+      "check": "person",
+      "values": {
+        "font": "Clash Grotesk",
+        "max_px": 120,
+        "min_px": 45
+      },
+      "tags": [
+        "video",
+        "supers",
+        "overlays",
+        "fonts"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 52",
+        "figma_node": "465:160",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "On-screen callouts are called \"Edit Notes\" in the team glossary; the playbook itself does not use that term. Session recordings use Figtree instead (VD-029)."
+    },
+    {
+      "id": "VD-014",
+      "area": "video",
+      "statement": "Subtitles (horizontal and square videos): General Sans Semibold, size 50, bottom-middle zone, white fill, shadow 50% opacity, 135°, 5 px distance, 3 px size, 30 px blur. Subtitles are a legibility tool and are not affected by animation or video effects. Keep them clear of social platform UI. For YouTube, also export the subtitle track as a separate .srt file.",
+      "check": "automatic",
+      "values": {
+        "font": "General Sans Semibold",
+        "size": 50,
+        "position": "bottom-middle",
+        "fill": "White",
+        "shadow": {
+          "opacity_percent": 50,
+          "angle_deg": 135,
+          "distance_px": 5,
+          "size_px": 3,
+          "blur_px": 30
+        }
+      },
+      "tags": [
+        "video",
+        "subtitles"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 79",
+        "figma_node": "525:3319",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Square and vertical videos on Page 80; vertical styles vary and follow the course colour theme."
+    },
+    {
+      "id": "VD-015",
+      "area": "video",
+      "statement": "Acceptable transitions: dissolve, match cut (highly recommended), clean cut, zooms, fade to white/black, slide and reveal, and light leak only if absolutely necessary (only between stock footage in a natural setting, never in animated sequences). Not acceptable: 3D transitions, swirl, wipes, checkerboard, page roll/turn, blinds.",
+      "check": "person",
+      "values": {
+        "acceptable": [
+          "Dissolve",
+          "Match cut",
+          "Clean cut",
+          "Zooms",
+          "Fade to White/Black",
+          "Slide and Reveal",
+          "Light leak (last resort)"
+        ],
+        "banned": [
+          "3D transitions",
+          "Swirl",
+          "Wipes",
+          "Checkerboard",
+          "Page roll/turn",
+          "Blinds"
+        ]
+      },
+      "tags": [
+        "video",
+        "transitions"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 77",
+        "figma_node": "522:27426",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "VD-016",
+      "area": "video",
+      "statement": "Acceptable effects: vignettes, blur and sharpen within reasonable limits, glow, motion tile, stabilise footage, and lens flare only if absolutely necessary. Not acceptable: extreme slow motion or time-lapse, filters that significantly alter the natural look, harsh glitch effects, fish-eye distortion, heavy pixelation, distracting particle effects, excessive tilt-shift, excessive motion blur.",
+      "check": "person",
+      "values": {
+        "acceptable": [
+          "Vignettes (within reasonable limits)",
+          "Blur (within reasonable limits)",
+          "Glow",
+          "Motion Tile",
+          "Sharpen (within reasonable limits)",
+          "Stabilize Footage",
+          "Lens flare (last resort)"
+        ],
+        "banned": [
+          "Extreme slow motion or time-lapse",
+          "Filters that significantly alter the natural look",
+          "Harsh glitch effects",
+          "Fish-eye distortion",
+          "Heavy pixelation",
+          "Distracting particle effects",
+          "Excessive tilt-shift",
+          "Excessive motion-blur"
+        ]
+      },
+      "tags": [
+        "video",
+        "effects"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 78",
+        "figma_node": "522:27463",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "The handoff motion rule MO-003 says product animations use no shadows and do not rely on blur; this page allows blur \"within reasonable limits\" for videos in general."
+    },
+    {
+      "id": "VD-017",
+      "area": "video",
+      "statement": "No watermarks from any other company or creator. Third-party footage is credited by citing the source with the Source Text template (a 1920 × 1080 static frame); the source text must not interfere with the visual underneath.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "video",
+        "branding",
+        "source",
+        "rights"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 76",
+        "figma_node": "515:27404",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "VD-018",
+      "area": "video",
+      "statement": "Logo: use the static logo frames (horizontal, square, vertical) and the motion logo reveal and outro (horizontal and vertical) from the After Effects project. Never alter brand visual elements like the logo or favicon.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "video",
+        "branding",
+        "logo"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 62",
+        "figma_node": "510:95",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "VD-019",
+      "area": "video",
+      "statement": "Call-to-action screens ideally have a button-click animation followed by the Novatr logo reveal. Static backgrounds are of four types: colour fill, gradient, grid, patterns/elements. Motion backgrounds have three elements: Novatr wordmark logo, pattern overlay, moving gradient underlay.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "video",
+        "branding",
+        "cta",
+        "backgrounds"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 81",
+        "figma_node": "532:3496",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Motion backgrounds on Page 83."
+    },
+    {
+      "id": "VD-020",
+      "area": "video",
+      "statement": "Video Production Playbook fonts: General Sans, Inter, Clash Grotesk and Figtree. Course colour palettes: BIM Architecture: Purple and Primary; BIM Civil: Teal; Master Computational Design: Blue and Blue Dark.",
+      "check": "person",
+      "values": {
+        "fonts": [
+          "General Sans",
+          "Inter",
+          "Clash Grotesk",
+          "Figtree"
+        ],
+        "course_palettes": {
+          "BIM Architecture Course": "Purple and Primary",
+          "BIM Civil Course": "Teal",
+          "Master Computational Design Course": "Blue and Blue Dark"
+        }
+      },
+      "tags": [
+        "video",
+        "fonts",
+        "colour"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 66",
+        "figma_node": "515:254",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "The Video Production Playbook was published on 1 January 2024. Course palettes on Page 75. The newer Read Asset Design Guidelines ban General Sans, Inter and Clash Grotesk in Read assets, and the session video kit uses Figtree."
+    },
+    {
+      "id": "VD-021",
+      "area": "video",
+      "statement": "Stock assets (photos, videos, music) are used judiciously so the video does not drift from the brand style. Every music track and stock asset needs a valid licence.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "video",
+        "stock",
+        "rights"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 83",
+        "figma_node": "532:4505",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "VD-022",
+      "area": "video",
+      "statement": "Thumbnails. Course videos: 1920 × 1080, font 60–120 px. Instagram reel / YouTube shorts: 1080 × 1920, font 45–150 px. YouTube videos: 1280 × 720, font 25–100 px. Livestreaming videos: 1280 × 720, font 21–70 px. Background: Novatr gradient with pattern overlays if required.",
+      "check": "automatic",
+      "values": {
+        "course_videos": {
+          "size": "1920 × 1080",
+          "font_px": [
+            60,
+            120
+          ],
+          "elements": "Video title, Novatr logo, Module title, highlighting elements (if required)"
+        },
+        "reels_shorts": {
+          "size": "1080 × 1920",
+          "font_px": [
+            45,
+            150
+          ]
+        },
+        "youtube": {
+          "size": "1280 × 720",
+          "font_px": [
+            25,
+            100
+          ]
+        },
+        "livestream": {
+          "size": "1280 × 720",
+          "font_px": [
+            21,
+            70
+          ],
+          "elements": "Video title, Novatr logo, Series name, Date, Day, Time (IST & GMT), Speaker name, designation, company, image"
+        }
+      },
+      "tags": [
+        "video",
+        "thumbnails"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 84",
+        "figma_node": "557:3319",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Pages 84 to 86. The two columns on Pages 85 and 86 are side by side in Figma; sizes were matched to headings by their content (1080 × 1920 is the vertical format). Vignesh to confirm."
+    },
+    {
+      "id": "VD-023",
+      "area": "video",
+      "statement": "Voice-over audio workflow, in this order: assemble clips in a new sequence; gain up to 12 dB; Parametric Equalizer with high-pass on; DeEsser and Dynamics if required; Dereverb if there is echo; Hard Limiter (maximum amplitude −0.3 dB); Denoise (up to 70%); export as .mp3 or .wav; re-import and align. Never apply audio effects directly on the final sequence.",
+      "check": "person",
+      "values": {
+        "gain_max_db": 12,
+        "hard_limiter_db": -0.3,
+        "denoise_max_percent": 70,
+        "dereverb_max_percent": 70
+      },
+      "tags": [
+        "video",
+        "audio",
+        "voice-over"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 28",
+        "figma_node": "382:43",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Effect settings on Pages 30 and 31."
+    },
+    {
+      "id": "VD-024",
+      "area": "video",
+      "statement": "Voice-over: clear, at about 150 words per minute, with natural modulated tone. Music: instrumental only, never tracks with lyrics; genre fits the mood; no metal, rap or dubstep. Starting levels for music: gain −15 dB, volume −5 dB. Sound effects only for subtle effect, synced and never peaking. No funny noises or laugh tracks.",
+      "check": "person",
+      "values": {
+        "words_per_minute": 150,
+        "music_gain_db": -15,
+        "music_volume_db": -5,
+        "banned_genres": [
+          "metal",
+          "rap",
+          "dubstep"
+        ]
+      },
+      "tags": [
+        "video",
+        "audio",
+        "music"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 29",
+        "figma_node": "388:74",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Continues on Pages 30 and 31."
+    },
+    {
+      "id": "VD-025",
+      "area": "video",
+      "statement": "Mentor recordings: 16:9 at 1920 × 1080; external webcam at eye level with the eyes about one third from the top of the frame; plain white wall behind; no natural light, ring light in front plus one more artificial light; quiet room and an external USB microphone; sit 45–60 cm from the screen; lectures between 5 and 10 minutes; name the file by module and live session number.",
+      "check": "person",
+      "values": {
+        "resolution": "1920 × 1080",
+        "distance_cm": [
+          45,
+          60
+        ],
+        "lecture_minutes": [
+          5,
+          10
+        ]
+      },
+      "tags": [
+        "video",
+        "recording",
+        "mentors"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 92",
+        "figma_node": "705:3492",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Pages 92 to 96. Account log-in details shown on Page 95 are deliberately not copied into this repo."
+    },
+    {
+      "id": "VD-026",
+      "area": "video",
+      "statement": "Recording guidelines for shoots: test lighting and audio before shooting; stabilise the camera; always get a landscape recording of the subject for the most versatility; record backup footage and audio; enforce the dress code.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "video",
+        "recording",
+        "production"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 87",
+        "figma_node": "612:3322",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Continues on Page 88."
+    },
+    {
+      "id": "VD-027",
+      "area": "video",
+      "statement": "Characters and animation: character rigs are built in Adobe Illustrator with limbs, body parts and accessories on separate named layers and joints as overlapping circles, then animated in After Effects (Duik Angela). Devices are flat 2D (mobile, laptop, desktop mockups). Background objects have minimal animation that never overpowers the scene.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "video",
+        "animation",
+        "characters"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 25",
+        "figma_node": "361:7",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Page 26 for environments and devices. The playbook says the Illustration Design System was still in progress."
+    },
+    {
+      "id": "VD-028",
+      "area": "video",
+      "statement": "Video don'ts: no emojis; no shape-reveal or 3D transitions; no black bars to fake widescreen; do not over-sharpen, over-contrast, oversaturate or undersaturate; no vignettes or effects unless they add value; no poor-quality assets; do not assume you will fix it in post; no spelling, grammar or punctuation errors.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "video",
+        "donts"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 24",
+        "figma_node": "336:230",
+        "verified": true
+      },
+      "status": "active"
+    },
+    {
+      "id": "VD-029",
+      "area": "video",
+      "statement": "Two video styles. Marketing and social videos follow the Video Production Playbook (General Sans, Clash Grotesk, its lower thirds and subtitles). Course and session recordings use the session video kit so the video matches the slides: Figtree, track colours, the same dark backgrounds.",
+      "check": "person",
+      "values": {
+        "marketing_social": "Video Production Playbook",
+        "course_session_recordings": "Video kit V01–V04"
+      },
+      "tags": [
+        "video",
+        "video-kit",
+        "fonts"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P140",
+        "figma_node": "312:10073",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "The playbook lists \"marketing vs session video typefaces\" as an open decision (P147)."
+    },
+    {
+      "id": "VD-030",
+      "area": "video",
+      "statement": "Session video kit has four templates: V01 Chapter card, V02 Mentor lower third, V03 Subtitle, V04 End card. Chapter cards (V01) go at every topic start; the lower third (V02) appears once, at the mentor's first appearance. V03 subtitles keep the Video Playbook geometry (one bar per line, radius 16, 2 lines max); only the typeface and colour change.",
+      "check": "person",
+      "values": {
+        "templates": {
+          "V01": "Chapter card",
+          "V02": "Mentor lower third",
+          "V03": "Subtitle",
+          "V04": "End card"
+        },
+        "subtitle": {
+          "radius_px": 16,
+          "max_lines": 2
+        }
+      },
+      "tags": [
+        "video",
+        "video-kit",
+        "templates"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P140",
+        "figma_node": "312:10073",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "The detailed sizes of V01 to V04 are not on this page; they live on the Video Kit page in Figma and have not been extracted."
+    }
+  ]
 }

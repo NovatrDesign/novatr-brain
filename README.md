@@ -10,7 +10,7 @@ Owner: Vignesh Pillai, Head of Learning Design.
 | Folder | What it holds |
 | --- | --- |
 | `brand/` | Design tokens per brand area (learning content, Novatr for Work, YouTube) as JSON. |
-| `playbooks/` | One folder per playbook. Each has a `README.md` (readable summary) and a `rules.json` (the rules). **Rules are edited here.** Session decks also have `templates.json` (the T01 to T46 and K01 to K05 catalogue). |
+| `playbooks/` | One folder per playbook. Each has a `README.md` (readable summary) and a `rules.json` (the rules). **Rules are edited here.** Session decks also have `templates.json` (the T01 to T46 and K01 to K05 catalogue), Read assets have `components.json`, and imagery has `prompts.json` (the 30 image prompts). |
 | `rules/` | `rules.json`: all rules in one file. **Generated. Do not edit by hand.** |
 | `decisions/` | Dated decision log. Old decisions are marked superseded, never deleted. |
 | `glossary/` | Team terms. |

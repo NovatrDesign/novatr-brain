@@ -3,9 +3,9 @@
   "playbooks": [
     {
       "playbook": "imagery",
-      "title": "Image Generation Playbook",
+      "title": "Novatr Image Generation Playbook v3.0",
       "figma_source": "https://www.figma.com/design/Zy4BYrf4eUBn7cVOnSdv4w/Novatr-Image-Generation-Playbook",
-      "rule_count": 0
+      "rule_count": 36
     },
     {
       "playbook": "motion",
@@ -21,9 +21,9 @@
     },
     {
       "playbook": "read-assets",
-      "title": "Read asset playbook",
-      "figma_source": null,
-      "rule_count": 0
+      "title": "Read Asset Design Guidelines",
+      "figma_source": "https://www.figma.com/design/xvpbMN5ox0hz6NSwBSKlt2/Read-Asset-Design-Guidelines",
+      "rule_count": 40
     },
     {
       "playbook": "session-decks",
@@ -33,9 +33,9 @@
     },
     {
       "playbook": "video",
-      "title": "Video Production Playbook",
+      "title": "Video Production Playbook and session video kit",
       "figma_source": "https://www.figma.com/design/gZW92mNsYaCUWlNuevXCPK/Video-Production-Playbook",
-      "rule_count": 0
+      "rule_count": 30
     }
   ],
   "templates": [
@@ -638,6 +638,1188 @@
   ],
   "rules": [
     {
+      "id": "IM-001",
+      "area": "imagery",
+      "statement": "No text inside images: no words, letters, numbers, typography, captions or pseudo-text. Put every label in the layout around the image.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "imagery",
+        "rules",
+        "generation"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG008",
+        "figma_node": "2043:125",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "imagery"
+    },
+    {
+      "id": "IM-002",
+      "area": "imagery",
+      "statement": "No annotations or overlays inside a generated image: no labels, callouts, arrows, pointers, legends, dimensions, UI overlays or diagram marks.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "imagery",
+        "rules",
+        "generation"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG008",
+        "figma_node": "2043:125",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "imagery"
+    },
+    {
+      "id": "IM-003",
+      "area": "imagery",
+      "statement": "Stay faithful to the reference: match the category's subject, composition, viewpoint, lighting, colour, materials and rendering style. Prompts are category-specific: never force one look onto every category.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "imagery",
+        "rules",
+        "generation"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG008",
+        "figma_node": "2043:125",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "imagery"
+    },
+    {
+      "id": "IM-004",
+      "area": "imagery",
+      "statement": "Add nothing unnecessary: no extra props, decoration or background detail unless the reference has it or the lesson needs it.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "imagery",
+        "rules",
+        "generation"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG008",
+        "figma_node": "2043:125",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "imagery"
+    },
+    {
+      "id": "IM-005",
+      "area": "imagery",
+      "statement": "Real things stay real: never generate software screens, real drawings, logos or named buildings and landmarks. Mark AI-generated images \"AI-generated\" in the file.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "imagery",
+        "rules",
+        "generation",
+        "ai-generated"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG008",
+        "figma_node": "2043:125",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "imagery"
+    },
+    {
+      "id": "IM-006",
+      "area": "imagery",
+      "statement": "First decide the route for every image. Generate: photography, editorial scenes, isometric scenes, 3D model visuals, product cut-outs, characters, sketch art, materials, scale figures. Capture: software UI, Revit/CAD viewports, 2D technical drawings. Build in Figma: labelled diagrams, infographics, process flows, colour scales, icons. Source: logos and standards marks, named buildings and landmarks, third-party artwork.",
+      "check": "person",
+      "values": {
+        "generate": "Photography, editorial scenes, isometric scenes, 3D model visuals, product cut-outs, characters, sketch art, materials, scale figures",
+        "capture": "Software UI, Revit/CAD viewports, 2D technical drawings: screenshot or export from the real model",
+        "build_in_figma": "Labelled diagrams, infographics, process flows, colour scales, icons: from Playbook components",
+        "source": "Logos and standards marks, named buildings and landmarks, third-party artwork: licensed or official files only"
+      },
+      "tags": [
+        "imagery",
+        "route"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG012",
+        "figma_node": "2043:309",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "imagery"
+    },
+    {
+      "id": "IM-007",
+      "area": "imagery",
+      "statement": "Choosing the route by lesson moment: a software step is always captured; a model or element concept is captured first and generated only for generic, non-software concepts; a labelled process, comparison or stage list is built in Figma, not an image; mentor portrait, projects and company logos are sourced; a named product, project or published figure uses the official image with a credit line.",
+      "check": "person",
+      "values": {
+        "table": [
+          {
+            "moment": "A software step, panel or dialog",
+            "route": "Capture",
+            "use": "Screenshot from the real software (≈60% of slide images)"
+          },
+          {
+            "moment": "A model or element concept (wall, duct, view)",
+            "route": "Capture first",
+            "use": "Export a Revit / Navisworks 3D view of a real or sample model; generate only for generic, non-software concepts"
+          },
+          {
+            "moment": "Real-world context, site, people at work",
+            "route": "Generate",
+            "use": "Photography"
+          },
+          {
+            "moment": "A product or component",
+            "route": "Generate or source",
+            "use": "Product cut-out; manufacturer image if a real product is named"
+          },
+          {
+            "moment": "An idea, analogy or motivation",
+            "route": "Generate",
+            "use": "Editorial scene or the illustration set"
+          },
+          {
+            "moment": "A labelled process, comparison or stage list",
+            "route": "Build in Figma",
+            "use": "Playbook diagram templates, not an image"
+          },
+          {
+            "moment": "Mentor portrait, mentor projects, company",
+            "route": "Source",
+            "use": "From the mentor; logos from official kits"
+          },
+          {
+            "moment": "A named product, project or published figure",
+            "route": "Source",
+            "use": "Official image + credit line (\"Source: Autodesk\")"
+          }
+        ]
+      },
+      "tags": [
+        "imagery",
+        "route",
+        "slides"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG013",
+        "figma_node": "2043:333",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "imagery"
+    },
+    {
+      "id": "IM-008",
+      "area": "imagery",
+      "statement": "Slide image slots. Generate or export at the slot's ratio and at 2× the slot size (a 7:8 card → 1722 × 1960). Never stretch; crop only (CROP scale mode).",
+      "check": "automatic",
+      "values": {
+        "slots": [
+          {
+            "templates": "T23 / T42 concept split",
+            "slot_px": "861 × 980",
+            "ratio": "7:8 portrait",
+            "content": "3D view, product cut-out, real photo, isometric"
+          },
+          {
+            "templates": "T10 discuss · T37 side tab",
+            "slot_px": "861 × 980",
+            "ratio": "7:8 portrait",
+            "content": "Photo, editorial scene, character · product"
+          },
+          {
+            "templates": "T39 session intro",
+            "slot_px": "861 × 980",
+            "ratio": "7:8 portrait",
+            "content": "Hero: isometric scene or 3D model of the topic"
+          },
+          {
+            "templates": "T24 / T43 definition",
+            "slot_px": "861 × 980",
+            "ratio": "7:8 portrait",
+            "content": "Screenshot or product cut-out"
+          },
+          {
+            "templates": "T26 statement + wide image",
+            "slot_px": "1425 × 556",
+            "ratio": "≈ 5:2",
+            "content": "Photo, isometric, 3D series"
+          },
+          {
+            "templates": "T19 bullets + screenshot",
+            "slot_px": "971 × 513",
+            "ratio": "≈ 2:1",
+            "content": "Capture"
+          },
+          {
+            "templates": "T28 side screenshot",
+            "slot_px": "432 × 624",
+            "ratio": "2:3",
+            "content": "Capture (tall panel)"
+          },
+          {
+            "templates": "T15 / T30 ribbon",
+            "slot_px": "1550 × 231 · 1622 × 360",
+            "ratio": "7:1 · 9:2",
+            "content": "Capture (ribbon crop)"
+          },
+          {
+            "templates": "T16 numbered callouts",
+            "slot_px": "≈ 400 × 560 (×4)",
+            "ratio": "5:7",
+            "content": "Capture (dialogs)"
+          },
+          {
+            "templates": "T27 comparison grid",
+            "slot_px": "420 × 300 (×6)",
+            "ratio": "7:5",
+            "content": "Capture or a 3D series"
+          },
+          {
+            "templates": "T05 mentor projects",
+            "slot_px": "773 × 692 · 397 × 265 · 397 × 397",
+            "ratio": "10:9 · 3:2 · 1:1",
+            "content": "Mentor’s own project photos"
+          },
+          {
+            "templates": "T04 mentor · T02 welcome · T22 feedback",
+            "slot_px": "600 × 583 · 1123 × 1123 · 1039 × 644",
+            "ratio": "≈1:1 · 1:1 · 8:5",
+            "content": "Portrait · fixed artwork · fixed illustration"
+          },
+          {
+            "templates": "K01 vision",
+            "slot_px": "1920 × 1080",
+            "ratio": "16:9",
+            "content": "Full-bleed photo under a 50% dark overlay"
+          }
+        ],
+        "export_scale": 2
+      },
+      "tags": [
+        "imagery",
+        "slots",
+        "slides"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG015",
+        "figma_node": "2043:794",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Template codes here are translated to the current Learning Design Playbook numbering. The image playbook itself uses an older numbering that is one higher from T19 onwards (it writes T24 for Concept split, T40 for Session introduction, T47 for Comparison table). The translation was done by matching template names; Vignesh to confirm. The session intro slot is given as 861 × 980 here; the Learning Design Playbook Draft 2 fixes it at 860 × 980 (SD-009).",
+      "playbook": "imagery"
+    },
+    {
+      "id": "IM-009",
+      "area": "imagery",
+      "statement": "Border means \"it is a screenshot\": screenshots get Gray 300, 3 px, inside. Photos, renders, cut-outs and illustrations get no border.",
+      "check": "automatic",
+      "values": {
+        "screenshot_border": "Gray 300 3 px inside",
+        "other_images_border": "none"
+      },
+      "tags": [
+        "imagery",
+        "treatment",
+        "screenshots",
+        "border"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG016",
+        "figma_node": "2043:930",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Decided 4 Nov 2026 (IG082 decision 1). The Learning Design Playbook P021 says \"Images and screenshots: Gray 300 3 px\" without the no-border rule for photos; this page is more specific.",
+      "playbook": "imagery"
+    },
+    {
+      "id": "IM-010",
+      "area": "imagery",
+      "statement": "Image treatment on slides: no drop shadows (the company-logo tile is the only exception), no rotation, no polaroid frames, no gradients over images except the K01 50% overlay. Keep the subject clear of the outer 5% of the slot.",
+      "check": "automatic",
+      "values": {
+        "safe_margin_percent": 5
+      },
+      "tags": [
+        "imagery",
+        "treatment",
+        "slides"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG016",
+        "figma_node": "2043:930",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "IG016 gives corner radius as \"16 default, 32 for half-slide cards and heroes, 24 for wide strips, 12 / 8 for small crops\". This DIFFERS from the Learning Design Playbook rule (radius by the shorter side: 24 / 16 / 8; SD-048, and radius 24 on the concept image, SD-106). Vignesh to confirm which stands; the radius values are not recorded as a rule here.",
+      "playbook": "imagery"
+    },
+    {
+      "id": "IM-011",
+      "area": "imagery",
+      "statement": "One look per slide: all images on one slide share a category and finish. Across consecutive build slides an image keeps its position, scale and crop; only its state changes.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "imagery",
+        "treatment",
+        "slides",
+        "builds"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG016",
+        "figma_node": "2043:930",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "imagery"
+    },
+    {
+      "id": "IM-012",
+      "area": "imagery",
+      "statement": "Image states. Accent tint (accent 500, blend COLOR) is standard on generated and photographic concept images; never on screenshots, mentor or project photos, safety-red products or the illustration set. Greyed state: Gray 100 COLOR layer for an inactive step. Dimmed for builds: opacity 30–40% until revealed; never hidden.",
+      "check": "automatic",
+      "values": {
+        "accent_tint": {
+          "fill": "accent 500",
+          "blend": "COLOR",
+          "never_on": [
+            "screenshots",
+            "mentor photos",
+            "project photos",
+            "safety-red products",
+            "the illustration set"
+          ]
+        },
+        "greyed": "Gray 100, blend COLOR",
+        "dimmed_opacity": [
+          0.3,
+          0.4
+        ]
+      },
+      "tags": [
+        "imagery",
+        "treatment",
+        "tint",
+        "states"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG017",
+        "figma_node": "2043:1011",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Decision 2 on IG082. The Learning Design Playbook (P067, P099) calls the accent tint \"optional\"; this playbook calls it \"standard\" on generated and photographic concept images.",
+      "playbook": "imagery"
+    },
+    {
+      "id": "IM-013",
+      "area": "imagery",
+      "statement": "An image that may be tinted must be mid-key and close to neutral: no strong colour casts, no pure black or white areas. Images placed on a tinted card can use MULTIPLY so their white background disappears.",
+      "check": "person",
+      "values": {
+        "prompt_modifier": "neutral mid-tone palette"
+      },
+      "tags": [
+        "imagery",
+        "tint",
+        "generation"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG017",
+        "figma_node": "2043:1011",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "imagery"
+    },
+    {
+      "id": "IM-014",
+      "area": "imagery",
+      "statement": "Labels go on top of images as live Figma layers, never inside: hand notes (Catways 32–60, accent 500, curved arrow, max two per slide), Callout Labels, Number Badges, Highlight boxes, and pills above a series. Leave 15–20% clear space on the side where labels will sit, keep parts you will point at unobstructed and large, and use a plain or softly blurred background.",
+      "check": "person",
+      "values": {
+        "clear_space_percent": [
+          15,
+          20
+        ],
+        "hand_notes_max_per_slide": 2
+      },
+      "tags": [
+        "imagery",
+        "annotation",
+        "slides"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG018",
+        "figma_node": "2043:1038",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "imagery"
+    },
+    {
+      "id": "IM-015",
+      "area": "imagery",
+      "statement": "Concept images for the 7:8 card (861 × 980): vertical composition, subject centred and filling 70–80% of the height, nothing important in the outer 5%, one large simple subject, plain or softly blurred background. Generate at 7:8 (or 4:5 and crop), 1722 × 1960 px or larger.",
+      "check": "person",
+      "values": {
+        "subject_height_percent": [
+          70,
+          80
+        ],
+        "export_px": "1722 × 1960"
+      },
+      "tags": [
+        "imagery",
+        "slots",
+        "generation",
+        "7:8"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG019",
+        "figma_node": "2043:1416",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "imagery"
+    },
+    {
+      "id": "IM-016",
+      "area": "imagery",
+      "statement": "Dark slides carry no photos: section statements, Revit cues, breaks and Q&A (T11, T13, T14, T21) show only the illustration set, never photos, screenshots or diagrams. Light statements (T12) have no image. Never generate a background, texture or gradient for a slide: backgrounds are brand assets from the Background / Dark component.",
+      "check": "automatic",
+      "values": {
+        "no_photo_templates": [
+          "T11",
+          "T13",
+          "T14",
+          "T21"
+        ],
+        "no_image_templates": [
+          "T12"
+        ]
+      },
+      "tags": [
+        "imagery",
+        "slides",
+        "dark",
+        "backgrounds"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG020",
+        "figma_node": "2043:1496",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Template codes here are translated to the current Learning Design Playbook numbering. The image playbook itself uses an older numbering that is one higher from T19 onwards (it writes T24 for Concept split, T40 for Session introduction, T47 for Comparison table). The translation was done by matching template names; Vignesh to confirm.",
+      "playbook": "imagery"
+    },
+    {
+      "id": "IM-017",
+      "area": "imagery",
+      "statement": "Full-bleed photos are only for vision, industry or motivation moments (K01): a calm, low-detail photo with a 50% dark overlay on the text side; white text over the darkest third.",
+      "check": "person",
+      "values": {
+        "overlay_percent": 50
+      },
+      "tags": [
+        "imagery",
+        "slides",
+        "K01",
+        "expressive"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG020",
+        "figma_node": "2043:1496",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "imagery"
+    },
+    {
+      "id": "IM-018",
+      "area": "imagery",
+      "statement": "Plan first: write the image list from the slide plan before generating anything. Most images in a session are captures, fixed assets or reuses. Generate only for: session intro hero, discussion, concept, definition (product cut-out), comparison series, Let's think / checkpoint, and vision / industry slides.",
+      "check": "person",
+      "values": {
+        "by_moment": [
+          {
+            "moment": "Welcome",
+            "template": "T02",
+            "image": "Hands-and-puzzle artwork (fixed)",
+            "route": "Fixed asset"
+          },
+          {
+            "moment": "Meet your mentor · projects",
+            "template": "T04 · T05",
+            "image": "Portrait · project photos",
+            "route": "Source"
+          },
+          {
+            "moment": "Session intro",
+            "template": "T39",
+            "image": "Hero of the session topic, 7:8",
+            "route": "Isometric scene · 3D model visual · photo"
+          },
+          {
+            "moment": "Discussion",
+            "template": "T10",
+            "image": "Something learners recognise from their own work",
+            "route": "Photo · editorial scene · illustration-set scene"
+          },
+          {
+            "moment": "Concept",
+            "template": "T23 / T42",
+            "image": "The thing itself",
+            "route": "Captured 3D view · product cut-out · photo · isometric"
+          },
+          {
+            "moment": "Definition",
+            "template": "T24 / T43",
+            "image": "The term in the software or the object",
+            "route": "Capture · product cut-out"
+          },
+          {
+            "moment": "Software step",
+            "template": "T15 · T16 · T19 · T28 · T29 · T30",
+            "image": "The real UI, cropped to the step",
+            "route": "Capture only"
+          },
+          {
+            "moment": "Comparison / variants",
+            "template": "T27",
+            "image": "A series with identical view and scale",
+            "route": "Capture (preferred) · 3D model series"
+          },
+          {
+            "moment": "Recall · hierarchy · process",
+            "template": "T25 · T18 · T45 · T46",
+            "image": "No image: a diagram",
+            "route": "Build in Figma"
+          },
+          {
+            "moment": "Let’s think · checkpoint",
+            "template": "T42",
+            "image": "An analogy or a scene",
+            "route": "Illustration-set scene · editorial scene · photo"
+          },
+          {
+            "moment": "Revit cue · break · feedback",
+            "template": "T13 · T14 · T22",
+            "image": "The illustration set",
+            "route": "Fixed asset"
+          },
+          {
+            "moment": "Topic summary",
+            "template": "T20",
+            "image": "Small thumbnails of images already used in the topic",
+            "route": "Reuse (same crop)"
+          },
+          {
+            "moment": "Quiz",
+            "template": "T34",
+            "image": "The LMS screen",
+            "route": "Capture"
+          },
+          {
+            "moment": "Vision / industry",
+            "template": "K01 · K02",
+            "image": "Calm full-bleed photo or none",
+            "route": "Photo (+50% overlay)"
+          }
+        ]
+      },
+      "tags": [
+        "imagery",
+        "slides",
+        "route",
+        "planning"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG021",
+        "figma_node": "2043:1635",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Template codes here are translated to the current Learning Design Playbook numbering. The image playbook itself uses an older numbering that is one higher from T19 onwards (it writes T24 for Concept split, T40 for Session introduction, T47 for Comparison table). The translation was done by matching template names; Vignesh to confirm.",
+      "playbook": "imagery"
+    },
+    {
+      "id": "IM-019",
+      "area": "imagery",
+      "statement": "Track colour in imagery: one accent per image, written into the prompt as [track accent]. ARCHI #7A5AF8, prompt word \"soft violet\"; MEP #F63D68, \"rose pink\"; CIVIL #15B79E, \"teal\". Never grade the whole image. Screenshots and captures are never recoloured; mentor and project photos are never tinted. An image with two accent colours, or the wrong track's accent, fails QC.",
+      "check": "person",
+      "values": {
+        "ARCHI": {
+          "hex": "#7A5AF8",
+          "prompt_word": "soft violet"
+        },
+        "MEP": {
+          "hex": "#F63D68",
+          "prompt_word": "rose pink"
+        },
+        "CIVIL": {
+          "hex": "#15B79E",
+          "prompt_word": "teal"
+        }
+      },
+      "tags": [
+        "imagery",
+        "track",
+        "colour"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG022",
+        "figma_node": "2043:1780",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "imagery"
+    },
+    {
+      "id": "IM-020",
+      "area": "imagery",
+      "statement": "The session illustration set is a small, fixed set of flat-vector scenes, reused and never regenerated: presenter at a screen (T13 Revit cue), learner with phone and music (T14 Break), rating scene (T22 Feedback), hands-and-puzzle artwork (T02 Welcome). Never redraw, re-pose or crop a scene; keep it at the template position. Recolour the whole scene by track.",
+      "check": "person",
+      "values": {
+        "palette_ARCHI": {
+          "Ink": "#311250",
+          "Deep violet": "#5942BA",
+          "Violet": "#736BD3",
+          "Lilac": "#B18AF1",
+          "Skin light": "#E5A4A0",
+          "Skin": "#E68998"
+        },
+        "style": "flat shapes, no outlines, simple faces, soft two-tone shading, purple-dominant (or the track family)"
+      },
+      "tags": [
+        "imagery",
+        "illustration-set",
+        "people"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG024",
+        "figma_node": "2043:1850",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Template codes here are translated to the current Learning Design Playbook numbering. The image playbook itself uses an older numbering that is one higher from T19 onwards (it writes T24 for Concept split, T40 for Session introduction, T47 for Comparison table). The translation was done by matching template names; Vignesh to confirm.",
+      "playbook": "imagery"
+    },
+    {
+      "id": "IM-021",
+      "area": "imagery",
+      "statement": "No other characters on slides: stock or third-party flat characters are replaced with a scene from the illustration set, or a new scene drawn in its style. The v1 character and cartoon prompts are retired for slides.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "imagery",
+        "illustration-set",
+        "people",
+        "characters"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG024",
+        "figma_node": "2043:1850",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Decision 4 on IG082.",
+      "playbook": "imagery"
+    },
+    {
+      "id": "IM-022",
+      "area": "imagery",
+      "statement": "Mentor imagery is sourced, never generated. Portrait: a real photo of the mentor, background removed, shoulders up, looking at the camera, at least 1500 px tall, in an accent 300 card with the head breaking out above. Project photos: the mentor's own (or credited) photos, radius 16, no tint, no border, one Catways caption each. Company logo: official file only, never redrawn or recoloured.",
+      "check": "person",
+      "values": {
+        "portrait_min_height_px": 1500
+      },
+      "tags": [
+        "imagery",
+        "mentor",
+        "source"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG025",
+        "figma_node": "2043:2005",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "IG025 gives the mentor card as r32; see the mentor card radius question in playbooks/session-decks/README.md.",
+      "playbook": "imagery"
+    },
+    {
+      "id": "IM-023",
+      "area": "imagery",
+      "statement": "Capture rules: use the program file or an approved sample model; screen at 100% scale, clean workspace, default theme; crop to the area being taught; export PNG at 2× the placed size; hide personal data, licences, file paths and client names; match the software version taught in the course; add highlights and callouts in Figma, not on the capture.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "imagery",
+        "capture",
+        "screenshots"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG027",
+        "figma_node": "2043:2102",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "imagery"
+    },
+    {
+      "id": "IM-024",
+      "area": "imagery",
+      "statement": "Build in Figma anything a learner reads: every label is live text, spell-checked and editable; leader lines and arrows are vectors, not generated; numbers and units are checked by the SME; one idea per diagram with a 10% clear margin. A generated image may be the base layer; all text goes on top.",
+      "check": "person",
+      "values": {
+        "clear_margin_percent": 10
+      },
+      "tags": [
+        "imagery",
+        "build",
+        "diagrams"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG028",
+        "figma_node": "2043:2127",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "imagery"
+    },
+    {
+      "id": "IM-025",
+      "area": "imagery",
+      "statement": "Sourced images: use the owner's official media kit, or licensed stock or Wikimedia Commons with a clear licence; keep the original file and its source link; add a credit line in the asset; log the source in the asset's image sheet; never redraw, recolour or distort a logo or mark. If you cannot license it, use a generic generated alternative.",
+      "check": "person",
+      "values": {
+        "credit_example": "Image: Name / Source, CC BY 4.0"
+      },
+      "tags": [
+        "imagery",
+        "source",
+        "rights"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG029",
+        "figma_node": "2043:2152",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "imagery"
+    },
+    {
+      "id": "IM-026",
+      "area": "imagery",
+      "statement": "Every prompt follows the 10-part formula, in this order: 1 Category & medium; 2 Subject; 3 What it must teach; 4 Setting; 5 View; 6 Light & mood; 7 Palette + track accent; 8 Slide wording; 9 Slot & label space; 10 No text.",
+      "check": "person",
+      "values": {
+        "parts": [
+          "Category & medium",
+          "Subject",
+          "What it must teach",
+          "Setting",
+          "View",
+          "Light & mood",
+          "Palette + track accent",
+          "Slide wording",
+          "Slot & label space",
+          "No text"
+        ]
+      },
+      "tags": [
+        "imagery",
+        "prompts",
+        "generation"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG031",
+        "figma_node": "2043:2193",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "imagery"
+    },
+    {
+      "id": "IM-027",
+      "area": "imagery",
+      "statement": "Add the universal negative prompt to every image, on top of the prompt's own negative.",
+      "check": "person",
+      "values": {
+        "universal_negative": "text, letters, words, numbers, captions, handwriting, signage with words, gibberish text, logos, brand names, watermark, signature, labels, callouts, arrows, annotations, dimensions, UI elements, frames and borders, low resolution, blur, noise, distorted hands, extra fingers, extra limbs, deformed faces, warped perspective, impossible geometry, duplicate objects, cropped critical parts, oversaturated colours"
+      },
+      "tags": [
+        "imagery",
+        "prompts",
+        "negative",
+        "generation"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG032",
+        "figma_node": "2043:2245",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "imagery"
+    },
+    {
+      "id": "IM-028",
+      "area": "imagery",
+      "statement": "Change one thing at a time when making variations. For a series or a build sequence, save the prompt and seed of every approved image, reuse both, and change only the [bracket] that should differ.",
+      "check": "person",
+      "values": {
+        "dimensions": {
+          "View": "plan · axonometric · section cut · eye level · one-point perspective",
+          "Fidelity": "line sketch · flat vector · shaded model · photoreal render",
+          "Context": "isolated object · system in the building · site",
+          "Highlight": "monochrome · one track accent · existing vs new",
+          "Composition": "hero crop · comparison series · exploded · detail inset"
+        }
+      },
+      "tags": [
+        "imagery",
+        "prompts",
+        "variations",
+        "series"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG032",
+        "figma_node": "2043:2245",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "imagery"
+    },
+    {
+      "id": "IM-029",
+      "area": "imagery",
+      "statement": "Pre-generation check: the image teaches the point of the slide and does not just decorate it; the view type is right for the idea; the geometry will survive an SME's look; the palette is neutrals plus at most one track accent; every label will be live text in Figma; if it is not a real capture, it is clearly illustrative and logged as AI-generated.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "imagery",
+        "prompts",
+        "qa"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG032",
+        "figma_node": "2043:2245",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "imagery"
+    },
+    {
+      "id": "IM-030",
+      "area": "imagery",
+      "statement": "Tool syntax. ChatGPT: no negative field, add a final line \"Avoid: …\"; ask for the shape in words. Midjourney: add --no with the negative list and --ar for the ratio, --style raw for a plainer result, parameters at the very end. Adobe Firefly: negative words in the Exclude option; choose the aspect ratio in settings; set Content type to match the category. Stable Diffusion: negative list in Negative prompt; set width × height; fix the seed for a matching series.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "imagery",
+        "prompts",
+        "tools"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG033",
+        "figma_node": "2043:2303",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "imagery"
+    },
+    {
+      "id": "IM-031",
+      "area": "imagery",
+      "statement": "Slot presets are added to the end of any category prompt for a session slide. Two modifiers go on every slide image: Zoom-safe and Tint-ready. Make 4 options and keep the seed of the one you pick.",
+      "check": "person",
+      "values": {
+        "presets": [
+          {
+            "slot": "7:8 card (T23, T10, T37, T39, T24)",
+            "export": "7:8 · 1722 × 1960",
+            "add": "vertical composition, subject centred with even margins, plain light background",
+            "midjourney": "--ar 7:8",
+            "chatgpt_firefly": "\"portrait 4:5\", then crop to 7:8",
+            "stable_diffusion": "896 × 1024"
+          },
+          {
+            "slot": "Wide strip (T26)",
+            "export": "5:2 · 2850 × 1112",
+            "add": "wide panoramic composition, subject across the middle band, calm empty sky or ground",
+            "midjourney": "--ar 5:2",
+            "chatgpt_firefly": "\"wide landscape 16:9\", then crop",
+            "stable_diffusion": "1536 × 640"
+          },
+          {
+            "slot": "Grid tile (T27, T20)",
+            "export": "7:5 or 1:1 · 840 × 600",
+            "add": "identical camera, light and scale across the set, subject centred",
+            "midjourney": "--ar 7:5 (same seed for the set)",
+            "chatgpt_firefly": "\"landscape 4:3\", then crop",
+            "stable_diffusion": "1024 × 736"
+          },
+          {
+            "slot": "Full-bleed (K01)",
+            "export": "16:9 · 3840 × 2160",
+            "add": "low-detail, calm, darker on the [left] third for text",
+            "midjourney": "--ar 16:9",
+            "chatgpt_firefly": "\"landscape 16:9\"",
+            "stable_diffusion": "1344 × 768 (upscale)"
+          }
+        ],
+        "zoom_safe": "one large subject, simple shapes, strong contrast between subject and background, little fine detail",
+        "tint_ready": "neutral mid-tone palette, soft even light, no strong colour cast, no pure black or pure white areas",
+        "options_per_image": 4
+      },
+      "tags": [
+        "imagery",
+        "prompts",
+        "slots",
+        "presets"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG034",
+        "figma_node": "2043:2328",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Template codes here are translated to the current Learning Design Playbook numbering. The image playbook itself uses an older numbering that is one higher from T19 onwards (it writes T24 for Concept split, T40 for Session introduction, T47 for Comparison table). The translation was done by matching template names; Vignesh to confirm.",
+      "playbook": "imagery"
+    },
+    {
+      "id": "IM-032",
+      "area": "imagery",
+      "statement": "The prompt library has 30 prompts (P01 to P30) in these groups: photography, editorial scenes, isometric scenes, 3D model visuals, product cut-outs, the illustration set, concept sketch, materials, scale figures. Full text in prompts.json.",
+      "check": "person",
+      "values": {
+        "count": 30,
+        "file": "playbooks/imagery/prompts.json"
+      },
+      "tags": [
+        "imagery",
+        "prompts",
+        "library"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG035",
+        "figma_node": "2043:2423",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "imagery"
+    },
+    {
+      "id": "IM-033",
+      "area": "imagery",
+      "statement": "Every generated image that reaches a slide is logged (one sheet per module, kept next to the deck): layer name, prompt ID + filled brackets, full prompt + negative, tool · model · seed, slot · export size, track, QC result, status. Search the log and reuse before you generate.",
+      "check": "person",
+      "values": {
+        "fields": {
+          "Layer name": "AI-generated · P20 · BIMM_M02_LV01_24",
+          "Prompt ID + filled brackets": "P20 · \"AHU with fan section cut away; labels left\"",
+          "Full prompt + negative": "(pasted as used)",
+          "Tool · model · seed": "Midjourney · seed 482113",
+          "Slot · export size": "T24 · 7:8 · 1722 × 1960",
+          "Track": "MEP (rose)",
+          "QC result": "Passed QC · SME initials + date",
+          "Status": "Placed · replaced · retired"
+        },
+        "layer_name_pattern": "AI-generated · <prompt id> · <slide frame name>"
+      },
+      "tags": [
+        "imagery",
+        "log",
+        "ai-generated",
+        "naming"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG076",
+        "figma_node": "2043:3058",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Example values are copied as written and use the image playbook's older template numbering.",
+      "playbook": "imagery"
+    },
+    {
+      "id": "IM-034",
+      "area": "imagery",
+      "statement": "Image QC before use (six groups). A fail in groups 1–3 means regenerate; the rest can be fixed in Figma.",
+      "check": "person",
+      "values": {
+        "regenerate_if_failed": {
+          "1 · No text or marks": [
+            "No letters, numbers or fake words anywhere (zoom in)",
+            "No logos, watermarks or signatures",
+            "No arrows, labels or callouts"
+          ],
+          "2 · Technically correct": [
+            "Elements are real and in the right place",
+            "Proportions and scale are believable",
+            "An SME has checked technical images"
+          ],
+          "3 · Rights & respect": [
+            "No real named building, person or brand",
+            "People shown respectfully and diversely",
+            "Licence and credit recorded for sourced images"
+          ]
+        },
+        "fix_or_regenerate": {
+          "4 · Category match": [
+            "Medium, view and light match the category page",
+            "Same style as other images in the asset",
+            "Track accent used, not random colours"
+          ],
+          "5 · Anatomy & artefacts": [
+            "Hands, faces and limbs are correct",
+            "No melted, merged or floating objects",
+            "No blur, noise or seams"
+          ],
+          "6 · Ready to place": [
+            "Right aspect ratio; space left for overlay text",
+            "At least 2× the placed size",
+            "Saved with name, prompt and tool in the image log"
+          ]
+        }
+      },
+      "tags": [
+        "imagery",
+        "qa",
+        "qc"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG078",
+        "figma_node": "2043:3148",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "imagery"
+    },
+    {
+      "id": "IM-035",
+      "area": "imagery",
+      "statement": "Slide QC (six more groups), checked on the slide at the size learners will see it.",
+      "check": "person",
+      "values": {
+        "groups": {
+          "7 · Readable at screen-share size": [
+            "View the slide at 960 px wide: the subject is still clear",
+            "Screenshots are cropped to the step and the UI is at least 2× its default size",
+            "Nothing important within 5% of the slot edge"
+          ],
+          "8 · Fits the slot": [
+            "Exported at the slot ratio and 2× the slot size",
+            "CROP scale mode; never stretched",
+            "Radius and border match page 016"
+          ],
+          "9 · Ready for the annotation layer": [
+            "Clear space where the hand notes, callouts or badges go",
+            "Parts to be pointed at are visible and large",
+            "No labels baked into the image"
+          ],
+          "10 · Consistent in the sequence": [
+            "Same crop and scale through every build slide",
+            "Same style as the other images on the slide and in the topic",
+            "Summary thumbnails reuse the topic’s images"
+          ],
+          "11 · Right for the track": [
+            "One accent element, in the deck’s track colour",
+            "Illustration set recoloured as a whole for MEP / CIVIL",
+            "Concept images carry the accent tint; parts and labels stay legible"
+          ],
+          "12 · Logged or described": [
+            "Layer named and marked \"AI-generated\" where it applies",
+            "Prompt, tool and seed saved in the image log",
+            "If the image isn’t ready, the Image Placeholder description says exactly what it should show"
+          ]
+        }
+      },
+      "tags": [
+        "imagery",
+        "qa",
+        "qc",
+        "slides"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG079",
+        "figma_node": "2043:3181",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "imagery"
+    },
+    {
+      "id": "IM-036",
+      "area": "imagery",
+      "statement": "Do: export a real Revit or Navisworks 3D view for model concepts; show variants as a series with identical view, scale and light; reuse the topic's images as summary thumbnails with the same crop; credit sourced figures on the slide; write an exact placeholder description when the image is not ready. Don't: put a full-window screenshot in a slot; stretch an image to fill a slot; add drop shadows, frames or rotation; use a generated image with baked-in labels, fake text or the wrong track colour.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "imagery",
+        "do-dont",
+        "slides"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Novatr Image Generation Playbook · 📘 Image Generation Playbook v3.0 · IG080",
+        "figma_node": "2043:3208",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "imagery"
+    },
+    {
       "id": "MO-001",
       "area": "motion",
       "statement": "YouTube delivery is 4K at 25 fps.",
@@ -842,6 +2024,1307 @@
       },
       "status": "active",
       "playbook": "novatr-for-work"
+    },
+    {
+      "id": "RA-001",
+      "area": "read-assets",
+      "statement": "There are nine Read asset types: Concept guide, Numbered guide, Software guide, Course overview, Module overview, Module summary, Answer key, Career guide and PSO guide. Use the right template for the type and keep the blocks in the template's order.",
+      "check": "person",
+      "values": {
+        "types": [
+          {
+            "type": "Concept guide",
+            "for": "One topic taught as WHY? → WHAT? → HOW? (→ STANDARDS). ARCHI Quick Notes, BIM guides, 4D/5D/6D, PSO.",
+            "naming": "PREFIX_Mnn_Tnn_PSCn_Title",
+            "length": "8–15k px"
+          },
+          {
+            "type": "Numbered guide",
+            "for": "Long technical topics in numbered parts (#1, #2…) with L1/L2 banners. MEP default.",
+            "naming": "PREFIX_Mnn_Tnn_PSCn_Title",
+            "length": "12–20k px"
+          },
+          {
+            "type": "Software guide",
+            "for": "Step-by-step software procedure: numbered sections + software tips box.",
+            "naming": "PREFIX_Mnn_Tnn_BSCn_Title",
+            "length": "6–15k px"
+          },
+          {
+            "type": "Course overview",
+            "for": "Journey map of the programme: studios, checkpoints, \"You are here\".",
+            "naming": "PREFIX_M00_Tnn_PSCn_Title",
+            "length": "4–8k px"
+          },
+          {
+            "type": "Module overview",
+            "for": "One module at a glance: objectives, sessions, tools, icon row.",
+            "naming": "PREFIX_Mnn_MO_Title",
+            "length": "≈5k px"
+          },
+          {
+            "type": "Module summary",
+            "for": "What the module covered, with recap cards and Food for Thought.",
+            "naming": "PREFIX_Mnn_SUM_Title",
+            "length": "6–17k px"
+          },
+          {
+            "type": "Answer key",
+            "for": "Questions with the correct option and the reasoning; correct / incorrect states.",
+            "naming": "PREFIX_Mnn_AK_Title",
+            "length": "any; split above 25k"
+          },
+          {
+            "type": "Career guide",
+            "for": "Career Studio reading (CAREER track).",
+            "naming": "CAR_Mnn_Tnn_Cnn_Title",
+            "length": "≈12k px"
+          },
+          {
+            "type": "PSO guide",
+            "for": "Project Strategy & Optimisation topic, WHAT / WHY / HOW sections (PSO track).",
+            "naming": "PSO_Mnn_Tnn_Cnn_Title",
+            "length": "7–23k px"
+          }
+        ]
+      },
+      "tags": [
+        "read-assets",
+        "types",
+        "templates"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R003",
+        "figma_node": "3:136",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Length ranges differ slightly between R003 and the template pages (for example Module summary 6–17k on R003, 6–12k on R018; Software guide naming uses Tnn on R003 and Lnn on R015).",
+      "playbook": "read-assets"
+    },
+    {
+      "id": "RA-002",
+      "area": "read-assets",
+      "statement": "Canvas: 2352 px wide for every new asset (existing 2322-wide assets stay as they are). Never resize the width. One tall frame, vertical auto-layout, hug height, white fill, with the Read Track mode set on the frame.",
+      "check": "automatic",
+      "values": {
+        "width_px": 2352,
+        "legacy_width_px": 2322,
+        "fill": "White",
+        "layout": "vertical auto-layout, HUG height"
+      },
+      "tags": [
+        "read-assets",
+        "canvas"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R004",
+        "figma_node": "3:194",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "read-assets"
+    },
+    {
+      "id": "RA-003",
+      "area": "read-assets",
+      "statement": "Margins are 100 px left, right, top and bottom; content width 2152 (x 100 → 2252). 120 px between blocks; 40 px inside a block between head, definition and body.",
+      "check": "automatic",
+      "values": {
+        "margin_px": 100,
+        "content_width_px": 2152,
+        "content_x": [
+          100,
+          2252
+        ],
+        "block_gap_px": 120,
+        "inner_gap_px": 40
+      },
+      "tags": [
+        "read-assets",
+        "canvas",
+        "spacing"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R004",
+        "figma_node": "3:194",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "read-assets"
+    },
+    {
+      "id": "RA-004",
+      "area": "read-assets",
+      "statement": "Header: title at y 100 (135 Bold, centred on x 1176); subtitle at y 263; first block at y 453. Ending: Sources pill centred, 100 px from the bottom edge.",
+      "check": "automatic",
+      "values": {
+        "title_y": 100,
+        "title_centre_x": 1176,
+        "subtitle_y": 263,
+        "first_block_y": 453,
+        "sources_pill_bottom_margin_px": 100
+      },
+      "tags": [
+        "read-assets",
+        "canvas",
+        "header"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R004",
+        "figma_node": "3:194",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "read-assets"
+    },
+    {
+      "id": "RA-005",
+      "area": "read-assets",
+      "statement": "Height is set by content. Aim for under 20,000 px; split anything over 25,000 px into parts (Part 1, Part 2…).",
+      "check": "automatic",
+      "values": {
+        "target_max_px": 20000,
+        "split_above_px": 25000
+      },
+      "tags": [
+        "read-assets",
+        "canvas",
+        "length"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R004",
+        "figma_node": "3:194",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "read-assets"
+    },
+    {
+      "id": "RA-006",
+      "area": "read-assets",
+      "statement": "Export as PNG or PDF at 1×, with the file name exactly the same as the frame name. Upload to the LMS as is.",
+      "check": "person",
+      "values": {
+        "formats": [
+          "PNG",
+          "PDF"
+        ],
+        "scale": "1×"
+      },
+      "tags": [
+        "read-assets",
+        "export"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R004",
+        "figma_node": "3:194",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "read-assets"
+    },
+    {
+      "id": "RA-007",
+      "area": "read-assets",
+      "statement": "Read assets use the Read type scale (text styles named Read/…). Line height 125% (105% for the title).",
+      "check": "automatic",
+      "values": {
+        "styles": [
+          {
+            "style": "Read/Title",
+            "spec": "135 Bold",
+            "used_for": "Page title (one per asset)"
+          },
+          {
+            "style": "Read/Subtitle",
+            "spec": "64 Medium Italic",
+            "used_for": "Line under the title"
+          },
+          {
+            "style": "Read/Section label",
+            "spec": "64 SemiBold",
+            "used_for": "WHAT? WHY? HOW? labels, UPPER"
+          },
+          {
+            "style": "Read/Question",
+            "spec": "56 SemiBold",
+            "used_for": "Question or sub-head inside a section"
+          },
+          {
+            "style": "Read/Body",
+            "spec": "48 Regular",
+            "used_for": "Body text (all tracks, incl. Civil)"
+          },
+          {
+            "style": "Read/Body emphasis",
+            "spec": "48 SemiBold",
+            "used_for": "Lead-ins and key words"
+          },
+          {
+            "style": "Read/Definition",
+            "spec": "48 Medium Italic",
+            "used_for": "Definitions and asides"
+          },
+          {
+            "style": "Read/Caption",
+            "spec": "40 Regular",
+            "used_for": "Captions, table notes, diagram labels"
+          },
+          {
+            "style": "Read/Small",
+            "spec": "32 SemiBold",
+            "used_for": "Floor: nothing smaller, ever"
+          },
+          {
+            "style": "Read/Short body",
+            "spec": "56 Regular",
+            "used_for": "Module overviews and summaries only"
+          },
+          {
+            "style": "Read/AK Question",
+            "spec": "60 SemiBold",
+            "used_for": "Answer keys: the question"
+          },
+          {
+            "style": "Read/AK Answer",
+            "spec": null,
+            "used_for": "Answer keys: options and reasoning"
+          }
+        ],
+        "line_height_percent": 125,
+        "title_line_height_percent": 105,
+        "hand_notes": "Catways 48–60 (set font: Catways Regular)"
+      },
+      "tags": [
+        "read-assets",
+        "type",
+        "text-styles"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R005",
+        "figma_node": "3:239",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "The size of Read/AK Answer is not readable from the page text; left as null.",
+      "playbook": "read-assets"
+    },
+    {
+      "id": "RA-008",
+      "area": "read-assets",
+      "statement": "Fonts: Figtree for everything; Catways only for hand notes and sticky notes (48–60). Never Sweet Biscuit, Clash Grotesk, Manrope, Inter, Poppins or General Sans.",
+      "check": "automatic",
+      "values": {
+        "fonts": [
+          "Figtree",
+          "Catways"
+        ],
+        "banned_fonts": [
+          "Sweet Biscuit",
+          "Clash Grotesk",
+          "Manrope",
+          "Inter",
+          "Poppins",
+          "General Sans"
+        ]
+      },
+      "tags": [
+        "read-assets",
+        "fonts"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R006",
+        "figma_node": "3:308",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "read-assets"
+    },
+    {
+      "id": "RA-009",
+      "area": "read-assets",
+      "statement": "Text colour: titles, questions and emphasis Gray 800; body Gray 600; definitions in the section colour (accent 600). Never pure black (#000000), near-black (#060507) or loose greys (#cccccc, #d9d9d9, #263238). Never the old purple tints (#b99ef2, #a283e9, #d8c4f7).",
+      "check": "automatic",
+      "values": {
+        "titles": "Gray 800",
+        "body": "Gray 600",
+        "definitions": "accent 600",
+        "banned_hex": [
+          "#000000",
+          "#060507",
+          "#cccccc",
+          "#d9d9d9",
+          "#263238",
+          "#b99ef2",
+          "#a283e9",
+          "#d8c4f7"
+        ]
+      },
+      "tags": [
+        "read-assets",
+        "colour",
+        "text"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R006",
+        "figma_node": "3:308",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Old purple tints and near-black from R023.",
+      "playbook": "read-assets"
+    },
+    {
+      "id": "RA-010",
+      "area": "read-assets",
+      "statement": "Text size: body 48 Regular everywhere; captions 40; nothing below 32. Short assets (Module overview, Module summary) may use 56.",
+      "check": "automatic",
+      "values": {
+        "body_px": 48,
+        "caption_px": 40,
+        "min_px": 32,
+        "short_asset_body_px": 56
+      },
+      "tags": [
+        "read-assets",
+        "type",
+        "text"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R006",
+        "figma_node": "3:308",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "read-assets"
+    },
+    {
+      "id": "RA-011",
+      "area": "read-assets",
+      "statement": "Sentence case. UPPER only through the text-case setting on labels, pills and banners. Emphasis by weight (Regular → SemiBold) or accent colour: no underline, no outline text, no shadow.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "read-assets",
+        "type",
+        "text"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R006",
+        "figma_node": "3:308",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "read-assets"
+    },
+    {
+      "id": "RA-012",
+      "area": "read-assets",
+      "statement": "Lists use real list formatting with SemiBold lead-in words; max 6 items before a new block. Body runs at most 2152 wide (1255 beside an image). One idea per paragraph, 4 lines max.",
+      "check": "person",
+      "values": {
+        "list_max_items": 6,
+        "body_max_width_px": 2152,
+        "body_beside_image_width_px": 1255,
+        "paragraph_max_lines": 4
+      },
+      "tags": [
+        "read-assets",
+        "text",
+        "lists"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R006",
+        "figma_node": "3:308",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "read-assets"
+    },
+    {
+      "id": "RA-013",
+      "area": "read-assets",
+      "statement": "Language: British/Indian spelling (colour, summarise); abbreviations spelled out on first use; software terms exactly as on screen.",
+      "check": "person",
+      "values": {
+        "spelling": "British/Indian English"
+      },
+      "tags": [
+        "read-assets",
+        "copy",
+        "spelling"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R006",
+        "figma_node": "3:308",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "read-assets"
+    },
+    {
+      "id": "RA-014",
+      "area": "read-assets",
+      "statement": "Read assets use their own \"Read Track\" colour set with five tracks. ARCHI: accent Purple, secondary Blue. MEP: accent Rose, secondary Orange dark. CIVIL: accent Teal, secondary Teal. CAREER (Career Studio): accent Indigo. PSO: accent Error (red), secondary Warning. Set the mode on the asset frame.",
+      "check": "automatic",
+      "values": {
+        "ARCHI": {
+          "for": "Architecture, 4D/5D/6D",
+          "accent": "Purple",
+          "secondary": "Blue"
+        },
+        "MEP": {
+          "accent": "Rose",
+          "secondary": "Orange dark"
+        },
+        "CIVIL": {
+          "accent": "Teal",
+          "secondary": "Teal"
+        },
+        "CAREER": {
+          "for": "Career Studio",
+          "accent": "Indigo",
+          "secondary": null
+        },
+        "PSO": {
+          "for": "Project Strategy & Optimisation",
+          "accent": "Error (red)",
+          "secondary": "Warning"
+        }
+      },
+      "tags": [
+        "read-assets",
+        "colour",
+        "track"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R007",
+        "figma_node": "3:343",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "ARCHI, MEP and CIVIL alias the same Primitives as the session playbook. CAREER and PSO exist only for Read assets. The CAREER secondary is not readable from the page text.",
+      "playbook": "read-assets"
+    },
+    {
+      "id": "RA-015",
+      "area": "read-assets",
+      "statement": "Fixed colour meanings across tracks: Success = correct / completed; Error = incorrect (answer keys); Warning = Food for Thought sticky notes.",
+      "check": "person",
+      "values": {
+        "Success": "correct / completed",
+        "Error": "incorrect (answer keys)",
+        "Warning": "Food for Thought sticky notes"
+      },
+      "tags": [
+        "read-assets",
+        "colour",
+        "system-colours"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R007",
+        "figma_node": "3:343",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "read-assets"
+    },
+    {
+      "id": "RA-016",
+      "area": "read-assets",
+      "statement": "Radius scale: 120 for pills, discs and badges; 32 for large panels, banners and Food for Thought paper; 24 for cards and images with a short side ≥ 800; 16 for images 300–799, table pills and small cards; 8 for images under 300 and logo tiles. Never radii off the scale (12, 18, 20, 36, 349…).",
+      "check": "automatic",
+      "values": {
+        "scale_px": [
+          8,
+          16,
+          24,
+          32,
+          120
+        ],
+        "banned_px": [
+          12,
+          18,
+          20,
+          36,
+          349
+        ]
+      },
+      "tags": [
+        "read-assets",
+        "radius"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R008",
+        "figma_node": "4:39",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "read-assets"
+    },
+    {
+      "id": "RA-017",
+      "area": "read-assets",
+      "statement": "Strokes are always inside, and only 3 px or 5 px. Images and screenshots: Gray 300 3 px. Cards: accent 300 or Gray 300, 3 px. Banners: accent 400 3 px. Tips box and tint panels: 5 px (accent 200 / accent 100). Section rule: 5 px left stroke in the section colour. Never 1, 2, 4 or 10 px.",
+      "check": "automatic",
+      "values": {
+        "allowed_px": [
+          3,
+          5
+        ],
+        "banned_px": [
+          1,
+          2,
+          4,
+          10
+        ],
+        "align": "inside"
+      },
+      "tags": [
+        "read-assets",
+        "stroke"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R008",
+        "figma_node": "4:39",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "read-assets"
+    },
+    {
+      "id": "RA-018",
+      "area": "read-assets",
+      "statement": "Corner smoothing is 100% on every image, card, panel and banner. No shadows anywhere: never drop shadows on images, cards or text. Blend modes: COLOR for an accent highlighter over an image; nothing else.",
+      "check": "automatic",
+      "values": {
+        "corner_smoothing_percent": 100,
+        "shadows": false,
+        "blend_modes": [
+          "COLOR"
+        ]
+      },
+      "tags": [
+        "read-assets",
+        "effects"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R008",
+        "figma_node": "4:39",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "read-assets"
+    },
+    {
+      "id": "RA-019",
+      "area": "read-assets",
+      "statement": "Framed images: Gray 300 3 px inside stroke, 100% smoothing, radius by the shorter side (≥ 800 → 24; 300–799 → 16; under 300 → 8). Same rule as session decks. Unframed (full-width visuals 2152 wide or bleeding to the edge, illustrations, cut-outs): square corners, no stroke.",
+      "check": "automatic",
+      "values": {
+        "short_side_800_plus": 24,
+        "short_side_300_to_799": 16,
+        "short_side_under_300": 8,
+        "stroke": "Gray 300 3 px inside"
+      },
+      "tags": [
+        "read-assets",
+        "images"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R009",
+        "figma_node": "4:77",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "read-assets"
+    },
+    {
+      "id": "RA-020",
+      "area": "read-assets",
+      "statement": "Image quality: export or capture at 2× and crop; never upscale. Max width 2152; beside text 830–900. Captions: 40 Regular Gray 600, 24 px below the image, centred under it. Screenshots: one accent highlight box per UI element taught.",
+      "check": "person",
+      "values": {
+        "max_width_px": 2152,
+        "beside_text_width_px": [
+          830,
+          900
+        ],
+        "caption": "40 Regular Gray 600, 24 px below"
+      },
+      "tags": [
+        "read-assets",
+        "images",
+        "screenshots"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R009",
+        "figma_node": "4:77",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "read-assets"
+    },
+    {
+      "id": "RA-021",
+      "area": "read-assets",
+      "statement": "Cards and panels. Accent card: white, accent 300 3 px, radius 24, padding 40. Neutral card: Gray 50, Gray 300 3 px, radius 24. Tint panel: accent 50, accent 100 5 px, radius 32 (40 full-bleed). Padding 40 inside cards, 56/72 inside panels and key-takeaway bands. Card grids: rows of 2 (1056 each) or 3 (696 each) with 32 gaps across 2152.",
+      "check": "automatic",
+      "values": {
+        "accent_card": {
+          "fill": "White",
+          "stroke": "accent 300 3 px",
+          "radius_px": 24,
+          "padding_px": 40
+        },
+        "neutral_card": {
+          "fill": "Gray 50",
+          "stroke": "Gray 300 3 px",
+          "radius_px": 24
+        },
+        "tint_panel": {
+          "fill": "accent 50",
+          "stroke": "accent 100 5 px",
+          "radius_px": 32,
+          "radius_full_bleed_px": 40
+        },
+        "grid": {
+          "two_up_width_px": 1056,
+          "three_up_width_px": 696,
+          "gap_px": 32
+        }
+      },
+      "tags": [
+        "read-assets",
+        "cards",
+        "components"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R010",
+        "figma_node": "4:106",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "read-assets"
+    },
+    {
+      "id": "RA-022",
+      "area": "read-assets",
+      "statement": "Icons come only from the Read icon set (plus the session-deck set on Playbook P135 where needed), at 48 or 64 (stroke 3.5 / 5). Colour: accent 600 on an accent 50 tile, white inside accent discs, Gray 500 in tables. No emoji or clip-art.",
+      "check": "automatic",
+      "values": {
+        "sizes_px": [
+          48,
+          64
+        ],
+        "stroke_by_size": {
+          "48": 3.5,
+          "64": 5
+        },
+        "icons": {
+          "flag-02": "Key takeaway disc; checklist head",
+          "check-verified-02": "Checklist tick; completed",
+          "check": "Tick in tables (not in a published library yet: use check-verified-02 at 48 until added)",
+          "book-open-01": "Sources pill; read more",
+          "file-question-02": "Question / WHY? marker",
+          "help-square": "Answer key: question",
+          "pencil-02": "Answer key: reasoning",
+          "marker-pin-05": "Course overview: You are here",
+          "flag-01": "Course overview: checkpoint",
+          "play": "Live session",
+          "play-square": "Recorded video",
+          "cpu-chip-01": "Module overview: technology",
+          "clock-fast-forward": "Module overview: duration",
+          "coins-stacked-01": "Module overview: value / cost",
+          "cube-01": "Module overview: 3D model",
+          "building-06": "Module overview: project",
+          "atom-02": "Software tips box",
+          "command": "Software shortcut",
+          "target-04": "Objective",
+          "filter-funnel-02": "Filter / narrowing down",
+          "users-02": "People, roles (Career)",
+          "calendar": "Schedule, timeline (PSO)"
+        }
+      },
+      "tags": [
+        "read-assets",
+        "icons"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R011",
+        "figma_node": "4:135",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "read-assets"
+    },
+    {
+      "id": "RA-023",
+      "area": "read-assets",
+      "statement": "B2B Digital Training keeps its own client-facing style and is not themed by Read Track. Colours: primary purple #6016b3, deep purple #5a15a8, purple tint #efedff, pill stroke #cec8ff, sky accent #41b8ff, deep green #126404, light green #7eea8b, text #1d2939. Type: Figtree; title Bold 128; body Medium 60; heads SemiBold 56 / Bold 60; same 32 px floor. Pills: white, #cec8ff 10 px stroke, full radius. No near-black (#060507, #030203, #020202).",
+      "check": "automatic",
+      "values": {
+        "colours": {
+          "primary_purple": "#6016b3",
+          "deep_purple": "#5a15a8",
+          "purple_tint": "#efedff",
+          "pill_stroke": "#cec8ff",
+          "sky_accent": "#41b8ff",
+          "deep_green": "#126404",
+          "light_green": "#7eea8b",
+          "text": "#1d2939"
+        },
+        "type": {
+          "title": "Bold 128",
+          "body": "Medium 60",
+          "heads": "SemiBold 56 / Bold 60",
+          "min_px": 32
+        },
+        "banned_hex": [
+          "#060507",
+          "#030203",
+          "#020202"
+        ]
+      },
+      "tags": [
+        "read-assets",
+        "b2b",
+        "colour"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R012",
+        "figma_node": "4:283",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Everything else (canvas, images, QA) follows the main guidelines.",
+      "playbook": "read-assets"
+    },
+    {
+      "id": "RA-024",
+      "area": "read-assets",
+      "statement": "Concept guide template. Use for: ARCHI (Quick Notes, BIM guides, 4D/5D/6D); also PSO with labels WHAT IT IS / WHY IT MATTERS / HOW IT HELPS. Block order: 1. Header: title + subtitle; 2. WHY? section: why it matters, one figure; 3. WHAT? section: definition, 2–3 cards or a figure; 4. HOW? section: process, table or steps; 5. STANDARDS section (optional): codes, norms; 6. Food for Thought: one per guide, after the core; 7. Points to Remember: 3–5 points; 8. Key Takeaways: 1–2 sentences; 9. Sources pill: last block.",
+      "check": "person",
+      "values": {
+        "template": "Concept guide",
+        "block_order": [
+          "Header: title + subtitle",
+          "WHY? section: why it matters, one figure",
+          "WHAT? section: definition, 2–3 cards or a figure",
+          "HOW? section: process, table or steps",
+          "STANDARDS section (optional): codes, norms",
+          "Food for Thought: one per guide, after the core",
+          "Points to Remember: 3–5 points",
+          "Key Takeaways: 1–2 sentences",
+          "Sources pill: last block"
+        ],
+        "naming": "PREFIX_Mnn_Tnn_PSCn_Title (ARCHI foundation topics: \"Quick Notes - Topic\")",
+        "length": "8–15k px",
+        "template_node": "8:123"
+      },
+      "tags": [
+        "read-assets",
+        "templates",
+        "concept-guide"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R013",
+        "figma_node": "9:21",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "read-assets"
+    },
+    {
+      "id": "RA-025",
+      "area": "read-assets",
+      "statement": "Numbered guide template. Use for: MEP default; any long technical topic with distinct parts. Block order: 1. Header; 2. Banner L1 \"#1 · Part name\" per part; 3. Inside a part: WHAT? / HOW? sections, figures, Banner L2 sub-topics, tables, timeline steps; 4. Key Takeaways at the end (or one per part if more than 3 parts); 5. Sources pill.",
+      "check": "person",
+      "values": {
+        "template": "Numbered guide",
+        "block_order": [
+          "Header",
+          "Banner L1 \"#1 · Part name\" per part",
+          "Inside a part: WHAT? / HOW? sections, figures, Banner L2 sub-topics, tables, timeline steps",
+          "Key Takeaways at the end (or one per part if more than 3 parts)",
+          "Sources pill"
+        ],
+        "naming": "PREFIX_Mnn_Tnn_PSCn_Title",
+        "length": "12–20k px; split into Part 1 / Part 2 above 25k",
+        "template_node": "8:207"
+      },
+      "tags": [
+        "read-assets",
+        "templates",
+        "numbered-guide"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R014",
+        "figma_node": "9:233",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "read-assets"
+    },
+    {
+      "id": "RA-026",
+      "area": "read-assets",
+      "statement": "Software guide template. Use for: Procedures in Revit and other tools (Civil BSC, software Quick Notes). Block order: 1. Header; 2. Banner L2 \"Before you start\" + checklist rows; 3. Banner L1 \"#1 · Procedure\" per procedure; 4. Timeline steps (one action each, terms exactly as on screen); 5. Screenshot figure after the step it shows; one highlight box per UI element; 6. Software Tips box; 7. Points to Remember; 8. Sources pill.",
+      "check": "person",
+      "values": {
+        "template": "Software guide",
+        "block_order": [
+          "Header",
+          "Banner L2 \"Before you start\" + checklist rows",
+          "Banner L1 \"#1 · Procedure\" per procedure",
+          "Timeline steps (one action each, terms exactly as on screen)",
+          "Screenshot figure after the step it shows; one highlight box per UI element",
+          "Software Tips box",
+          "Points to Remember",
+          "Sources pill"
+        ],
+        "naming": "PREFIX_Mnn_Lnn_BSCn_Title",
+        "length": "6–15k px",
+        "template_node": "8:262"
+      },
+      "tags": [
+        "read-assets",
+        "templates",
+        "software-guide"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R015",
+        "figma_node": "9:404",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "read-assets"
+    },
+    {
+      "id": "RA-027",
+      "area": "read-assets",
+      "statement": "Course overview template. Use for: Module 00 and programme kickoff: where the learner is in the whole programme. Track = the programme's track. Block order: 1. Header: a question title (\"How will your next 7 months look?\"); 2. \"You are here!\" marker (Catways) on the current stop; 3. Journey stops in rows of 3: Done (Success) · Current (accent) · Next (grey); 4. Checkpoints between rows (flag-01, Warning); 5. Closing line as Key Takeaways.",
+      "check": "person",
+      "values": {
+        "template": "Course overview",
+        "block_order": [
+          "Header: a question title (\"How will your next 7 months look?\")",
+          "\"You are here!\" marker (Catways) on the current stop",
+          "Journey stops in rows of 3: Done (Success) · Current (accent) · Next (grey)",
+          "Checkpoints between rows (flag-01, Warning)",
+          "Closing line as Key Takeaways"
+        ],
+        "naming": "PREFIX_M00_Tnn_PSCn_Title",
+        "length": "4–8k px",
+        "template_node": "11:65"
+      },
+      "tags": [
+        "read-assets",
+        "templates",
+        "course-overview"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R016",
+        "figma_node": "11:173",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "read-assets"
+    },
+    {
+      "id": "RA-028",
+      "area": "read-assets",
+      "statement": "Module overview template. Use for: One module at a glance, before the first session (all programmes). Block order: 1. Header: \"Module nn · Name\"; 2. Overview icon row: software, duration, value, model, project, live sessions, recordings; 3. Banner L2 \"By the end of this module, you will…\" + 3–5 checklist outcomes; 4. Banner L2 \"Sessions in this module\" + session cards (current = Accent, others = Neutral).",
+      "check": "person",
+      "values": {
+        "template": "Module overview",
+        "block_order": [
+          "Header: \"Module nn · Name\"",
+          "Overview icon row: software, duration, value, model, project, live sessions, recordings",
+          "Banner L2 \"By the end of this module, you will…\" + 3–5 checklist outcomes",
+          "Banner L2 \"Sessions in this module\" + session cards (current = Accent, others = Neutral)"
+        ],
+        "naming": "PREFIX_Mnn_MO_Title",
+        "length": "≈5k px; body may use Read/Short body 56",
+        "template_node": "11:137"
+      },
+      "tags": [
+        "read-assets",
+        "templates",
+        "module-overview"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R017",
+        "figma_node": "11:232",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "read-assets"
+    },
+    {
+      "id": "RA-029",
+      "area": "read-assets",
+      "statement": "Module summary template. Use for: After the last session: what the module covered, for revision. Block order: 1. Header: \"Module nn summary\"; 2. Banner L2 \"What we covered\"; 3. Recap cards, 2 per row, one per topic; 4. One key figure; 5. Food for Thought; 6. Key Takeaways.",
+      "check": "person",
+      "values": {
+        "template": "Module summary",
+        "block_order": [
+          "Header: \"Module nn summary\"",
+          "Banner L2 \"What we covered\"",
+          "Recap cards, 2 per row, one per topic",
+          "One key figure",
+          "Food for Thought",
+          "Key Takeaways"
+        ],
+        "naming": "PREFIX_Mnn_SUM_Title",
+        "length": "6–12k px; body may use 56",
+        "template_node": "11:172"
+      },
+      "tags": [
+        "read-assets",
+        "templates",
+        "module-summary"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R018",
+        "figma_node": "11:312",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "read-assets"
+    },
+    {
+      "id": "RA-030",
+      "area": "read-assets",
+      "statement": "Answer key template. Use for: Quiz and assignment answer keys (all programmes; track = programme). Block order: 1. Header: \"Module nn · Quiz answer key\"; 2. Per question: AK Question (60 SemiBold, help-square); 3. Options: Default; the right one in State=Correct (Success); Incorrect only when showing a common mistake; 4. AK Reasoning (pencil-02): why, and which session covered it; 5. Sources pill: where the questions come from.",
+      "check": "person",
+      "values": {
+        "template": "Answer key",
+        "block_order": [
+          "Header: \"Module nn · Quiz answer key\"",
+          "Per question: AK Question (60 SemiBold, help-square)",
+          "Options: Default; the right one in State=Correct (Success); Incorrect only when showing a common mistake",
+          "AK Reasoning (pencil-02): why, and which session covered it",
+          "Sources pill: where the questions come from"
+        ],
+        "naming": "PREFIX_Mnn_AK_Title",
+        "length": "Any; split above 25k px (≈ 15 questions)",
+        "template_node": "12:69"
+      },
+      "tags": [
+        "read-assets",
+        "templates",
+        "answer-key"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R019",
+        "figma_node": "12:178",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "read-assets"
+    },
+    {
+      "id": "RA-031",
+      "area": "read-assets",
+      "statement": "Career guide template. Use for: Career Studio readings (CAREER track, Indigo). Block order: 1. Header; 2. WHY? section: the career question; 3. Career map figure; 4. Banner L2 \"How to read the career map\" + timeline steps; 5. Role cards, 2 per row; 6. Food for Thought; 7. Key Takeaways; 8. Sources pill.",
+      "check": "person",
+      "values": {
+        "template": "Career guide",
+        "block_order": [
+          "Header",
+          "WHY? section: the career question",
+          "Career map figure",
+          "Banner L2 \"How to read the career map\" + timeline steps",
+          "Role cards, 2 per row",
+          "Food for Thought",
+          "Key Takeaways",
+          "Sources pill"
+        ],
+        "naming": "CAR_Mnn_Tnn_Cnn_Title",
+        "length": "≈10–13k px",
+        "template_node": "12:125"
+      },
+      "tags": [
+        "read-assets",
+        "templates",
+        "career-guide"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R020",
+        "figma_node": "12:240",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "read-assets"
+    },
+    {
+      "id": "RA-032",
+      "area": "read-assets",
+      "statement": "PSO guide template. Use for: Project Strategy and Optimisation readings (PSO track, red). Block order: 1. Header; 2. Section Block (WHAT) labelled \"What it is\"; 3. Section Block (WHY) labelled \"Why it matters\"; 4. Figure; 5. Section Block (HOW) labelled \"How it helps\"; 6. Food for Thought; 7. Key Takeaways; 8. Sources pill.",
+      "check": "person",
+      "values": {
+        "template": "PSO guide",
+        "block_order": [
+          "Header",
+          "Section Block (WHAT) labelled \"What it is\"",
+          "Section Block (WHY) labelled \"Why it matters\"",
+          "Figure",
+          "Section Block (HOW) labelled \"How it helps\"",
+          "Food for Thought",
+          "Key Takeaways",
+          "Sources pill"
+        ],
+        "naming": "PSO_Mnn_Tnn_Cnn_Title",
+        "length": "7–15k px",
+        "template_node": "12:177"
+      },
+      "tags": [
+        "read-assets",
+        "templates",
+        "pso-guide"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R021",
+        "figma_node": "12:310",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "read-assets"
+    },
+    {
+      "id": "RA-033",
+      "area": "read-assets",
+      "statement": "To start an asset: duplicate the template from the 🧩 Page templates page (or insert it from the library), rename it, set the Read Track mode on the frame, then edit or reorder the block instances. Never hand-build repeated blocks: use the RA components so a fix happens once.",
+      "check": "automatic",
+      "values": {},
+      "tags": [
+        "read-assets",
+        "build",
+        "components"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R024",
+        "figma_node": "14:127",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "read-assets"
+    },
+    {
+      "id": "RA-034",
+      "area": "read-assets",
+      "statement": "Labelled devices come only from this set: WHAT? WHY? HOW? STANDARDS, Food for Thought, Points to Remember, Key Takeaways. Every guide has at least one Food for Thought, and ends with Key Takeaways and Sources.",
+      "check": "person",
+      "values": {
+        "devices": [
+          "WHAT?",
+          "WHY?",
+          "HOW?",
+          "STANDARDS",
+          "Food for Thought",
+          "Points to Remember",
+          "Key Takeaways"
+        ]
+      },
+      "tags": [
+        "read-assets",
+        "components",
+        "devices"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R022",
+        "figma_node": "14:29",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "read-assets"
+    },
+    {
+      "id": "RA-035",
+      "area": "read-assets",
+      "statement": "Run the Read QA checklist (12 checks) before publish.",
+      "check": "person",
+      "values": {
+        "checklist": [
+          "Right template for the asset type; blocks in the template’s order",
+          "Width 2352, 100 px margins, 120 px between blocks; Read Track mode set on the frame",
+          "Only Figtree and Catways; text uses the Read/* styles; body 48 (56 only on MO/SUM); nothing below 32",
+          "No pure black, loose greys or unlinked colours; everything from Read Track or Primitives",
+          "Framed images: Gray 300 3 px, radius by size (24/16/8), 100% smoothing; full-width visuals square",
+          "Cards and panels: 3 or 5 px strokes, radii on the scale, no shadows",
+          "Labelled devices only from the set (WHAT? WHY? HOW? STANDARDS, Food for Thought, Points to Remember, Key Takeaways)",
+          "Icons only from page 011, at 48 or 64 with the matching stroke",
+          "One Food for Thought at least; Key Takeaways and Sources at the end",
+          "British/Indian spelling; abbreviations spelled out; software terms exactly as on screen",
+          "No placeholder left; images sharp (2× source); new wording marked NEW COPY and approved",
+          "Named to section 05 naming; under 20k px (split above 25k); exported PNG/PDF at 1×"
+        ]
+      },
+      "tags": [
+        "read-assets",
+        "qa"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R022",
+        "figma_node": "14:29",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "read-assets"
+    },
+    {
+      "id": "RA-036",
+      "area": "read-assets",
+      "statement": "Read the whole asset before export: no copy-pasted text from another asset left in place. New wording is marked NEW COPY and approved.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "read-assets",
+        "qa",
+        "copy"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R023",
+        "figma_node": "14:89",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "read-assets"
+    },
+    {
+      "id": "RA-037",
+      "area": "read-assets",
+      "statement": "Asset name: PREFIX_Mnn_Tnn_TYPEn_Title. PREFIX = BIMA / BIMM / BIMC / CAR / PSO. TYPE = PSC (concept or numbered), BSC (software), MO (module overview), SUM (summary), AK (answer key). Course overview uses M00.",
+      "check": "automatic",
+      "values": {
+        "pattern": "PREFIX_Mnn_Tnn_TYPEn_Title",
+        "prefixes": [
+          "BIMA",
+          "BIMM",
+          "BIMC",
+          "CAR",
+          "PSO"
+        ],
+        "types": {
+          "PSC": "concept / numbered",
+          "BSC": "software",
+          "MO": "module overview",
+          "SUM": "summary",
+          "AK": "answer key"
+        }
+      },
+      "tags": [
+        "read-assets",
+        "naming"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R024",
+        "figma_node": "14:127",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "read-assets"
+    },
+    {
+      "id": "RA-038",
+      "area": "read-assets",
+      "statement": "Figma page: \"<TRACK> - Read Assets\"; one frame per asset; sections per module. Images: drop real images into placeholders, keep the frame and stroke, and note the source in the caption or Sources pill.",
+      "check": "person",
+      "values": {
+        "page_pattern": "<TRACK> - Read Assets"
+      },
+      "tags": [
+        "read-assets",
+        "naming",
+        "files",
+        "images"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R024",
+        "figma_node": "14:127",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "read-assets"
+    },
+    {
+      "id": "RA-039",
+      "area": "read-assets",
+      "statement": "Review order: writer content approved first; designer builds; Editor runs the QA checklist before publish. Anything the guidelines do not cover: ask the Learning Design lead, then log it in the changelog.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "read-assets",
+        "process",
+        "review"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R024",
+        "figma_node": "14:127",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "read-assets"
+    },
+    {
+      "id": "RA-040",
+      "area": "read-assets",
+      "statement": "Existing assets (2322-wide Civil assets and other legacy assets) are not reworked; apply the guidelines when an asset is next edited.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "read-assets",
+        "legacy"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Read Asset Design Guidelines · 📘 Guidelines · R025",
+        "figma_node": "14:159",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "read-assets"
     },
     {
       "id": "SD-001",
@@ -5879,6 +8362,876 @@
       },
       "status": "active",
       "playbook": "session-decks"
+    },
+    {
+      "id": "VD-001",
+      "area": "video",
+      "statement": "Acceptable aspect ratios: 16:9, 1:1 and 9:16. Resolutions for 16:9: 1920 × 1080 (minimum), 2560 × 1440, 3840 × 2160. For 9:16: 1080 × 1920, 1440 × 2560, 2160 × 3840. For 1:1: 1080 × 1080, 1920 × 1920, 2560 × 2560.",
+      "check": "automatic",
+      "values": {
+        "aspect_ratios": [
+          "16:9",
+          "1:1",
+          "9:16"
+        ],
+        "resolutions": {
+          "16:9": [
+            "1920 × 1080 (minimum)",
+            "2560 × 1440",
+            "3840 × 2160"
+          ],
+          "9:16": [
+            "1080 × 1920",
+            "1440 × 2560",
+            "2160 × 3840"
+          ],
+          "1:1": [
+            "1080 × 1080",
+            "1920 × 1920",
+            "2560 × 2560"
+          ]
+        }
+      },
+      "tags": [
+        "video",
+        "specs",
+        "resolution"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 55",
+        "figma_node": "472:3992",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "video"
+    },
+    {
+      "id": "VD-002",
+      "area": "video",
+      "statement": "All videos are ideally recorded, edited and animated at 60 fps. All animation projects are executed at 60 fps. If footage exists only at a lower frame rate (minimum 24), set the main sequence to 60 fps and use Optical Flow time interpolation on each clip and on export.",
+      "check": "automatic",
+      "values": {
+        "fps": 60,
+        "min_source_fps": 24
+      },
+      "tags": [
+        "video",
+        "specs",
+        "fps"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 55",
+        "figma_node": "472:3992",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "CONFLICT with the handoff starter rule MO-001 (\"YouTube delivery is 4K at 25 fps\"). The Video Production Playbook was published on 1 January 2024. Vignesh to say which stands.",
+      "playbook": "video"
+    },
+    {
+      "id": "VD-003",
+      "area": "video",
+      "statement": "Video codec H.264. Format .mp4 only; .mov only when an alpha channel is needed. Encoding: Variable Bitrate (VBR), 1 pass; target bitrate between 2 and 25 Mbps. Record footage at the highest bitrate available.",
+      "check": "automatic",
+      "values": {
+        "codec": "H.264",
+        "format": ".mp4",
+        "alpha_format": ".mov",
+        "encoding": "VBR 1 pass",
+        "target_bitrate_mbps": [
+          2,
+          25
+        ]
+      },
+      "tags": [
+        "video",
+        "specs",
+        "export"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 56",
+        "figma_node": "475:4028",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "video"
+    },
+    {
+      "id": "VD-004",
+      "area": "video",
+      "statement": "Standard export preset. Video: H.264, 1920 × 1080, 60 fps, progressive, VBR 1 pass, target 12 Mbps. Audio: AAC, 320 kbps, 48 kHz, stereo.",
+      "check": "automatic",
+      "values": {
+        "video": {
+          "codec": "H.264",
+          "resolution": "1920 × 1080",
+          "fps": 60,
+          "scan": "Progressive",
+          "encoding": "VBR 1 pass",
+          "target_mbps": 12
+        },
+        "audio": {
+          "codec": "AAC",
+          "bitrate_kbps": 320,
+          "sample_rate_hz": 48000,
+          "channels": "Stereo"
+        }
+      },
+      "tags": [
+        "video",
+        "specs",
+        "export"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 61",
+        "figma_node": "478:4178",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Audio export settings repeated on Page 32.",
+      "playbook": "video"
+    },
+    {
+      "id": "VD-005",
+      "area": "video",
+      "statement": "Raw footage is at least 1920 × 1080 so no upscaling is needed. Never up-res footage by simply scaling it up. Final videos are graded to natural colours: not over- or under-saturated.",
+      "check": "person",
+      "values": {
+        "min_raw_resolution": "1920 × 1080"
+      },
+      "tags": [
+        "video",
+        "specs",
+        "colour",
+        "footage"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 57",
+        "figma_node": "475:4063",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "video"
+    },
+    {
+      "id": "VD-006",
+      "area": "video",
+      "statement": "Ballpark video lengths and file sizes by video type.",
+      "check": "person",
+      "values": {
+        "types": {
+          "Website Product Videos": {
+            "length": "60–90 seconds",
+            "size": "120–150 MB"
+          },
+          "Instagram Reel / YouTube Shorts": {
+            "length": "60 seconds",
+            "size": "45–75 MB"
+          },
+          "Launch Campaigns": {
+            "length": null,
+            "size": "180–210 MB"
+          },
+          "YouTube Videos": {
+            "length": "5–7 minutes",
+            "size": "500–750 MB"
+          },
+          "Unplugged Campaign Videos": {
+            "length": "45–60 seconds",
+            "size": "45–60 MB"
+          },
+          "Testimonials": {
+            "length": null,
+            "size": null
+          },
+          "Performance Marketing Ads": {
+            "length": "15–30 seconds",
+            "size": "30–45 MB"
+          },
+          "Webinar - atomized versions": {
+            "length": "3–5 minutes",
+            "size": null
+          },
+          "Module Preview Videos": {
+            "length": "45–75 seconds",
+            "size": "45–75 MB"
+          },
+          "Course Videos - Animated": {
+            "length": "3–4 minutes",
+            "size": "200–250 MB"
+          },
+          "Module 0 - Talking Face Videos": {
+            "length": "2–3 minutes",
+            "size": "120–150 MB"
+          },
+          "Module 0 - Animated Videos": {
+            "length": "90–120 seconds",
+            "size": null
+          },
+          "Course Videos - Screen Recording": {
+            "length": "5–6 minutes",
+            "size": "300–400 MB"
+          },
+          "Software Walkthroughs/Tutorials": {
+            "length": null,
+            "size": "80–120 MB"
+          }
+        }
+      },
+      "tags": [
+        "video",
+        "specs",
+        "length"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 53",
+        "figma_node": "471:3360",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Continues on Page 54. The Figma table leaves some cells to be read from the row above; those are null here rather than guessed. Deviation is allowed at the designer's discretion.",
+      "playbook": "video"
+    },
+    {
+      "id": "VD-007",
+      "area": "video",
+      "statement": "File naming. Raw files: YYYYMMDD_word_word_word_### with the FILMING date. Edited files: YYYYMMDD_title of video_version### with the DEADLINE/RELEASE date; include DRAFT in the name until final. Underscores instead of spaces; 2–3 words when possible; names describe the content.",
+      "check": "automatic",
+      "values": {
+        "raw_pattern": "YYYYMMDD_word_word_word_###",
+        "raw_example": "20231016_BIMC_Bonus Module_Adaptive Components_01",
+        "edited_pattern": "YYYYMMDD_title of video_version###",
+        "edited_examples": [
+          "20231016_Why do Civil Engineers need BIM_FINAL",
+          "20231016_BIMC_Bonus Module_Adaptive Components_DRAFT 02"
+        ]
+      },
+      "tags": [
+        "video",
+        "naming",
+        "files"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 58",
+        "figma_node": "475:4090",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Edited-file rules on Page 59.",
+      "playbook": "video"
+    },
+    {
+      "id": "VD-008",
+      "area": "video",
+      "statement": "Delivery. Novatr team members deliver: the final MP4, the video script (voice-over and on-screen text) and a zip of all other assets. External designers and agencies deliver final videos in two sizes (HD 1080 and HD 720, .mp4), the script, a source file zip, a super-less master (full resolution without graphics) plus the full version, logos and overlays separately with alpha, and licence files for stock images, video and music.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "video",
+        "delivery",
+        "handoff"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 59",
+        "figma_node": "475:4117",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "External deliverables on Page 60.",
+      "playbook": "video"
+    },
+    {
+      "id": "VD-009",
+      "area": "video",
+      "statement": "Lower thirds: text stays inside the title-safe area; three elements (name; designation or expertise; firm, company or course); appears the first time the speaker is seen; stays up about 3 seconds per line. Name is the first line, bold, the largest text. The second line is regular or medium weight.",
+      "check": "person",
+      "values": {
+        "seconds_per_line": 3
+      },
+      "tags": [
+        "video",
+        "lower-thirds"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 49",
+        "figma_node": "465:21",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "video"
+    },
+    {
+      "id": "VD-010",
+      "area": "video",
+      "statement": "Lower third content by speaker type. Learners/alumni: name; designation, course and cohort. Mentors/IGs: name; designation/expertise, firm/company. Hiring partners: name; designation, firm/company. Internal team: name; designation, Novatr. Other collaborators: name; designation/expertise, firm/company/course.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "video",
+        "lower-thirds"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 50",
+        "figma_node": "465:99",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "video"
+    },
+    {
+      "id": "VD-011",
+      "area": "video",
+      "statement": "Lower third photograph: a high-quality photo of the speaker inside the Novatr O element, background removed along the silhouette. If no photo is available, delete the O element and adjust the text inside the rounded rectangle.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "video",
+        "lower-thirds"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 51",
+        "figma_node": "465:127",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "video"
+    },
+    {
+      "id": "VD-012",
+      "area": "video",
+      "statement": "Lower third don'ts: no underline or italics; no multiple fonts in the same lower third; never placed directly on top of the subject.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "video",
+        "lower-thirds",
+        "donts"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 52",
+        "figma_node": "465:160",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "video"
+    },
+    {
+      "id": "VD-013",
+      "area": "video",
+      "statement": "Supers and graphic overlays (marketing and social videos): Clash Grotesk, maximum 120 px, minimum 45 px. A solid colour or gradient layer with suitable opacity may sit behind for readability. Use graphic overlays only when they help tell the story.",
+      "check": "person",
+      "values": {
+        "font": "Clash Grotesk",
+        "max_px": 120,
+        "min_px": 45
+      },
+      "tags": [
+        "video",
+        "supers",
+        "overlays",
+        "fonts"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 52",
+        "figma_node": "465:160",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "On-screen callouts are called \"Edit Notes\" in the team glossary; the playbook itself does not use that term. Session recordings use Figtree instead (VD-029).",
+      "playbook": "video"
+    },
+    {
+      "id": "VD-014",
+      "area": "video",
+      "statement": "Subtitles (horizontal and square videos): General Sans Semibold, size 50, bottom-middle zone, white fill, shadow 50% opacity, 135°, 5 px distance, 3 px size, 30 px blur. Subtitles are a legibility tool and are not affected by animation or video effects. Keep them clear of social platform UI. For YouTube, also export the subtitle track as a separate .srt file.",
+      "check": "automatic",
+      "values": {
+        "font": "General Sans Semibold",
+        "size": 50,
+        "position": "bottom-middle",
+        "fill": "White",
+        "shadow": {
+          "opacity_percent": 50,
+          "angle_deg": 135,
+          "distance_px": 5,
+          "size_px": 3,
+          "blur_px": 30
+        }
+      },
+      "tags": [
+        "video",
+        "subtitles"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 79",
+        "figma_node": "525:3319",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Square and vertical videos on Page 80; vertical styles vary and follow the course colour theme.",
+      "playbook": "video"
+    },
+    {
+      "id": "VD-015",
+      "area": "video",
+      "statement": "Acceptable transitions: dissolve, match cut (highly recommended), clean cut, zooms, fade to white/black, slide and reveal, and light leak only if absolutely necessary (only between stock footage in a natural setting, never in animated sequences). Not acceptable: 3D transitions, swirl, wipes, checkerboard, page roll/turn, blinds.",
+      "check": "person",
+      "values": {
+        "acceptable": [
+          "Dissolve",
+          "Match cut",
+          "Clean cut",
+          "Zooms",
+          "Fade to White/Black",
+          "Slide and Reveal",
+          "Light leak (last resort)"
+        ],
+        "banned": [
+          "3D transitions",
+          "Swirl",
+          "Wipes",
+          "Checkerboard",
+          "Page roll/turn",
+          "Blinds"
+        ]
+      },
+      "tags": [
+        "video",
+        "transitions"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 77",
+        "figma_node": "522:27426",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "video"
+    },
+    {
+      "id": "VD-016",
+      "area": "video",
+      "statement": "Acceptable effects: vignettes, blur and sharpen within reasonable limits, glow, motion tile, stabilise footage, and lens flare only if absolutely necessary. Not acceptable: extreme slow motion or time-lapse, filters that significantly alter the natural look, harsh glitch effects, fish-eye distortion, heavy pixelation, distracting particle effects, excessive tilt-shift, excessive motion blur.",
+      "check": "person",
+      "values": {
+        "acceptable": [
+          "Vignettes (within reasonable limits)",
+          "Blur (within reasonable limits)",
+          "Glow",
+          "Motion Tile",
+          "Sharpen (within reasonable limits)",
+          "Stabilize Footage",
+          "Lens flare (last resort)"
+        ],
+        "banned": [
+          "Extreme slow motion or time-lapse",
+          "Filters that significantly alter the natural look",
+          "Harsh glitch effects",
+          "Fish-eye distortion",
+          "Heavy pixelation",
+          "Distracting particle effects",
+          "Excessive tilt-shift",
+          "Excessive motion-blur"
+        ]
+      },
+      "tags": [
+        "video",
+        "effects"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 78",
+        "figma_node": "522:27463",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "The handoff motion rule MO-003 says product animations use no shadows and do not rely on blur; this page allows blur \"within reasonable limits\" for videos in general.",
+      "playbook": "video"
+    },
+    {
+      "id": "VD-017",
+      "area": "video",
+      "statement": "No watermarks from any other company or creator. Third-party footage is credited by citing the source with the Source Text template (a 1920 × 1080 static frame); the source text must not interfere with the visual underneath.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "video",
+        "branding",
+        "source",
+        "rights"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 76",
+        "figma_node": "515:27404",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "video"
+    },
+    {
+      "id": "VD-018",
+      "area": "video",
+      "statement": "Logo: use the static logo frames (horizontal, square, vertical) and the motion logo reveal and outro (horizontal and vertical) from the After Effects project. Never alter brand visual elements like the logo or favicon.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "video",
+        "branding",
+        "logo"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 62",
+        "figma_node": "510:95",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "video"
+    },
+    {
+      "id": "VD-019",
+      "area": "video",
+      "statement": "Call-to-action screens ideally have a button-click animation followed by the Novatr logo reveal. Static backgrounds are of four types: colour fill, gradient, grid, patterns/elements. Motion backgrounds have three elements: Novatr wordmark logo, pattern overlay, moving gradient underlay.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "video",
+        "branding",
+        "cta",
+        "backgrounds"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 81",
+        "figma_node": "532:3496",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Motion backgrounds on Page 83.",
+      "playbook": "video"
+    },
+    {
+      "id": "VD-020",
+      "area": "video",
+      "statement": "Video Production Playbook fonts: General Sans, Inter, Clash Grotesk and Figtree. Course colour palettes: BIM Architecture: Purple and Primary; BIM Civil: Teal; Master Computational Design: Blue and Blue Dark.",
+      "check": "person",
+      "values": {
+        "fonts": [
+          "General Sans",
+          "Inter",
+          "Clash Grotesk",
+          "Figtree"
+        ],
+        "course_palettes": {
+          "BIM Architecture Course": "Purple and Primary",
+          "BIM Civil Course": "Teal",
+          "Master Computational Design Course": "Blue and Blue Dark"
+        }
+      },
+      "tags": [
+        "video",
+        "fonts",
+        "colour"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 66",
+        "figma_node": "515:254",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "The Video Production Playbook was published on 1 January 2024. Course palettes on Page 75. The newer Read Asset Design Guidelines ban General Sans, Inter and Clash Grotesk in Read assets, and the session video kit uses Figtree.",
+      "playbook": "video"
+    },
+    {
+      "id": "VD-021",
+      "area": "video",
+      "statement": "Stock assets (photos, videos, music) are used judiciously so the video does not drift from the brand style. Every music track and stock asset needs a valid licence.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "video",
+        "stock",
+        "rights"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 83",
+        "figma_node": "532:4505",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "video"
+    },
+    {
+      "id": "VD-022",
+      "area": "video",
+      "statement": "Thumbnails. Course videos: 1920 × 1080, font 60–120 px. Instagram reel / YouTube shorts: 1080 × 1920, font 45–150 px. YouTube videos: 1280 × 720, font 25–100 px. Livestreaming videos: 1280 × 720, font 21–70 px. Background: Novatr gradient with pattern overlays if required.",
+      "check": "automatic",
+      "values": {
+        "course_videos": {
+          "size": "1920 × 1080",
+          "font_px": [
+            60,
+            120
+          ],
+          "elements": "Video title, Novatr logo, Module title, highlighting elements (if required)"
+        },
+        "reels_shorts": {
+          "size": "1080 × 1920",
+          "font_px": [
+            45,
+            150
+          ]
+        },
+        "youtube": {
+          "size": "1280 × 720",
+          "font_px": [
+            25,
+            100
+          ]
+        },
+        "livestream": {
+          "size": "1280 × 720",
+          "font_px": [
+            21,
+            70
+          ],
+          "elements": "Video title, Novatr logo, Series name, Date, Day, Time (IST & GMT), Speaker name, designation, company, image"
+        }
+      },
+      "tags": [
+        "video",
+        "thumbnails"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 84",
+        "figma_node": "557:3319",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Pages 84 to 86. The two columns on Pages 85 and 86 are side by side in Figma; sizes were matched to headings by their content (1080 × 1920 is the vertical format). Vignesh to confirm.",
+      "playbook": "video"
+    },
+    {
+      "id": "VD-023",
+      "area": "video",
+      "statement": "Voice-over audio workflow, in this order: assemble clips in a new sequence; gain up to 12 dB; Parametric Equalizer with high-pass on; DeEsser and Dynamics if required; Dereverb if there is echo; Hard Limiter (maximum amplitude −0.3 dB); Denoise (up to 70%); export as .mp3 or .wav; re-import and align. Never apply audio effects directly on the final sequence.",
+      "check": "person",
+      "values": {
+        "gain_max_db": 12,
+        "hard_limiter_db": -0.3,
+        "denoise_max_percent": 70,
+        "dereverb_max_percent": 70
+      },
+      "tags": [
+        "video",
+        "audio",
+        "voice-over"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 28",
+        "figma_node": "382:43",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Effect settings on Pages 30 and 31.",
+      "playbook": "video"
+    },
+    {
+      "id": "VD-024",
+      "area": "video",
+      "statement": "Voice-over: clear, at about 150 words per minute, with natural modulated tone. Music: instrumental only, never tracks with lyrics; genre fits the mood; no metal, rap or dubstep. Starting levels for music: gain −15 dB, volume −5 dB. Sound effects only for subtle effect, synced and never peaking. No funny noises or laugh tracks.",
+      "check": "person",
+      "values": {
+        "words_per_minute": 150,
+        "music_gain_db": -15,
+        "music_volume_db": -5,
+        "banned_genres": [
+          "metal",
+          "rap",
+          "dubstep"
+        ]
+      },
+      "tags": [
+        "video",
+        "audio",
+        "music"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 29",
+        "figma_node": "388:74",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Continues on Pages 30 and 31.",
+      "playbook": "video"
+    },
+    {
+      "id": "VD-025",
+      "area": "video",
+      "statement": "Mentor recordings: 16:9 at 1920 × 1080; external webcam at eye level with the eyes about one third from the top of the frame; plain white wall behind; no natural light, ring light in front plus one more artificial light; quiet room and an external USB microphone; sit 45–60 cm from the screen; lectures between 5 and 10 minutes; name the file by module and live session number.",
+      "check": "person",
+      "values": {
+        "resolution": "1920 × 1080",
+        "distance_cm": [
+          45,
+          60
+        ],
+        "lecture_minutes": [
+          5,
+          10
+        ]
+      },
+      "tags": [
+        "video",
+        "recording",
+        "mentors"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 92",
+        "figma_node": "705:3492",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Pages 92 to 96. Account log-in details shown on Page 95 are deliberately not copied into this repo.",
+      "playbook": "video"
+    },
+    {
+      "id": "VD-026",
+      "area": "video",
+      "statement": "Recording guidelines for shoots: test lighting and audio before shooting; stabilise the camera; always get a landscape recording of the subject for the most versatility; record backup footage and audio; enforce the dress code.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "video",
+        "recording",
+        "production"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 87",
+        "figma_node": "612:3322",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Continues on Page 88.",
+      "playbook": "video"
+    },
+    {
+      "id": "VD-027",
+      "area": "video",
+      "statement": "Characters and animation: character rigs are built in Adobe Illustrator with limbs, body parts and accessories on separate named layers and joints as overlapping circles, then animated in After Effects (Duik Angela). Devices are flat 2D (mobile, laptop, desktop mockups). Background objects have minimal animation that never overpowers the scene.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "video",
+        "animation",
+        "characters"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 25",
+        "figma_node": "361:7",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "Page 26 for environments and devices. The playbook says the Illustration Design System was still in progress.",
+      "playbook": "video"
+    },
+    {
+      "id": "VD-028",
+      "area": "video",
+      "statement": "Video don'ts: no emojis; no shape-reveal or 3D transitions; no black bars to fake widescreen; do not over-sharpen, over-contrast, oversaturate or undersaturate; no vignettes or effects unless they add value; no poor-quality assets; do not assume you will fix it in post; no spelling, grammar or punctuation errors.",
+      "check": "person",
+      "values": {},
+      "tags": [
+        "video",
+        "donts"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Video Production Playbook · Playbook · Page 24",
+        "figma_node": "336:230",
+        "verified": true
+      },
+      "status": "active",
+      "playbook": "video"
+    },
+    {
+      "id": "VD-029",
+      "area": "video",
+      "statement": "Two video styles. Marketing and social videos follow the Video Production Playbook (General Sans, Clash Grotesk, its lower thirds and subtitles). Course and session recordings use the session video kit so the video matches the slides: Figtree, track colours, the same dark backgrounds.",
+      "check": "person",
+      "values": {
+        "marketing_social": "Video Production Playbook",
+        "course_session_recordings": "Video kit V01–V04"
+      },
+      "tags": [
+        "video",
+        "video-kit",
+        "fonts"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P140",
+        "figma_node": "312:10073",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "The playbook lists \"marketing vs session video typefaces\" as an open decision (P147).",
+      "playbook": "video"
+    },
+    {
+      "id": "VD-030",
+      "area": "video",
+      "statement": "Session video kit has four templates: V01 Chapter card, V02 Mentor lower third, V03 Subtitle, V04 End card. Chapter cards (V01) go at every topic start; the lower third (V02) appears once, at the mentor's first appearance. V03 subtitles keep the Video Playbook geometry (one bar per line, radius 16, 2 lines max); only the typeface and colour change.",
+      "check": "person",
+      "values": {
+        "templates": {
+          "V01": "Chapter card",
+          "V02": "Mentor lower third",
+          "V03": "Subtitle",
+          "V04": "End card"
+        },
+        "subtitle": {
+          "radius_px": 16,
+          "max_lines": 2
+        }
+      },
+      "tags": [
+        "video",
+        "video-kit",
+        "templates"
+      ],
+      "source": {
+        "type": "figma",
+        "ref": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P140",
+        "figma_node": "312:10073",
+        "verified": true
+      },
+      "status": "active",
+      "notes": "The detailed sizes of V01 to V04 are not on this page; they live on the Video Kit page in Figma and have not been extracted.",
+      "playbook": "video"
     }
   ]
 }

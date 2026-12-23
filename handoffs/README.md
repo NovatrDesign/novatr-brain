@@ -6,8 +6,8 @@ Copy `TEMPLATE.md`, name it `YYYY-MM-DD-short-title.md`, and fill it in whenever
 
 Part A: the Brain
 1. Repo skeleton, rule format, build script, starter rules entered. Done 2026-12-23.
-2. Session deck playbook fully extracted from Figma. **Done 2026-12-23, waiting for check-in.**
-3. Read asset, imagery and video playbooks extracted.
+2. Session deck playbook fully extracted from Figma. Done 2026-12-23 (questions in `playbooks/session-decks/README.md` still open).
+3. Read asset, imagery and video playbooks extracted. **Done 2026-12-23, waiting for check-in.**
 4. Novatr for Work and motion rules and tokens extracted.
 5. Skills written, then tested by answering sample questions using only the repo.
 
@@ -22,10 +22,10 @@ Part B: Playbook Linter (starts only after Part A milestone 2)
 | File | Link | Used for |
 | --- | --- | --- |
 | Learning Design Playbook | https://www.figma.com/design/HsY3BURFNTqquTrWf8TBQJ/Learning-Design-Playbook | Session deck rules and templates (milestone 2, done) |
-| Read Asset Design Guidelines | https://www.figma.com/design/xvpbMN5ox0hz6NSwBSKlt2/Read-Asset-Design-Guidelines | Milestone 3 |
-| Novatr Image Generation Playbook | https://www.figma.com/design/Zy4BYrf4eUBn7cVOnSdv4w/Novatr-Image-Generation-Playbook | Milestone 3 |
-| Learning Design Playbook_Video | https://www.figma.com/design/vCz51dWIGsLoTwpmI52om2/Learning-Design-Playbook_Video | Milestone 3 (not opened yet) |
-| Video Production Playbook | https://www.figma.com/design/gZW92mNsYaCUWlNuevXCPK/Video-Production-Playbook | Milestone 3 (from the handoff) |
+| Read Asset Design Guidelines | https://www.figma.com/design/xvpbMN5ox0hz6NSwBSKlt2/Read-Asset-Design-Guidelines | Read asset rules (milestone 3, done) |
+| Novatr Image Generation Playbook | https://www.figma.com/design/Zy4BYrf4eUBn7cVOnSdv4w/Novatr-Image-Generation-Playbook | Imagery rules and prompts (milestone 3, done) |
+| Learning Design Playbook_Video | https://www.figma.com/design/vCz51dWIGsLoTwpmI52om2/Learning-Design-Playbook_Video | Opened in milestone 3. Looks like an older copy (v1.1) of the Learning Design Playbook; nothing taken from it |
+| Video Production Playbook | https://www.figma.com/design/gZW92mNsYaCUWlNuevXCPK/Video-Production-Playbook | Video rules (milestone 3, done; "Playbook" page only) |
 | Video Engine - Screens | https://www.figma.com/design/qWooaYkvULZ9rlNQ38s94S/Video-Engine---Screens | Not opened yet |
 | Sketch - Full Library | https://www.figma.com/design/uZDTkeGoD0WnaEJMrapZXg/Sketch---Full-Library | Not opened yet |
 | Novatr for work - Landing Page Explorations | https://www.figma.com/design/k3LSYR8jGp0aHvGSz7rWdr/Novatr-%7C-for-work---Landing-Page-Explorations | Milestone 4 (not opened yet) |

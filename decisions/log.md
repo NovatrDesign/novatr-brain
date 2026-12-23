@@ -50,3 +50,24 @@ Format:
 - Decision: One repo holds every rule, design token and decision, readable by people and AI sessions. Layout and rule format as in the handoff and PRD of 2026-12-23.
 - Why: Rules lived in Figma playbooks, chat history and people's heads; every new chat had to be told them again.
 - Affects: whole repo.
+
+## 2026-11-05: Image Generation Playbook v3.0 is the one image playbook
+- Status: active
+- Decided by: recorded in the Image Generation Playbook, page IG082 (decision 5)
+- Decision: v3.0 replaces all earlier drafts; earlier pages stay as a read-only archive.
+- Why: All drafts were merged into one playbook.
+- Affects: `playbooks/imagery/`.
+
+## 2026-11-04: Image decisions 1 to 4
+- Status: active
+- Decided by: recorded in the Image Generation Playbook, page IG082
+- Decision: (1) Screenshot border is 3 px Gray 300 in both playbooks. (2) Accent tint is standard on generated and photographic concept images; never on screenshots, mentor or project photos, safety-red products or the illustration set. (3) CIVIL uses teal #15B79E; whole-scene recolours approved. (4) Any character outside the illustration set is replaced with the illustration set; the v1 character and cartoon prompts are retired for slides.
+- Why: Not stated on the page.
+- Affects: IM-009, IM-012, IM-019, IM-020, IM-021.
+
+## 2026-10-29: Read Asset Design Guidelines v1.0
+- Status: active
+- Decided by: recorded in the Read Asset Design Guidelines, page R025
+- Decision: 2352 canvas; body 48 everywhere; CAREER and PSO tracks for Read only; B2B kept separate; PSO labels merged into the section block. This file replaces Section 08 of the Learning Design Playbook.
+- Why: Built from a study of 230 Read assets in the Learning Design Repo.
+- Affects: `playbooks/read-assets/`.
