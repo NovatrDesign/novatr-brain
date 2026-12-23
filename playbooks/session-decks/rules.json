@@ -1407,7 +1407,7 @@
         "verified": true
       },
       "status": "active",
-      "notes": "Rule from 27 Oct 2026 feedback (changelog v1.2)."
+      "notes": "Rule from 27 Oct 2026 feedback (changelog v1.2). Confirmed by Vignesh on 2026-12-23: radius 32, seen on pictures in older decks, is the old rule."
     },
     {
       "id": "SD-049",

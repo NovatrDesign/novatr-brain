@@ -124,7 +124,8 @@ What it still reports on those pages, and looks real:
 - A "Let's summarise what we learned" slide between topics (5 slides).
 - Session cards with a Gray 500 pill instead of Gray 400.
 - One older agenda copy where every topic has its own arrow from the session card (the old design).
-- Pictures with no border (about 65) and pictures with corner radius 32 where the rule says 24 or 16 (about 75). These two are the bulk of the findings. See the open question in `playbooks/session-decks/README.md`.
+- Pictures with corner radius 32 where the rule says 24 or 16 (about 75). Confirmed real on 2026-12-23: 32 is the old rule.
+- Pictures with no border (about 65). Whether photos need the border is still an open question in `playbooks/session-decks/README.md`.
 - Statement text boxes that are narrower than 1400 and sit about 55 px below the middle (18 slides, older template copies).
 
 The fixes made after the second page were checked with automatic tests only, not by a third run in Figma.

@@ -6,6 +6,13 @@ Newest first. Never delete an entry. When a decision is replaced, change its sta
 Format:
 
 ```
+## 2026-12-23: Image corner radius 32 is retired
+- Status: active
+- Decided by: Vignesh Pillai (in chat, after the linter run on the ETABS and STAAD.Pro decks)
+- Decision: Corner radius 32 on pictures is the old rule. The radius now follows the image size: 24, 16 or 8 by the shorter side, as SD-048 already says. No rule changed.
+- Why: About 75 pictures in the two deck pages checked had radius 32, so the question was whether the rule or the decks were out of date. The decks are.
+- Affects: SD-048 (confirmed). The Playbook Linter keeps reporting radius 32 as "must fix".
+
 ## YYYY-MM-DD: Short title
 - Status: active | superseded by YYYY-MM-DD "title"
 - Decided by: name

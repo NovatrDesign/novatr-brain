@@ -31,7 +31,7 @@ Eleven pages differ: P046 T03 (three house rules, no "Keep your mobile handy"), 
 9. Version label: cover says v1.0, footers say v1.0 or v1.1, changelog goes to 1.2.
 10. Open decisions listed in the playbook itself (P147): CIVIL palette and dark glows; contrast fixes on P144; marketing vs session video typefaces; Catways as a shared team font; the Question corner kicker icon.
 11. **Template numbers in the real decks.** In the ETABS and STAAD.Pro file (checked 2026-12-23) the slide copies named "Template · T40" hold a large image, "Template · T42" is the last session pointer, and "T39", "T27" and "T28" are content layouts. In Draft 2, T39 is the session introduction, T40 the last-session recap and T41 the last session pointer. Which numbering is current?
-12. **Image corner radius in the real decks.** Most pictures in those decks have corner radius 32. SD-048 says 24, 16 or 8 by the shorter side. Is 32 an older rule, or should the rule change?
+12. ~~Image corner radius in the real decks.~~ **Answered 2026-12-23:** radius 32 is the old rule. The radius now follows the image size, as in SD-048 (24 / 16 / 8 by the shorter side). Pictures with radius 32 in older decks are real findings.
 13. **Borders on photos.** About 65 pictures in those two pages have no border. SD-019 asks for a 3 px Gray 300 border on images and screenshots. Does that include photos and mentor pictures?
 
 ## All rules
