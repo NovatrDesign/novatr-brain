@@ -23,7 +23,7 @@ Design rules for Novatr for Work, the hiring product. The copy and asset guideli
 
 1. **Where are the Novatr for Work design rules written down?** If there is a guideline page or file, please share the link. If the handoff is the only place, say so and I will mark the handoff as the source of truth.
 2. **Which pages do the rules cover?** The starter values (80 px margins, 40/48 heading, 20/28 subtitle) look like the product pages (Challenge page), not the marketing landing page, which uses much larger type and 96 px padding.
-3. **H1 size.** Figma's H1 text style is 48/56 Medium; your rule says 40/48 Medium (that is Figma's H2). Figma wins unless you say otherwise. Which is right?
+3. **H1 size.** Figma's H1 text style is 48/56 Medium; your rule says 40/48 Medium (that is Figma's H2). Which is right, and for which pages?
 4. **Mist blue.** Which colours make up the Mist blue palette? I found "Blue dark" and "Gray Cool" scales but nothing called Mist.
 5. **Inter.** The Challenge page uses Inter for 10 px captions. Is that allowed, or a mistake to fix?
 6. **Marjorie.** Please confirm the italic accent on the landing page is Marjorie (the tool shows a fallback font name).

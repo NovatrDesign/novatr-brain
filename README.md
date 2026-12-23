@@ -15,9 +15,9 @@ Owner: Vignesh Pillai, Head of Learning Design.
 | `decisions/` | Dated decision log. Old decisions are marked superseded, never deleted. |
 | `glossary/` | Team terms. |
 | `handoffs/` | Template for handoffs between chats. |
-| `skills/` | Claude skill files: which parts of the Brain to load for which task. (Milestone 5.) |
+| `skills/` | Claude skill files: which parts of the Brain to load for which task. Start with `skills/README.md`. |
 | `linter/` | The Playbook Linter, a Figma plugin. (Part B.) |
-| `scripts/` | The script that builds `rules/rules.json`. |
+| `scripts/` | The script that builds `rules/rules.json`, and the rule finder (`npm run find`). |
 
 ## Rule format
 
@@ -38,7 +38,7 @@ Every rule in `playbooks/<name>/rules.json` looks like this:
 
 | Field | Meaning |
 | --- | --- |
-| `id` | Short permanent code. `SD` session decks, `NFW` Novatr for Work, `MO` motion. Never reused. |
+| `id` | Short permanent code. `SD` session decks, `RA` Read assets, `IM` imagery, `VD` video, `NFW` Novatr for Work, `MO` motion. Never reused. |
 | `area` | Which area the rule belongs to. |
 | `statement` | The rule in plain words. |
 | `check` | How it is checked: `automatic` (a tool can check it), `person` (needs a person), `draft-file` (needs the draft deck to compare against). |

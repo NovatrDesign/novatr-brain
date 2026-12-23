@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build:rules": "node scripts/build-rules.mjs",
-    "check:rules": "node scripts/build-rules.mjs --check"
+    "check:rules": "node scripts/build-rules.mjs --check",
+    "find": "node scripts/find-rules.mjs"
   }
 }

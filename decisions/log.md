@@ -16,6 +16,13 @@ Format:
 
 ---
 
+## 2026-12-23: A changed value means a new rule, not an edited one
+- Status: active (proposed by Claude, waiting for Vignesh to confirm)
+- Decided by: Claude, milestone 5
+- Decision: When a rule's value changes, the old rule is marked `superseded` and a new rule with a new id carries the new value. Typos and added notes are plain edits.
+- Why: The handoff says rules are never deleted, only superseded. The milestone 5 test showed the repo did not say what to do when only a value changes.
+- Affects: `skills/brain-upkeep/SKILL.md`, all rules.
+
 ## 2026-12-23: Session deck rules read from Draft 2 (26 Nov)
 - Status: active (waiting for Vignesh to confirm Draft 2 is the approved version)
 - Decided by: Claude, milestone 2

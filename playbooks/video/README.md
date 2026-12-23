@@ -19,7 +19,7 @@ Extracted 2026-12-23. 30 rules, all checked against Figma.
 
 ## Questions for Vignesh
 
-1. **Frame rate conflict.** The Video Production Playbook says everything is made at **60 fps** (VD-002). Your handoff says YouTube delivery is **4K at 25 fps** (MO-001). The playbook is from January 2024, so it may be out of date. Which one stands? I have left both active and flagged.
+1. **Frame rate conflict.** The Video Production Playbook says everything is made at **60 fps** (VD-002). Your handoff says YouTube delivery is **4K at 25 fps** (MO-001). The playbook is from January 2024, so it may be out of date. Which one stands? I have left both active and flagged. Resolution differs too: the playbook's standard export preset is 1920 × 1080 (VD-004), though it lists 4K as allowed (VD-001).
 2. **Is the Video Production Playbook still current?** It is two years old and lists General Sans, Inter and Clash Grotesk as fonts, which the newer Read guidelines ban for Read assets. The Learning Design Playbook itself lists "marketing vs session video typefaces" as an open decision.
 3. **Blur.** The playbook allows blur "within reasonable limits" (VD-016); your motion starter rule says product animations do not rely on blur (MO-003). I read these as different cases (videos in general vs product animations). Correct?
 4. **Thumbnail sizes.** On pages 85 and 86 two columns sit side by side, and the text order does not say for certain which size belongs to which heading. I matched them by content (VD-022). Please check.

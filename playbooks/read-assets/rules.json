@@ -1205,7 +1205,8 @@
         "figma_node": "14:127",
         "verified": true
       },
-      "status": "active"
+      "status": "active",
+      "notes": "The general pattern is copied as written on R024. The per-type patterns on R003 (RA-001) are shorter for some types: Module overview is PREFIX_Mnn_MO_Title, Module summary PREFIX_Mnn_SUM_Title, Answer key PREFIX_Mnn_AK_Title (no Tnn, no number). The guidelines give no worked example of a full name and do not say how the Title part is written."
     },
     {
       "id": "RA-038",

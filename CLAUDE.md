@@ -23,6 +23,7 @@ This repo holds every rule, design token and decision of the Novatr Learning Des
 - motion-design repo (Novatr Motion Kit): reads brand tokens from this repo.
 
 ## Finding things
-- Rules for a task: `rules/rules.json`, filter by `area` and `tags`.
+- Which files to load for a task: the skills in `skills/` (start with `skills/README.md`).
+- Rules for a task: `npm run find -- --tag agenda` (or `--template T08`, `--playbook read-assets`, `--text "words"`). It reads `rules/rules.json`.
 - Team words: `glossary/glossary.md`.
 - Why something is the way it is: `decisions/log.md`.
