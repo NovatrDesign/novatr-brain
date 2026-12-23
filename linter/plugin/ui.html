@@ -1,4 +1,4 @@
-<!-- The plugin window. It only shows what the checks found; it holds no rules and no checks. -->
+<!-- The plugin window. It shows what the checks found and sends "fix this one" requests; it holds no rules and no checks. -->
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; font: 12px/1.45 Inter, system-ui, sans-serif; color: var(--figma-color-text, #1f2937); background: var(--figma-color-bg, #fff); }
@@ -21,6 +21,7 @@
   .finding { border: 1px solid var(--figma-color-border, #e5e7eb); border-radius: 8px; padding: 8px 10px; margin-bottom: 6px; cursor: pointer; }
   .finding.plain { cursor: default; }
   .finding[data-node]:hover { border-color: var(--figma-color-border-brand, #7a5af8); }
+  .finding .fix { margin-top: 8px; padding: 4px 10px; font-size: 11px; font-weight: 600; }
   .finding .top { display: flex; gap: 6px; align-items: center; margin-bottom: 4px; flex-wrap: wrap; }
   .rule { font-size: 11px; color: var(--figma-color-text-secondary, #6b7280); }
   details { margin-top: 14px; color: var(--figma-color-text-secondary, #6b7280); }
@@ -36,18 +37,19 @@
   </div>
 </header>
 <main id="out">
-  <p class="muted">Checks session deck slides (1920 × 1080 frames) against the Novatr Brain rules. It only reads the file; it changes nothing.</p>
+  <p class="muted">Checks session deck slides (1920 × 1080 frames) against the Novatr Brain rules. It only reads the file. It changes something only when you click a Fix button, one finding at a time, and Ctrl/Cmd + Z takes it back.</p>
 </main>
 
 <script>
   var out = document.getElementById('out');
+  var lastScope = 'page', fixes = [];
   var LABEL = { error: 'Must fix', warning: 'Check by hand', info: 'Note' };
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function send(msg) { parent.postMessage({ pluginMessage: msg }, '*'); }
   function busy(on) { document.getElementById('page').disabled = on; document.getElementById('selection').disabled = on; }
 
-  document.getElementById('page').onclick = function () { busy(true); out.innerHTML = '<p class="muted">Checking…</p>'; send({ type: 'run', scope: 'page' }); };
-  document.getElementById('selection').onclick = function () { busy(true); out.innerHTML = '<p class="muted">Checking…</p>'; send({ type: 'run', scope: 'selection' }); };
+  document.getElementById('page').onclick = function () { lastScope = 'page'; busy(true); out.innerHTML = '<p class="muted">Checking…</p>'; send({ type: 'run', scope: 'page' }); };
+  document.getElementById('selection').onclick = function () { lastScope = 'selection'; busy(true); out.innerHTML = '<p class="muted">Checking…</p>'; send({ type: 'run', scope: 'selection' }); };
 
   function render(r) {
     var counts = { error: 0, warning: 0, info: 0 };
@@ -60,6 +62,9 @@
     ['error', 'warning', 'info'].forEach(function (l) { if (counts[l]) html += '<span class="pill ' + l + '">' + counts[l] + ' ' + LABEL[l].toLowerCase() + '</span>'; });
     html += '</div></div>';
 
+    fixes = [];
+    var fixable = r.findings.filter(function (f) { return f.fix; }).length;
+    if (fixable) html += '<p class="muted">' + fixable + ' finding' + (fixable === 1 ? ' has' : 's have') + ' a Fix button. Each click changes one layer.</p>';
     var bySlide = {};
     r.findings.forEach(function (f) { (bySlide[f.slideId] = bySlide[f.slideId] || []).push(f); });
     r.slides.forEach(function (s) {
@@ -68,7 +73,8 @@
       list.sort(function (a, b) { return ['error', 'warning', 'info'].indexOf(a.level) - ['error', 'warning', 'info'].indexOf(b.level); });
       list.forEach(function (f) {
         html += '<div class="finding" data-node="' + esc(f.nodeId) + '" title="Click to show this layer"><div class="top"><span class="pill ' + f.level + '">' + LABEL[f.level] + '</span>' +
-          '<span class="rule">' + esc(f.rules.join(', ')) + '</span></div>' + esc(f.message) + '</div>';
+          '<span class="rule">' + esc(f.rules.join(', ')) + '</span></div>' + esc(f.message) +
+          (f.fix ? '<br><button class="fix" data-fix="' + (fixes.push(f.fix) - 1) + '" title="Changes this one layer. Ctrl/Cmd + Z undoes it.">Fix: ' + esc(f.fix.label) + '</button>' : '') + '</div>';
       });
     });
 
@@ -89,12 +95,19 @@
     html += '<p>Anything not listed here still needs a person.</p><p class="rule">' + esc(r.builtFrom) + '</p></details>';
     out.innerHTML = html;
     Array.prototype.forEach.call(out.querySelectorAll('.finding[data-node]'), function (el) { el.onclick = function () { send({ type: 'focus', nodeId: el.getAttribute('data-node') }); }; });
+    Array.prototype.forEach.call(out.querySelectorAll('button.fix'), function (el) {
+      el.onclick = function (e) {
+        e.stopPropagation();
+        busy(true); el.disabled = true; el.textContent = 'Fixing…';
+        send({ type: 'fix', fix: fixes[Number(el.getAttribute('data-fix'))], scope: lastScope });
+      };
+    });
   }
 
   onmessage = function (e) {
     var m = e.data.pluginMessage; if (!m) return;
     if (m.type === 'progress') out.innerHTML = '<p class="muted">Reading slide ' + m.done + ' of ' + m.total + '…</p>';
     if (m.type === 'result') { busy(false); render(m); }
-    if (m.type === 'error') { busy(false); out.innerHTML = '<p><span class="pill error">Problem</span> ' + esc(m.message) + '</p>'; }
+    if (m.type === 'error') { busy(false); out.innerHTML = '<p><span class="pill error">Problem</span> ' + esc(m.message) + '</p><p class="muted">Nothing was changed by this click. Run the check again.</p>'; }
   };
 </script>

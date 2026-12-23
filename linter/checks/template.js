@@ -1,5 +1,5 @@
 // Check: every slide holds one library template, placed at 0,0 (from the playbook's own linter list, SD-161).
-import { finding, near, px } from './helpers.js';
+import { finding, near, px, withFix } from './helpers.js';
 
 export var templateCheck = {
   id: 'template',
@@ -11,7 +11,8 @@ export var templateCheck = {
     }
     var o = slide.templateOffset;
     if (o && (!near(o.x, 0, 0.5) || !near(o.y, 0, 0.5))) {
-      return [finding('template', ['SD-161'], 'error', slide, null, 'The template sits at x ' + px(o.x) + ', y ' + px(o.y) + ' inside the slide. It must sit at 0, 0.')];
+      var found = finding('template', ['SD-161'], 'error', slide, null, 'The template sits at x ' + px(o.x) + ', y ' + px(o.y) + ' inside the slide. It must sit at 0, 0.');
+      return [slide.templateNodeId ? withFix(found, 'Move to 0, 0', slide.templateNodeId, { position: { x: 0, y: 0 } }) : found];
     }
     return [];
   }

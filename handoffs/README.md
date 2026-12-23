@@ -14,8 +14,8 @@ Part A: the Brain
 Part B: Playbook Linter (starts only after Part A milestone 2)
 1. Plugin skeleton and three checks, with install steps. Done 2026-12-23.
 2. All version 1 checks. Done 2026-12-23.
-3. Run on the ETABS and STAAD.Pro decks; fix false alarms. **Done 2026-12-23 on two pages (260 slides), waiting for check-in. Results in `linter/README.md`.**
-4. One-click fixes.
+3. Run on the ETABS and STAAD.Pro decks; fix false alarms. Done 2026-12-23 on two pages (260 slides). Results in `linter/README.md`.
+4. One-click fixes. **Done 2026-12-23, waiting for check-in. Six kinds of fix; not yet clicked inside Figma.**
 
 ## Figma files (links given by Vignesh on 2026-12-23)
 

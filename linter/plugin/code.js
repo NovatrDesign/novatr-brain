@@ -145,6 +145,17 @@ function splitDecks(slides) {
   return decks;
 }
 
+// ---- added in milestone 4 ----
+// A finding can carry a "fix": plain data that says what to change, never code. The checks only describe the fix;
+// whoever runs the checks applies it (the plugin in plugin/main.js, or the LUE in its own way).
+//   { label: "Set border", nodeId, set: { stroke: { hex, weight, align }, cornerRadius, cornerSmoothing, opacity,
+//                                         position: { x, y }, textColor: { from: ["#000000"], to: "#1D2939" } } }
+// Only add a fix when there is exactly one right answer and it cannot move or reflow anything else.
+function withFix(found, label, nodeId, set) {
+  found.fix = { label: label, nodeId: nodeId, set: set };
+  return found;
+}
+
 // ---- checks/agenda-arrows.js
 // Check: the arrow rule on the agenda (T08) and on "What we learned in the last session" (T40).
 //   SD-181  5 topics is the standard; 4 and 3 are allowed for older sessions
@@ -444,7 +455,8 @@ var imagesCheck = {
         if (s.align && s.align !== 'INSIDE') bad.push('border is set to ' + s.align.toLowerCase());
       }
       if (bad.length) {
-        out.push(finding('images', ['SD-019'], 'error', slide, n, label + ' ' + bad.join(', ') + '. It needs a ' + border.border_px + ' px ' + border.colour.name + ' (' + border.colour.hex + ') border, inside.'));
+        out.push(withFix(finding('images', ['SD-019'], 'error', slide, n, label + ' ' + bad.join(', ') + '. It needs a ' + border.border_px + ' px ' + border.colour.name + ' (' + border.colour.hex + ') border, inside.'),
+          'Set border', holder.id, { stroke: { hex: border.colour.hex, weight: border.border_px, align: 'INSIDE' } }));
       }
 
       var want = short >= 800 ? radius.short_side_800_plus : short >= 300 ? radius.short_side_300_to_799 : radius.short_side_under_300;
@@ -454,10 +466,12 @@ var imagesCheck = {
       } else if (r === 0) {
         out.push(finding('images', ['SD-048'], 'warning', slide, n, label + ' has square corners. That is only allowed for edge-to-edge images and illustrations; otherwise the radius should be ' + want + '.'));
       } else if (!near(r, want, 0.5)) {
-        out.push(finding('images', ['SD-048'], 'error', slide, n, label + ' has corner radius ' + px(r) + '. With a shorter side of ' + px(short) + ' px it should be ' + want + '.'));
+        out.push(withFix(finding('images', ['SD-048'], 'error', slide, n, label + ' has corner radius ' + px(r) + '. With a shorter side of ' + px(short) + ' px it should be ' + want + '.'),
+          'Set radius to ' + want, holder.id, { cornerRadius: want, cornerSmoothing: 1 }));
       }
       if (typeof r === 'number' && r > 0 && typeof holder.cornerSmoothing === 'number' && holder.cornerSmoothing < 0.99) {
-        out.push(finding('images', ['SD-019'], 'error', slide, n, label + ' has corner smoothing ' + Math.round(holder.cornerSmoothing * 100) + '%. It should be ' + border.corner_smoothing_percent + '%.'));
+        out.push(withFix(finding('images', ['SD-019'], 'error', slide, n, label + ' has corner smoothing ' + Math.round(holder.cornerSmoothing * 100) + '%. It should be ' + border.corner_smoothing_percent + '%.'),
+          'Set smoothing to 100%', holder.id, { cornerSmoothing: 1 }));
       }
     });
 
@@ -570,7 +584,8 @@ var sessionCardsCheck = {
         out.push(finding('session-cards', ['SD-016'], 'error', slide, card, name + ' (' + label + '): the play disc is ' + disc.toUpperCase() + ', should be ' + wantDisc + '.'));
       }
       if (!near(opacity, wantOpacity, 0.01)) {
-        out.push(finding('session-cards', ['SD-016'], 'error', slide, card, name + ' (' + label + '): the card is at ' + Math.round(opacity * 100) + '% opacity, should be ' + Math.round(wantOpacity * 100) + '%.'));
+        out.push(withFix(finding('session-cards', ['SD-016'], 'error', slide, card, name + ' (' + label + '): the card is at ' + Math.round(opacity * 100) + '% opacity, should be ' + Math.round(wantOpacity * 100) + '%.'),
+          'Set opacity to ' + Math.round(wantOpacity * 100) + '%', card.id, { opacity: wantOpacity }));
       }
     });
 
@@ -611,7 +626,8 @@ var templateCheck = {
     }
     var o = slide.templateOffset;
     if (o && (!near(o.x, 0, 0.5) || !near(o.y, 0, 0.5))) {
-      return [finding('template', ['SD-161'], 'error', slide, null, 'The template sits at x ' + px(o.x) + ', y ' + px(o.y) + ' inside the slide. It must sit at 0, 0.')];
+      var found = finding('template', ['SD-161'], 'error', slide, null, 'The template sits at x ' + px(o.x) + ', y ' + px(o.y) + ' inside the slide. It must sit at 0, 0.');
+      return [slide.templateNodeId ? withFix(found, 'Move to 0, 0', slide.templateNodeId, { position: { x: 0, y: 0 } }) : found];
     }
     return [];
   }
@@ -664,7 +680,8 @@ var textCheck = {
 
       (node.textColors || []).forEach(function (hex) {
         if (banned.some(function (b) { return sameHex(b, hex); })) {
-          out.push(finding('text', ['SD-027'], 'error', slide, node, label + ' is ' + hex.toUpperCase() + '. Use Gray 800 (' + rules['SD-027'].values.main.hex + ') for titles and body, never black.'));
+          out.push(withFix(finding('text', ['SD-027'], 'error', slide, node, label + ' is ' + hex.toUpperCase() + '. Use Gray 800 (' + rules['SD-027'].values.main.hex + ') for titles and body, never black.'),
+            'Make it Gray 800', node.id, { textColor: { from: banned, to: rules['SD-027'].values.main.hex } }));
         }
         if (sameHex(hex, '#FFFFFF')) {
           var behind = backgroundBehind(slide, node);
@@ -1488,7 +1505,8 @@ var BUILD_INFO = "Rules built in: SD-161, SD-030, SD-027, SD-177, SD-038, SD-034
 //   1. turns the slides into plain snapshots,
 //   2. hands them to the checks in /linter/checks,
 //   3. sends the findings to the window (ui.html).
-// It never changes the file. The checks and RULES are added above this code by linter/build.mjs.
+// It changes the file in one case only: when the person clicks "Fix" on a finding (see applyFix below).
+// The checks and RULES are added above this code by linter/build.mjs.
 
 figma.showUI(__html__, { width: 420, height: 600, themeColors: true });
 figma.skipInvisibleInstanceChildren = true;
@@ -1518,7 +1536,7 @@ async function findTemplate(slide) {
       var child = slide.children[i];
       var fullSize = Math.abs(child.width - SLIDE_W) < 1 && Math.abs(child.height - SLIDE_H) < 1;
       if (fullSize && (child.type === 'INSTANCE' || child.type === 'FRAME')) {
-        var offset = { x: box(child, origin).x, y: box(child, origin).y };
+        var offset = { x: box(child, origin).x, y: box(child, origin).y, nodeId: child.id };
         if (child.type === 'INSTANCE') { names.push(await mainComponentName(child)); offsets.push(offset); linked.push(true); }
         names.push(child.name); offsets.push(offset); linked.push(child.type === 'INSTANCE'); // a detached copy keeps its name
       }
@@ -1619,7 +1637,7 @@ async function snapshot(slide) {
   await walk(slide, null);
   var template = await findTemplate(slide);
   return { id: slide.id, name: slide.name, width: slide.width, height: slide.height, fills: fillColours(slide.fills),
-    template: template.code, templateName: template.name, templateOffset: template.offset, templateLinked: template.linked, nodes: nodes };
+    template: template.code, templateName: template.name, templateOffset: template.offset, templateNodeId: template.offset ? template.offset.nodeId : null, templateLinked: template.linked, nodes: nodes };
 }
 
 function isSlide(node) {
@@ -1670,9 +1688,54 @@ async function run(scope) {
   });
 }
 
+function toColour(hex) {
+  return { r: parseInt(hex.substr(1, 2), 16) / 255, g: parseInt(hex.substr(3, 2), 16) / 255, b: parseInt(hex.substr(5, 2), 16) / 255 };
+}
+
+// Applies one fix to one layer. This is the only place in the plugin that changes the file.
+// Each fix is its own undo step, so Cmd/Ctrl+Z takes it back.
+async function applyFix(fix) {
+  var node = await figma.getNodeByIdAsync(fix.nodeId);
+  if (!node || node.removed) throw new Error('That layer no longer exists. Run the check again.');
+  var set = fix.set, done = [];
+  if (set.stroke) {
+    if (!('strokes' in node)) throw new Error('This layer cannot have a border.');
+    node.strokes = [{ type: 'SOLID', color: toColour(set.stroke.hex) }];
+    node.strokeWeight = set.stroke.weight;
+    node.strokeAlign = set.stroke.align;
+    done.push('border');
+  }
+  if (set.cornerRadius !== undefined) {
+    if (!('cornerRadius' in node)) throw new Error('This layer cannot have rounded corners.');
+    node.cornerRadius = set.cornerRadius;
+    done.push('corner radius');
+  }
+  if (set.cornerSmoothing !== undefined && 'cornerSmoothing' in node) { node.cornerSmoothing = set.cornerSmoothing; done.push('corner smoothing'); }
+  if (set.opacity !== undefined) { node.opacity = set.opacity; done.push('opacity'); }
+  if (set.position) { node.x = set.position.x; node.y = set.position.y; done.push('position'); }
+  if (set.textColor) {
+    if (node.type !== 'TEXT') throw new Error('This layer is not text.');
+    var from = set.textColor.from.map(function (h) { return h.toUpperCase(); });
+    var segments = node.getStyledTextSegments(['fills']);
+    segments.forEach(function (seg) {
+      if (fillColours(seg.fills).some(function (h) { return from.indexOf(h) !== -1; })) {
+        node.setRangeFills(seg.start, seg.end, [{ type: 'SOLID', color: toColour(set.textColor.to) }]);
+      }
+    });
+    done.push('text colour');
+  }
+  if (!done.length) throw new Error('Nothing to change.');
+  figma.commitUndo();
+  return done;
+}
+
 figma.ui.onmessage = async function (msg) {
   try {
     if (msg.type === 'run') await run(msg.scope);
+    if (msg.type === 'fix') {
+      await applyFix(msg.fix);
+      await run(msg.scope); // check again, so the list shows what is left
+    }
     if (msg.type === 'focus') {
       var node = await figma.getNodeByIdAsync(msg.nodeId);
       if (node && node.type !== 'PAGE' && node.type !== 'DOCUMENT') {

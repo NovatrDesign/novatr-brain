@@ -4,7 +4,7 @@
 //           Radius 0 only for edge-to-edge images, illustrations, or inside a masked card.
 //   SD-161  empty image placeholders (warning)
 // Skipped on purpose: round pictures (mentor photos), edge-to-edge images, and pictures inside a rounded, clipping card.
-import { finding, near, sameHex, px, byId, ancestorsOf, descendantsOf, nodesNamed } from './helpers.js';
+import { finding, near, sameHex, px, byId, ancestorsOf, descendantsOf, nodesNamed, withFix } from './helpers.js';
 
 export var imagesCheck = {
   id: 'images',
@@ -34,7 +34,8 @@ export var imagesCheck = {
         if (s.align && s.align !== 'INSIDE') bad.push('border is set to ' + s.align.toLowerCase());
       }
       if (bad.length) {
-        out.push(finding('images', ['SD-019'], 'error', slide, n, label + ' ' + bad.join(', ') + '. It needs a ' + border.border_px + ' px ' + border.colour.name + ' (' + border.colour.hex + ') border, inside.'));
+        out.push(withFix(finding('images', ['SD-019'], 'error', slide, n, label + ' ' + bad.join(', ') + '. It needs a ' + border.border_px + ' px ' + border.colour.name + ' (' + border.colour.hex + ') border, inside.'),
+          'Set border', holder.id, { stroke: { hex: border.colour.hex, weight: border.border_px, align: 'INSIDE' } }));
       }
 
       var want = short >= 800 ? radius.short_side_800_plus : short >= 300 ? radius.short_side_300_to_799 : radius.short_side_under_300;
@@ -44,10 +45,12 @@ export var imagesCheck = {
       } else if (r === 0) {
         out.push(finding('images', ['SD-048'], 'warning', slide, n, label + ' has square corners. That is only allowed for edge-to-edge images and illustrations; otherwise the radius should be ' + want + '.'));
       } else if (!near(r, want, 0.5)) {
-        out.push(finding('images', ['SD-048'], 'error', slide, n, label + ' has corner radius ' + px(r) + '. With a shorter side of ' + px(short) + ' px it should be ' + want + '.'));
+        out.push(withFix(finding('images', ['SD-048'], 'error', slide, n, label + ' has corner radius ' + px(r) + '. With a shorter side of ' + px(short) + ' px it should be ' + want + '.'),
+          'Set radius to ' + want, holder.id, { cornerRadius: want, cornerSmoothing: 1 }));
       }
       if (typeof r === 'number' && r > 0 && typeof holder.cornerSmoothing === 'number' && holder.cornerSmoothing < 0.99) {
-        out.push(finding('images', ['SD-019'], 'error', slide, n, label + ' has corner smoothing ' + Math.round(holder.cornerSmoothing * 100) + '%. It should be ' + border.corner_smoothing_percent + '%.'));
+        out.push(withFix(finding('images', ['SD-019'], 'error', slide, n, label + ' has corner smoothing ' + Math.round(holder.cornerSmoothing * 100) + '%. It should be ' + border.corner_smoothing_percent + '%.'),
+          'Set smoothing to 100%', holder.id, { cornerSmoothing: 1 }));
       }
     });
 

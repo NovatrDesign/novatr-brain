@@ -121,6 +121,31 @@ console.log('Slide template');
 expect('template not recognised', change(statement(), (s) => { s.template = null; s.templateName = null; }), [{ rule: 'SD-161', level: 'warning', says: 'No library template' }], true);
 expect('template nudged off 0,0', change(statement(), (s) => { s.templateOffset = { x: 0, y: 12 }; }), [{ rule: 'SD-161', says: 'y 12' }], true);
 
+console.log('One-click fixes: which findings offer one');
+function fixOf(label, s, rule, wantSet) {
+  const f = runChecks([s], RULES, COLOURS).find((x) => x.rules.includes(rule) && x.fix);
+  const ok = !!f && JSON.stringify(f.fix.set) === JSON.stringify(wantSet);
+  if (ok) { passed++; console.log('  ok    ' + label); } else { failed++; console.log('  FAIL  ' + label + '\n        got: ' + JSON.stringify(f && f.fix)); }
+}
+fixOf('missing border → set the border', screenshotSlide({ stroke: undefined }), 'SD-019', { stroke: { hex: '#D0D5DD', weight: 3, align: 'INSIDE' } });
+fixOf('radius 32 on a 700-tall picture → 16', screenshotSlide({ cornerRadius: 32 }), 'SD-048', { cornerRadius: 16, cornerSmoothing: 1 });
+fixOf('corner smoothing 60% → 100%', screenshotSlide({ cornerSmoothing: 0.6 }), 'SD-019', { cornerSmoothing: 1 });
+fixOf('grey card at 100% → 40%', change(moduleSessions('C'), (s) => { cards(s)[2].opacity = 1; }), 'SD-016', { opacity: 0.4 });
+fixOf('black text → Gray 800', change(statement(), (s) => { find(s, 'Statement').textColors = ['#000000']; }), 'SD-027', { textColor: { from: ['#000000', '#0C111D', '#344054'], to: '#1D2939' } });
+fixOf('template off 0,0 → move back', change(statement(), (s) => { s.templateOffset = { x: 0, y: 12 }; s.templateNodeId = 'tpl'; }), 'SD-161', { position: { x: 0, y: 0 } });
+{
+  const judgement = [
+    change(statement('T12'), (s) => Object.assign(find(s, 'Statement'), { x: 360, width: 1200 })),
+    change(agenda(5), (s) => { rows(s)[1].y += 30; }),
+    change(agenda(5), (s) => { find(s, 'Label Pill').fills = ['#1570EF']; }),
+    screenshotSlide({ cornerRadius: 0 }),
+    change(houseRules(), (s) => { find(s, 'Caption 3').characters = 'Keep your mobile handy'; }),
+    change(agenda(5), (s) => { find(s, 'Title').fonts = ['Inter']; })];
+  const offered = runChecks(judgement, RULES, COLOURS).filter((f) => f.fix);
+  if (!offered.length) { passed++; console.log('  ok    no Fix button where a person has to decide (layout, copy, fonts, pill colour, square corners)'); }
+  else { failed++; console.log('  FAIL  unexpected fixes: ' + JSON.stringify(offered.map((f) => f.message))); }
+}
+
 // ---- Part 2: the built plugin file in a pretend Figma
 console.log('Built plugin (linter/plugin/code.js) in a pretend Figma');
 const mixed = Symbol('mixed');
@@ -168,6 +193,34 @@ if (result) {
   check('good slide: nothing reported (positions measured from the slide, not the canvas)', of(goodSlide).length === 0, JSON.stringify(of(goodSlide)));
   check('bad slide: font, black text, statement box and image border all reported', ['SD-030', 'SD-027', 'SD-008', 'SD-019', 'SD-048'].every((r) => has(badSlide, r)), JSON.stringify(of(badSlide).map((f) => f.rules + ' ' + f.message)));
   check('lists the rules a person still has to check', result.byHand.length === 5 && result.byHand.every((id) => result.rules[id] && result.rules[id].statement), JSON.stringify(result.byHand));
+}
+
+// One-click fix in the pretend Figma: click the border fix on the bad slide, then check again.
+{
+  const shot = badSlide.children[0].children.find((n) => n.name === 'shot');
+  shot.cornerRadius = 32; // a plain number now, so the radius fix is offered too
+  shot.cornerSmoothing = 0;
+  figma.commitUndo = () => { figma.undoSteps = (figma.undoSteps || 0) + 1; };
+  figma.getNodeByIdAsync = async (id) => [shot, badSlide.children[0].children[0]].find((n) => n.id === id) || null;
+  figma.currentPage.selection = [];
+  const runAgain = async (msg) => { messages.length = 0; await figma.ui.onmessage(msg); return messages.find((m) => m.type === 'result'); };
+  let res = await runAgain({ type: 'run', scope: 'page' });
+  const border = res.findings.find((f) => f.fix && f.fix.set.stroke), radius = res.findings.find((f) => f.fix && f.fix.set.cornerRadius), black = res.findings.find((f) => f.fix && f.fix.set.textColor);
+  check('findings carry fixes for border, radius and black text', !!border && !!radius && !!black, JSON.stringify(res.findings.filter((f) => f.fix).map((f) => f.fix.label)));
+  const before = JSON.stringify([goodSlide.children[0].children.map((n) => [n.fills, n.strokes, n.cornerRadius, n.opacity])]);
+  res = await runAgain({ type: 'fix', fix: border.fix, scope: 'page' });
+  check('border fix changes that one layer: 3 px, inside, Gray 300', shot.strokeWeight === 3 && shot.strokeAlign === 'INSIDE' && Math.round(shot.strokes[0].color.r * 255) === 0xD0, JSON.stringify([shot.strokeWeight, shot.strokeAlign, shot.strokes]));
+  check('after the fix the list is checked again and the border finding is gone', !!res && !res.findings.some((f) => f.fix && f.fix.set.stroke), res && JSON.stringify(res.findings.map((f) => f.message)));
+  res = await runAgain({ type: 'fix', fix: radius.fix, scope: 'page' });
+  check('radius fix sets 16 and smoothing 100%', shot.cornerRadius === 16 && shot.cornerSmoothing === 1, JSON.stringify([shot.cornerRadius, shot.cornerSmoothing]));
+  const txt = badSlide.children[0].children[0]; let ranged = null;
+  txt.setRangeFills = (s, e, fills) => { ranged = [s, e, fills]; };
+  await runAgain({ type: 'fix', fix: black.fix, scope: 'page' });
+  check('black text fix recolours only the black range to Gray 800', !!ranged && ranged[0] === 0 && ranged[1] === 5 && Math.round(ranged[2][0].color.r * 255) === 0x1D, JSON.stringify(ranged));
+  check('each fix is its own undo step, and no other layer was touched', figma.undoSteps === 3 && before === JSON.stringify([goodSlide.children[0].children.map((n) => [n.fills, n.strokes, n.cornerRadius, n.opacity])]), String(figma.undoSteps));
+  messages.length = 0;
+  await figma.ui.onmessage({ type: 'fix', fix: { label: 'x', nodeId: 'gone', set: { opacity: 1 } }, scope: 'page' });
+  check('a fix for a layer that no longer exists changes nothing and says so', messages.some((m) => m.type === 'error' && /no longer exists/.test(m.message)) && figma.undoSteps === 3, JSON.stringify(messages));
 }
 
 console.log(`\n${passed} passed, ${failed} failed.`);

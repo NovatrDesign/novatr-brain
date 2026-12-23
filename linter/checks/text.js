@@ -4,7 +4,7 @@
 //   SD-038  nothing under 14 px; under 16 px is a warning (levels from the playbook's own list, SD-161)
 //   SD-034  slide text uses the "Slide/…" text styles
 //   SD-161  hand notes still set in Figtree instead of Catways
-import { finding, sameHex, lightness, inside, inkOf, hasText } from './helpers.js';
+import { finding, sameHex, lightness, inside, inkOf, hasText, withFix } from './helpers.js';
 
 // The colour directly behind a piece of text: the topmost filled layer under it, else the slide's own fill.
 function backgroundBehind(slide, text) {
@@ -44,7 +44,8 @@ export var textCheck = {
 
       (node.textColors || []).forEach(function (hex) {
         if (banned.some(function (b) { return sameHex(b, hex); })) {
-          out.push(finding('text', ['SD-027'], 'error', slide, node, label + ' is ' + hex.toUpperCase() + '. Use Gray 800 (' + rules['SD-027'].values.main.hex + ') for titles and body, never black.'));
+          out.push(withFix(finding('text', ['SD-027'], 'error', slide, node, label + ' is ' + hex.toUpperCase() + '. Use Gray 800 (' + rules['SD-027'].values.main.hex + ') for titles and body, never black.'),
+            'Make it Gray 800', node.id, { textColor: { from: banned, to: rules['SD-027'].values.main.hex } }));
         }
         if (sameHex(hex, '#FFFFFF')) {
           var behind = backgroundBehind(slide, node);

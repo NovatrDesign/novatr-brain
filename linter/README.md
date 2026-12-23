@@ -1,8 +1,8 @@
 # Playbook Linter
 
-A Figma plugin that checks a session deck against the Novatr Brain rules and lists what is wrong, slide by slide. It only reads the file. It never changes anything.
+A Figma plugin that checks a session deck against the Novatr Brain rules and lists what is wrong, slide by slide. It only reads the file, unless you click a **Fix** button on a finding. A fix changes one layer, and Ctrl/Cmd + Z takes it back.
 
-**Status: Part B milestone 3.** All version 1 checks are in and have been run on two pages of the real ETABS and STAAD.Pro file (260 slides). The false alarms found there are fixed. 83 automatic tests pass. The plugin window itself has still not been opened inside Figma by a person.
+**Status: Part B milestone 4.** All version 1 checks, tested on two pages of the real ETABS and STAAD.Pro file, plus one-click fixes for six kinds of finding. 97 automatic tests pass. **The Fix buttons have not been clicked inside Figma yet**: try them on a copy of a deck first.
 
 ## What it checks
 
@@ -34,6 +34,27 @@ The plugin cannot see the draft file, so it reminds you of these instead of chec
 - **Must fix**: the slide breaks a rule.
 - **Check by hand**: the plugin could not tell for sure (for example a picture with square corners, which is allowed only for edge-to-edge images and illustrations).
 - **Note**: allowed, but worth knowing (for example "4 topics; 5 is the standard").
+
+## One-click fixes
+
+Some findings show a **Fix** button. One click changes one layer, then the plugin checks again so the list shows what is left.
+
+| Finding | What the fix does |
+| --- | --- |
+| Picture with no border or the wrong border | Sets a 3 px Gray 300 border, inside |
+| Picture with the wrong corner radius | Sets the radius for its size (24 / 16 / 8) and corner smoothing 100% |
+| Picture with the wrong corner smoothing | Sets corner smoothing to 100% |
+| Session card at the wrong opacity | Sets 40% for "other" sessions, 100% for current and completed |
+| Black text | Makes the black part Gray 800 |
+| Template nudged off 0, 0 | Moves it back to 0, 0 |
+
+Good to know:
+
+- Nothing is fixed without a click, and there is no "fix all" button.
+- Every fix is one undo step: Ctrl/Cmd + Z takes it back.
+- You need edit rights on the file. In a view-only file the fix fails and says so.
+- The fix writes the colour value itself (for example `#D0D5DD`). It does not link the colour to the Gray 300 colour variable. If your decks must use variables everywhere, re-link after fixing, or tell us and the fix can be changed.
+- There is no Fix button where a person has to decide: layout and positions, copy that is too long, fonts, text styles, a pill in the wrong colour, square corners (allowed for some pictures), banned lines, topic counts.
 
 ## Install (about 2 minutes, free)
 
@@ -77,7 +98,7 @@ linter/
     index.js       list of checks + runChecks(slides, rules, colours)
   plugin/        The Figma plugin.
     manifest.json
-    main.js        Figma side: turns slides into snapshots, runs the checks, talks to the window
+    main.js        Figma side: turns slides into snapshots, runs the checks, applies a fix when asked, talks to the window
     ui.html        the plugin window
     code.js        GENERATED: checks + needed rules + main.js in one file. This is what Figma runs.
   test/          Tests that run without Figma.
@@ -97,6 +118,7 @@ npm run test:linter
 ```
 
 - Commit `linter/plugin/code.js` with your change, so the plugin can be installed without running anything.
+- A check may attach a fix to a finding with `withFix(...)` (see `checks/helpers.js`). The fix is plain data; `applyFix` in `plugin/main.js` is the only code that changes the file.
 - To add a check: add a file in `checks/`, list it in `checks/index.js`, add tests. A check has `run(slide, rules, colours)` and, if it needs the whole deck, `runDeck(slides, rules, colours)`.
 
 ## What the run on the real decks showed (2026-12-23)
@@ -141,4 +163,3 @@ The fixes made after the second page were checked with automatic tests only, not
 - Text overlap looks at where the letters really are, not at the text box, and ignores overlaps under 8 px.
 - Not checked yet: the order of slides in the deck (opening and closing sequence), kickers, raw colours versus colour variables, contrast ratios. These are in the playbook but were not on the version 1 list.
 - Frame-name prefixes are not checked: the naming is not established yet (decision of 2026-12-23).
-- No one-click fixes yet (milestone 4).

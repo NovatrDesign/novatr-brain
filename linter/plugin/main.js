@@ -2,7 +2,8 @@
 //   1. turns the slides into plain snapshots,
 //   2. hands them to the checks in /linter/checks,
 //   3. sends the findings to the window (ui.html).
-// It never changes the file. The checks and RULES are added above this code by linter/build.mjs.
+// It changes the file in one case only: when the person clicks "Fix" on a finding (see applyFix below).
+// The checks and RULES are added above this code by linter/build.mjs.
 
 figma.showUI(__html__, { width: 420, height: 600, themeColors: true });
 figma.skipInvisibleInstanceChildren = true;
@@ -32,7 +33,7 @@ async function findTemplate(slide) {
       var child = slide.children[i];
       var fullSize = Math.abs(child.width - SLIDE_W) < 1 && Math.abs(child.height - SLIDE_H) < 1;
       if (fullSize && (child.type === 'INSTANCE' || child.type === 'FRAME')) {
-        var offset = { x: box(child, origin).x, y: box(child, origin).y };
+        var offset = { x: box(child, origin).x, y: box(child, origin).y, nodeId: child.id };
         if (child.type === 'INSTANCE') { names.push(await mainComponentName(child)); offsets.push(offset); linked.push(true); }
         names.push(child.name); offsets.push(offset); linked.push(child.type === 'INSTANCE'); // a detached copy keeps its name
       }
@@ -133,7 +134,7 @@ async function snapshot(slide) {
   await walk(slide, null);
   var template = await findTemplate(slide);
   return { id: slide.id, name: slide.name, width: slide.width, height: slide.height, fills: fillColours(slide.fills),
-    template: template.code, templateName: template.name, templateOffset: template.offset, templateLinked: template.linked, nodes: nodes };
+    template: template.code, templateName: template.name, templateOffset: template.offset, templateNodeId: template.offset ? template.offset.nodeId : null, templateLinked: template.linked, nodes: nodes };
 }
 
 function isSlide(node) {
@@ -184,9 +185,54 @@ async function run(scope) {
   });
 }
 
+function toColour(hex) {
+  return { r: parseInt(hex.substr(1, 2), 16) / 255, g: parseInt(hex.substr(3, 2), 16) / 255, b: parseInt(hex.substr(5, 2), 16) / 255 };
+}
+
+// Applies one fix to one layer. This is the only place in the plugin that changes the file.
+// Each fix is its own undo step, so Cmd/Ctrl+Z takes it back.
+async function applyFix(fix) {
+  var node = await figma.getNodeByIdAsync(fix.nodeId);
+  if (!node || node.removed) throw new Error('That layer no longer exists. Run the check again.');
+  var set = fix.set, done = [];
+  if (set.stroke) {
+    if (!('strokes' in node)) throw new Error('This layer cannot have a border.');
+    node.strokes = [{ type: 'SOLID', color: toColour(set.stroke.hex) }];
+    node.strokeWeight = set.stroke.weight;
+    node.strokeAlign = set.stroke.align;
+    done.push('border');
+  }
+  if (set.cornerRadius !== undefined) {
+    if (!('cornerRadius' in node)) throw new Error('This layer cannot have rounded corners.');
+    node.cornerRadius = set.cornerRadius;
+    done.push('corner radius');
+  }
+  if (set.cornerSmoothing !== undefined && 'cornerSmoothing' in node) { node.cornerSmoothing = set.cornerSmoothing; done.push('corner smoothing'); }
+  if (set.opacity !== undefined) { node.opacity = set.opacity; done.push('opacity'); }
+  if (set.position) { node.x = set.position.x; node.y = set.position.y; done.push('position'); }
+  if (set.textColor) {
+    if (node.type !== 'TEXT') throw new Error('This layer is not text.');
+    var from = set.textColor.from.map(function (h) { return h.toUpperCase(); });
+    var segments = node.getStyledTextSegments(['fills']);
+    segments.forEach(function (seg) {
+      if (fillColours(seg.fills).some(function (h) { return from.indexOf(h) !== -1; })) {
+        node.setRangeFills(seg.start, seg.end, [{ type: 'SOLID', color: toColour(set.textColor.to) }]);
+      }
+    });
+    done.push('text colour');
+  }
+  if (!done.length) throw new Error('Nothing to change.');
+  figma.commitUndo();
+  return done;
+}
+
 figma.ui.onmessage = async function (msg) {
   try {
     if (msg.type === 'run') await run(msg.scope);
+    if (msg.type === 'fix') {
+      await applyFix(msg.fix);
+      await run(msg.scope); // check again, so the list shows what is left
+    }
     if (msg.type === 'focus') {
       var node = await figma.getNodeByIdAsync(msg.nodeId);
       if (node && node.type !== 'PAGE' && node.type !== 'DOCUMENT') {

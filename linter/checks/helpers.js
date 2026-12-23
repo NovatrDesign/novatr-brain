@@ -139,3 +139,14 @@ export function splitDecks(slides) {
   });
   return decks;
 }
+
+// ---- added in milestone 4 ----
+// A finding can carry a "fix": plain data that says what to change, never code. The checks only describe the fix;
+// whoever runs the checks applies it (the plugin in plugin/main.js, or the LUE in its own way).
+//   { label: "Set border", nodeId, set: { stroke: { hex, weight, align }, cornerRadius, cornerSmoothing, opacity,
+//                                         position: { x, y }, textColor: { from: ["#000000"], to: "#1D2939" } } }
+// Only add a fix when there is exactly one right answer and it cannot move or reflow anything else.
+export function withFix(found, label, nodeId, set) {
+  found.fix = { label: label, nodeId: nodeId, set: set };
+  return found;
+}

@@ -3,7 +3,7 @@
 //           Other sessions: Gray 400 pill, Gray 100 disc, whole card at 40% opacity.
 //   SD-093  T07 A: every card current. T07 B: one completed card, the rest "other". T07 C: one current card, the rest "other".
 //   SD-025  never mix two tracks' accents
-import { finding, nodesNamed, outermost, descendantsOf, sameHex, near } from './helpers.js';
+import { finding, nodesNamed, outermost, descendantsOf, sameHex, near, withFix } from './helpers.js';
 
 function fillOf(slide, card, name) {
   var layer = descendantsOf(slide, card).filter(function (n) { return n.name.toLowerCase() === name.toLowerCase() && n.fills && n.fills.length; })[0];
@@ -46,7 +46,8 @@ export var sessionCardsCheck = {
         out.push(finding('session-cards', ['SD-016'], 'error', slide, card, name + ' (' + label + '): the play disc is ' + disc.toUpperCase() + ', should be ' + wantDisc + '.'));
       }
       if (!near(opacity, wantOpacity, 0.01)) {
-        out.push(finding('session-cards', ['SD-016'], 'error', slide, card, name + ' (' + label + '): the card is at ' + Math.round(opacity * 100) + '% opacity, should be ' + Math.round(wantOpacity * 100) + '%.'));
+        out.push(withFix(finding('session-cards', ['SD-016'], 'error', slide, card, name + ' (' + label + '): the card is at ' + Math.round(opacity * 100) + '% opacity, should be ' + Math.round(wantOpacity * 100) + '%.'),
+          'Set opacity to ' + Math.round(wantOpacity * 100) + '%', card.id, { opacity: wantOpacity }));
       }
     });
 
