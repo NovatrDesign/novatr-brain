@@ -26,13 +26,16 @@ export var overlapCheck = {
       if (ink.x < -1 || ink.y < -1 || ink.x + ink.width > slide.width + 1 || ink.y + ink.height > slide.height + 1) {
         out.push(finding('overlap', ['SD-161'], 'warning', slide, t, 'Text "' + t.name + '" runs off the slide.'));
       }
+      var parents = ancestorsOf(t, map);
+      var components = parents.filter(function (a) { return a.type === 'INSTANCE' && (a.width < slide.width - 1 || a.height < slide.height - 1); });
       texts.slice(i + 1).forEach(function (other) {
         var o = overlapOf(ink, inkOf(other));
-        if (o.width > MIN && o.height > MIN) {
+        // Two texts inside the same small component (a chip, a pill) are that component's own design, not long copy.
+        var sameComponent = ancestorsOf(other, map).some(function (a) { return components.indexOf(a) !== -1; });
+        if (o.width > MIN && o.height > MIN && !sameComponent) {
           out.push(finding('overlap', ['SD-004', 'SD-161'], 'error', slide, t, 'Text "' + t.name + '" overlaps text "' + other.name + '". The copy is probably too long.'));
         }
       });
-      var parents = ancestorsOf(t, map);
       shapes.forEach(function (s) {
         if (parents.indexOf(s) !== -1) return;
         var box = visibleBox(s, map);

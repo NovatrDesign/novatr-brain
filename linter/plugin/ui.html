@@ -79,6 +79,8 @@
       });
     }
     html += '<details><summary>What was checked</summary>';
+    var copies = r.slides.filter(function (s) { return s.template && !s.linked; }).length;
+    if (copies) html += '<p>' + copies + ' of ' + r.slides.length + ' slides use a copy of a template that is no longer linked to the library. They were still checked, by the name of the copy (for example “Template · T08”).</p>';
     r.checks.forEach(function (c) {
       html += '<p><b>' + esc(c.title) + '</b> (' + esc(c.rules.join(', ')) + ')</p>';
       c.rules.forEach(function (id) { html += '<p>' + esc(id) + ': ' + esc(r.rules[id].statement) + '<br><span class="rule">Source: ' + esc(r.rules[id].source) + '</span></p>'; });

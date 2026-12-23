@@ -10,8 +10,9 @@ figma.skipInvisibleInstanceChildren = true;
 var SLIDE_W = 1920, SLIDE_H = 1080;
 
 function templateCode(name) {
-  var m = /^\s*(T\d{2}|K\d{2})\b/.exec(name || '');
-  return m ? m[1] : null;
+  // "T08 · Today's agenda" (library component) or "Template · T08" (how the deck builder names the copy inside a slide)
+  var m = /^\s*(?:Template\s*[·:\-]\s*)?(T\d{2}|K\d{2})\b/i.exec(name || '');
+  return m ? m[1].toUpperCase() : null;
 }
 
 async function mainComponentName(node) {
@@ -24,20 +25,22 @@ async function mainComponentName(node) {
 
 // Which template is this slide? Looks at the slide itself, then at a full-size template placed inside it, then at the slide's name.
 async function findTemplate(slide) {
-  var names = [await mainComponentName(slide)], offsets = [null];
+  var names = [await mainComponentName(slide)], offsets = [null], linked = [slide.type !== 'FRAME'];
   var origin = slide.absoluteBoundingBox || { x: slide.absoluteTransform[0][2], y: slide.absoluteTransform[1][2] };
   if ('children' in slide) {
     for (var i = 0; i < slide.children.length; i++) {
       var child = slide.children[i];
-      if (child.type === 'INSTANCE' && Math.abs(child.width - SLIDE_W) < 1 && Math.abs(child.height - SLIDE_H) < 1) {
-        names.push(await mainComponentName(child));
-        offsets.push({ x: box(child, origin).x, y: box(child, origin).y });
+      var fullSize = Math.abs(child.width - SLIDE_W) < 1 && Math.abs(child.height - SLIDE_H) < 1;
+      if (fullSize && (child.type === 'INSTANCE' || child.type === 'FRAME')) {
+        var offset = { x: box(child, origin).x, y: box(child, origin).y };
+        if (child.type === 'INSTANCE') { names.push(await mainComponentName(child)); offsets.push(offset); linked.push(true); }
+        names.push(child.name); offsets.push(offset); linked.push(child.type === 'INSTANCE'); // a detached copy keeps its name
       }
     }
   }
-  names.push(slide.name);
-  for (var j = 0; j < names.length; j++) { if (templateCode(names[j])) return { code: templateCode(names[j]), name: names[j], offset: offsets[j] || null }; }
-  return { code: null, name: null, offset: null };
+  names.push(slide.name); linked.push(slide.type !== 'FRAME');
+  for (var j = 0; j < names.length; j++) { if (templateCode(names[j])) return { code: templateCode(names[j]), name: names[j], offset: offsets[j] || null, linked: !!linked[j] }; }
+  return { code: null, name: null, offset: null, linked: false };
 }
 
 function box(node, origin) {
@@ -130,7 +133,7 @@ async function snapshot(slide) {
   await walk(slide, null);
   var template = await findTemplate(slide);
   return { id: slide.id, name: slide.name, width: slide.width, height: slide.height, fills: fillColours(slide.fills),
-    template: template.code, templateName: template.name, templateOffset: template.offset, nodes: nodes };
+    template: template.code, templateName: template.name, templateOffset: template.offset, templateLinked: template.linked, nodes: nodes };
 }
 
 function isSlide(node) {
@@ -171,7 +174,7 @@ async function run(scope) {
     type: 'result',
     scope: scope,
     page: figma.currentPage.name,
-    slides: snapshots.map(function (s) { return { id: s.id, name: s.name, template: s.template }; }),
+    slides: snapshots.map(function (s) { return { id: s.id, name: s.name, template: s.template, linked: s.templateLinked }; }),
     skipped: found.skipped,
     findings: findings,
     checks: CHECKS.map(function (c) { return { id: c.id, title: c.title, rules: c.rules }; }),

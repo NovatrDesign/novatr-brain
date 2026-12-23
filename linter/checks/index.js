@@ -1,6 +1,6 @@
 // The list of checks, and one function that runs them all.
 // To add a check: write a file in this folder, import it here and add it to CHECKS.
-import { finding } from './helpers.js';
+import { finding, splitDecks } from './helpers.js';
 import { templateCheck } from './template.js';
 import { fontsCheck } from './fonts.js';
 import { textCheck } from './text.js';
@@ -41,10 +41,11 @@ export function runChecks(slides, rules, colours) {
   slides.forEach(function (slide) {
     CHECKS.forEach(function (check) { safely(check, slide, function () { return check.run(slide, rules, colours); }); });
   });
-  if (slides.length) {
+  // Checks that compare slides with each other run once per deck (a page can hold several decks).
+  splitDecks(slides).forEach(function (deck) {
     CHECKS.forEach(function (check) {
-      if (check.runDeck) safely(check, slides[0], function () { return check.runDeck(slides, rules, colours); });
+      if (check.runDeck) safely(check, deck[0], function () { return check.runDeck(deck, rules, colours); });
     });
-  }
+  });
   return findings;
 }

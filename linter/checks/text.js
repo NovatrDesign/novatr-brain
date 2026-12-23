@@ -6,8 +6,6 @@
 //   SD-161  hand notes still set in Figtree instead of Catways
 import { finding, sameHex, lightness, inside, inkOf, hasText } from './helpers.js';
 
-var MAX_STYLE_FINDINGS = 5;
-
 // The colour directly behind a piece of text: the topmost filled layer under it, else the slide's own fill.
 function backgroundBehind(slide, text) {
   var ink = inkOf(text), found = null;
@@ -74,12 +72,12 @@ export var textCheck = {
       }
     });
 
-    styleProblems.slice(0, MAX_STYLE_FINDINGS).forEach(function (p) {
-      out.push(finding('text', ['SD-034'], 'warning', slide, p.node,
-        'Text "' + p.node.name + '" ' + (p.style ? 'uses the text style "' + p.style + '"' : 'has no text style') + '. Slide text should use a "Slide/…" style.'));
-    });
-    if (styleProblems.length > MAX_STYLE_FINDINGS) {
-      out.push(finding('text', ['SD-034'], 'warning', slide, null, (styleProblems.length - MAX_STYLE_FINDINGS) + ' more text layers on this slide have no "Slide/…" text style.'));
+    // One note per slide. On the real decks most text has no text style, so listing every layer buried the real problems.
+    if (styleProblems.length) {
+      var first = styleProblems[0];
+      out.push(finding('text', ['SD-034'], 'info', slide, first.node,
+        styleProblems.length + ' text layer' + (styleProblems.length === 1 ? '' : 's') + ' on this slide ' + (styleProblems.length === 1 ? 'has' : 'have') +
+        ' no "Slide/…" text style (first one: "' + first.node.name + '").'));
     }
     return out;
   }

@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { runChecks } from '../checks/index.js';
 import { loadForChecks } from '../rules-for-checks.mjs';
-import { C, node, text, agenda, progress, statement, sessionIntro, moduleSessions, houseRules, screenshotSlide, find } from './fixtures.mjs';
+import { C, node, text, slide, agenda, progress, statement, sessionIntro, moduleSessions, houseRules, screenshotSlide, find } from './fixtures.mjs';
 
 const { rules: RULES, colours: COLOURS } = loadForChecks();
 
@@ -60,6 +60,19 @@ expect('statement not vertically centred', change(statement('T11'), (s) => { fin
 expect('session intro image holder 861 × 980 at x 1009', change(sessionIntro(), (s) => Object.assign(find(s, 'Image Placeholder'), { x: 1009, width: 861 })), [{ rule: 'SD-009', says: '861 × 980' }]);
 expect('session intro with an empty placeholder', change(sessionIntro(), (s) => s.nodes.pop()), [{ rule: 'SD-161', level: 'warning', says: 'still empty' }], true);
 
+const summary = () => change(statement(), (s) => { find(s, 'Statement').characters = 'Let\u2019s summarise what we learned'; });
+console.log('What the real ETABS and STAAD.Pro decks do (must not raise alarms)');
+expect('statement box only as tall as its text, sitting in the middle', change(statement('T11'), (s) => Object.assign(find(s, 'Statement'), { y: 419, height: 252, alignV: 'TOP' })), []);
+expect('…but not when that box sits too high', change(statement('T11'), (s) => Object.assign(find(s, 'Statement'), { y: 200, height: 252, alignV: 'TOP' })), [{ rule: 'SD-008', says: 'its middle is at y 326' }], true);
+expect('topic boxes 94 tall on the same middle line (agenda and progress)', [agenda(4), progress(4)].map((d) => change(d, (s) => rows(s).forEach((r) => { r.y += 3.5; r.height = 94; }))), []);
+expect('a slide numbered T40 or T39 that is another layout is left alone', [slide('Template · T40', 'T40', [text('Title', 100, 100, 600, 60)]), slide('Template · T39', 'T39', [text('Title', 100, 100, 600, 60)]), slide('Template · T35', 'T35', [text('Title', 100, 100, 600, 60)])], []);
+expect('two labels stacked inside one small library component', change(statement(), (s) => { const chip = node('Timer Chip', 'INSTANCE', 843, 50, 254, 80); s.nodes.push(chip, { ...text('Label', 900, 70, 150, 40), parentId: chip.id }, { ...text('Label', 900, 70, 150, 40), parentId: chip.id }); }), []);
+
+expect('every topic box 2.5 px lower, arrows moved with them (older copy of the template)', change(agenda(5), (s) => s.nodes.forEach((n) => { if (n.name === 'Session Topics' || /^Bracket/.test(n.name)) n.y += 2.5; })), []);
+expect('…but one box out of line is still caught', change(agenda(5), (s) => { rows(s)[1].y += 2.5; }), [{ rule: 'SD-011', says: 'Topic box 2' }]);
+expect('two decks on one page: the first deck\'s closing summary is not "between topics"', [agenda(5), progress(5), summary(), agenda(5), progress(5), progress(5)].map((s, i) => Object.assign(s, { name: (i < 3 ? 'BIMC_M02_LV01_0' : 'ACP_M02_LV01_0') + i })), []);
+expect('two decks on one page: topic counts are compared inside each deck', [agenda(4), progress(4), agenda(5), progress(5)].map((s, i) => Object.assign(s, { name: (i < 2 ? 'BIMC_M02_LV01_0' : 'ACP_M02_LV01_0') + i })), []);
+
 console.log('Fonts, text colours, sizes and styles');
 expect('Inter on an agenda title', change(agenda(5), (s) => { find(s, 'Title').fonts = ['Inter']; }), [{ rule: 'SD-030', says: 'Inter' }], true);
 expect('Figtree mixed with Poppins in one text box', change(statement(), (s) => { find(s, 'Statement').fonts = ['Figtree', 'Poppins']; }), [{ rule: 'SD-030', says: 'Poppins' }], true);
@@ -69,9 +82,7 @@ expect('white text on a light slide', change(statement('T12'), (s) => { find(s, 
 expect('white text on an accent 100 topic box', change(agenda(5), (s) => { find(s, 'Session Topics', 1).textColors = [C.white]; }), [{ rule: 'SD-177', says: C.purple100 }], true);
 expect('12 px text is an error, 15 px a warning', change(sessionIntro(), (s) => { find(s, 'Learning objective').fontSizes = [12]; find(s, 'Session name').fontSizes = [15]; }),
   [{ rule: 'SD-038', says: '12 px' }, { rule: 'SD-038', level: 'warning', says: '15 px' }], true);
-expect('text with no text style', change(agenda(5), (s) => { find(s, 'Title').textStyles = ['']; }), [{ rule: 'SD-034', level: 'warning', says: 'has no text style' }], true);
-expect('a slide full of unstyled text is reported as a short list', change(agenda(5), (s) => s.nodes.filter((n) => n.type === 'TEXT').forEach((t) => { t.textStyles = ['Body/Large']; })),
-  [{ rule: 'SD-034', level: 'warning', says: 'more text layers' }]);
+expect('text without a text style is only a note, once per slide', change(agenda(5), (s) => s.nodes.filter((n) => n.type === 'TEXT').forEach((t) => { t.textStyles = ['']; })), []);
 
 console.log('Text overlap');
 expect('title so long it runs into the session card text', change(agenda(5), (s) => { find(s, 'Title').height = 520; }), [{ rule: 'SD-004', says: 'overlaps text "Session name"' }]);
@@ -102,7 +113,6 @@ console.log('Banned slides and lines');
 expect('"Keep your mobile handy" with curly quotes and odd spacing', change(houseRules(), (s) => { find(s, 'Caption 3').characters = 'Keep  your mobile\nhandy'; }), [{ rule: 'SD-018', says: 'Keep your mobile handy' }], true);
 expect('four house rules', change(houseRules(), (s) => s.nodes.push(node('Rule disc 4', 'FRAME', 1600, 284, 232, 232))), [{ rule: 'SD-018', says: 'has 4 rules' }], true);
 expect('"Put all your questions in the chat box"', change(statement(), (s) => { find(s, 'Statement').characters = 'Put all your questions in the chat box!'; }), [{ rule: 'SD-021' }], true);
-const summary = () => change(statement(), (s) => { find(s, 'Statement').characters = 'Let\u2019s summarise what we learned'; });
 expect('summary slide between topics', [agenda(5), progress(5), summary(), progress(5)], [{ rule: 'SD-002', says: 'between topics' }], true);
 expect('summary slide after the last topic is fine', [agenda(5), progress(5), progress(5), summary()], []);
 expect('summary slide in a selection with no progress slides is handed to a person', [summary()], [{ rule: 'SD-002', level: 'warning' }], true);
@@ -140,16 +150,23 @@ vm.runInNewContext(readFileSync(new URL('../plugin/code.js', import.meta.url), '
 await figma.ui.onmessage({ type: 'run', scope: 'page' });
 const result = messages.find((m) => m.type === 'result');
 const err = messages.find((m) => m.type === 'error');
+const copySlide = mk('FRAME', 'ACP_M01_LV01_13', 0, 5000, 1920, 1080, { fills: [solid('#FFFFFF')], children: [
+  mk('FRAME', 'Template · T11', 0, 5000, 1920, 1080, { fills: [solid('#1D2939')], children: [textNode('Statement', 260, 5419, 1400, 252, 'Figtree', '#FFFFFF', 'S:1')] })] });
+figma.currentPage.selection = [copySlide];
+messages.length = 0;
+await figma.ui.onmessage({ type: 'run', scope: 'selection' });
+const copyResult = messages.find((m) => m.type === 'result');
 const check = (label, ok, detail) => { if (ok) { passed++; console.log('  ok    ' + label); } else { failed++; console.log('  FAIL  ' + label + (detail ? '\n        ' + detail : '')); } };
 check('runs without an error', !err && !!result, err && err.message);
 if (result) {
   check('finds the 2 slides inside a section and skips the small frame', result.slides.length === 2 && result.skipped === 1, JSON.stringify([result.slides.length, result.skipped]));
   check('puts the slides in deck order (left to right), not layer order', result.slides[0].id === goodSlide.id, JSON.stringify(result.slides));
   check('recognises the template from the component name', result.slides.every((s) => s.template === 'T12'), JSON.stringify(result.slides));
+  check('recognises a copy named "Template · T11" that is no longer linked to the library', copyResult && copyResult.slides[0].template === 'T11' && copyResult.slides[0].linked === false, JSON.stringify(copyResult && copyResult.slides));
   const of = (s) => result.findings.filter((f) => f.slideId === s.id && f.level !== 'info');
   const has = (s, rule) => of(s).some((f) => f.rules.includes(rule));
   check('good slide: nothing reported (positions measured from the slide, not the canvas)', of(goodSlide).length === 0, JSON.stringify(of(goodSlide)));
-  check('bad slide: font, black text, missing style, statement box and image border all reported', ['SD-030', 'SD-027', 'SD-034', 'SD-008', 'SD-019', 'SD-048'].every((r) => has(badSlide, r)), JSON.stringify(of(badSlide).map((f) => f.rules + ' ' + f.message)));
+  check('bad slide: font, black text, statement box and image border all reported', ['SD-030', 'SD-027', 'SD-008', 'SD-019', 'SD-048'].every((r) => has(badSlide, r)), JSON.stringify(of(badSlide).map((f) => f.rules + ' ' + f.message)));
   check('lists the rules a person still has to check', result.byHand.length === 5 && result.byHand.every((id) => result.rules[id] && result.rules[id].statement), JSON.stringify(result.byHand));
 }
 

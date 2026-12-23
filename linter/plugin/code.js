@@ -118,6 +118,33 @@ function hasText(node) {
   return node.type === 'TEXT' && (node.characters === undefined || String(node.characters).trim() !== '');
 }
 
+// ---- added in milestone 3 ----
+// Older copies of the agenda templates have every topic box a few pixels lower than the playbook.
+// If all boxes are off by the same small amount, the layout is intact: return that amount, else 0.
+var SHIFT_TOL = 4;
+function commonShift(middles, wantedMiddles) {
+  if (!middles.length || middles.length !== wantedMiddles.length) return 0;
+  var first = middles[0] - wantedMiddles[0];
+  if (Math.abs(first) > SHIFT_TOL) return 0;
+  for (var i = 1; i < middles.length; i++) { if (Math.abs((middles[i] - wantedMiddles[i]) - first) > 1) return 0; }
+  return first;
+}
+
+// One Figma page can hold several decks (for example the ACP and BIMC versions of a session).
+// A new deck starts at a waiting slide (T01) or when the frame name changes its stem (BIMC_M02_LV01_07 → ACP_M02_LV01_01).
+function splitDecks(slides) {
+  var decks = [], current = null, stem = null;
+  slides.forEach(function (slide) {
+    var m = /^(.*\D)\d+\s*$/.exec(slide.name || '');
+    var thisStem = m ? m[1] : null;
+    var stemChanged = thisStem !== null && stem !== null && thisStem !== stem;
+    if (!current || (slide.template === 'T01' && current.length) || stemChanged) { current = []; decks.push(current); }
+    current.push(slide);
+    if (thisStem !== null) stem = thisStem;
+  });
+  return decks;
+}
+
 // ---- checks/agenda-arrows.js
 // Check: the arrow rule on the agenda (T08) and on "What we learned in the last session" (T40).
 //   SD-181  5 topics is the standard; 4 and 3 are allowed for older sessions
@@ -127,6 +154,7 @@ function hasText(node) {
 
 
 var ROW_TOL = 1;     // topic box position
+var ROW_HEIGHT = 101; // height of a topic box in the template (SD-011)
 var LINE_TOL = 1;    // arrow height / y
 var END_TOL = 2;     // arrow start and end x
 
@@ -142,6 +170,8 @@ var agendaArrowsCheck = {
     var arrows = slide.nodes.filter(function (n) { return isArrowShape(n) && /^bracket/i.test(n.name); });
     var isAgenda = slide.template === 'T08' || slide.template === 'T40' || (!slide.template && rows.length >= 2 && arrows.length >= 1);
     if (!isAgenda) return [];
+    // Some decks number their templates differently from the playbook, so "T40" there is another layout.
+    if (slide.template === 'T40' && !rows.length && !arrows.length) return [];
 
     var v = rules[ruleId].values;
     var count = rules['SD-181'].values;
@@ -159,11 +189,15 @@ var agendaArrowsCheck = {
     }
 
     // 1. Topic boxes at the right heights.
+    // Compared by the middle of the box: the real decks use slightly shorter boxes that sit on the same middle line.
     var wantY = v.row_y_by_topic_count[String(n)];
+    // If every box is off by the same few pixels, measure everything from there (see commonShift in helpers.js).
+    var shift = commonShift(rows.map(function (r) { return r.y + r.height / 2; }), wantY.map(function (y) { return y + ROW_HEIGHT / 2; }));
     rows.forEach(function (row, i) {
-      if (!near(row.y, wantY[i], ROW_TOL)) {
+      var wantMiddle = wantY[i] + ROW_HEIGHT / 2 + shift;
+      if (!near(row.y + row.height / 2, wantMiddle, ROW_TOL)) {
         out.push(finding('agenda-arrows', [ruleId], 'error', slide, row,
-          'Topic box ' + (i + 1) + ' is at y ' + px(row.y) + ', should be at y ' + wantY[i] + ' for a ' + n + '-topic slide.'));
+          'Topic box ' + (i + 1) + ' is at y ' + px(row.y) + ', should be at y ' + px(wantMiddle - row.height / 2) + ' for a ' + n + '-topic slide.'));
       }
     });
 
@@ -176,7 +210,7 @@ var agendaArrowsCheck = {
       out.push(finding('agenda-arrows', [ruleId], 'error', slide, null, 'Found ' + arrows.length + ' arrows for ' + n + ' topics. Each topic gets exactly one arrow.'));
     }
     var straight = arrows.filter(function (a) { return a.height <= LINE_TOL; });
-    var line = v.straight_arrow;
+    var line = { x_from: v.straight_arrow.x_from, x_to: v.straight_arrow.x_to, y: v.straight_arrow.y + shift };
     var wantRow = v.straight_arrow_row_by_topic_count[String(n)];
     if (straight.length !== 1) {
       out.push(finding('agenda-arrows', [ruleId], 'error', slide, straight[1] || null,
@@ -284,14 +318,15 @@ var bannedCheck = {
 //   SD-009  session introduction (T39): hero image 860 x 980 at (1010, 50)
 
 
-var TOL = 0.5;
+var SIZE_TOL = 0.5;
+var CENTRE_TOL = 12; // a hugging statement box may sit this far from the exact middle
 
 function boxProblems(node, want) {
   var bad = [];
-  if (!near(node.width, want.width, TOL) || !near(node.height, want.height, TOL)) {
+  if (!near(node.width, want.width, SIZE_TOL) || !near(node.height, want.height, SIZE_TOL)) {
     bad.push('size is ' + px(node.width) + ' × ' + px(node.height) + ', should be ' + want.width + ' × ' + want.height);
   }
-  if (!near(node.x, want.x, TOL) || !near(node.y, want.y, TOL)) {
+  if (!near(node.x, want.x, SIZE_TOL) || !near(node.y, want.y, SIZE_TOL)) {
     bad.push('position is x ' + px(node.x) + ', y ' + px(node.y) + ', should be x ' + want.x + ', y ' + want.y);
   }
   return bad;
@@ -316,13 +351,24 @@ var fixedSizesCheck = {
       } else {
         var want = { x: statement.text_box.x, y: statement.text_box.y, width: statement.text_box.width_px, height: statement.text_box.height_px };
         var bad = boxProblems(box, want);
-        if (box.alignH && box.alignH !== 'CENTER') bad.push('text is not centred left-to-right');
         if (box.alignV && box.alignV !== 'CENTER') bad.push('text is not centred top-to-bottom (middle)');
+        // The real decks use a text box that is only as tall as its text and sits in the middle of the slide.
+        // That looks the same as the 980-tall, middle-aligned box of the template, so it passes.
+        var middleOfSlide = slide.height / 2, middleOfBox = box.y + box.height / 2;
+        var hugging = near(box.x, want.x, SIZE_TOL) && near(box.width, want.width, SIZE_TOL) && box.height < want.height;
+        if (hugging) {
+          bad = near(middleOfBox, middleOfSlide, CENTRE_TOL) ? [] :
+            ['its middle is at y ' + px(middleOfBox) + ', should be at y ' + middleOfSlide + ' (the middle of the slide)'];
+        }
+        if (box.alignH && box.alignH !== 'CENTER') bad.push('text is not centred left-to-right');
         if (bad.length) out.push(finding('fixed-sizes', ['SD-008'], 'error', slide, box, 'Statement text box: ' + bad.join('; ') + '.'));
       }
     }
     var intro = rules['SD-009'].values;
-    if (slide.template === intro.template) {
+    // Some decks number their templates differently from the playbook, so "T39" there is another layout.
+    // Only treat the slide as a session introduction when it has that layout's parts.
+    var looksLikeIntro = nodesNamed(slide, 'Session Card').length > 0 || nodesNamed(slide, 'Image Placeholder').length > 0;
+    if (slide.template === intro.template && looksLikeIntro) {
       var image = nodesNamed(slide, 'Image Placeholder')[0] ||
         biggest(slide.nodes.filter(function (n) { return n.hasImageFill && n.x >= slide.width / 2 - 1; }));
       if (!image) {
@@ -452,13 +498,16 @@ var overlapCheck = {
       if (ink.x < -1 || ink.y < -1 || ink.x + ink.width > slide.width + 1 || ink.y + ink.height > slide.height + 1) {
         out.push(finding('overlap', ['SD-161'], 'warning', slide, t, 'Text "' + t.name + '" runs off the slide.'));
       }
+      var parents = ancestorsOf(t, map);
+      var components = parents.filter(function (a) { return a.type === 'INSTANCE' && (a.width < slide.width - 1 || a.height < slide.height - 1); });
       texts.slice(i + 1).forEach(function (other) {
         var o = overlapOf(ink, inkOf(other));
-        if (o.width > MIN && o.height > MIN) {
+        // Two texts inside the same small component (a chip, a pill) are that component's own design, not long copy.
+        var sameComponent = ancestorsOf(other, map).some(function (a) { return components.indexOf(a) !== -1; });
+        if (o.width > MIN && o.height > MIN && !sameComponent) {
           out.push(finding('overlap', ['SD-004', 'SD-161'], 'error', slide, t, 'Text "' + t.name + '" overlaps text "' + other.name + '". The copy is probably too long.'));
         }
       });
-      var parents = ancestorsOf(t, map);
       shapes.forEach(function (s) {
         if (parents.indexOf(s) !== -1) return;
         var box = visibleBox(s, map);
@@ -577,8 +626,6 @@ var templateCheck = {
 //   SD-161  hand notes still set in Figtree instead of Catways
 
 
-var MAX_STYLE_FINDINGS = 5;
-
 // The colour directly behind a piece of text: the topmost filled layer under it, else the slide's own fill.
 function backgroundBehind(slide, text) {
   var ink = inkOf(text), found = null;
@@ -645,12 +692,12 @@ var textCheck = {
       }
     });
 
-    styleProblems.slice(0, MAX_STYLE_FINDINGS).forEach(function (p) {
-      out.push(finding('text', ['SD-034'], 'warning', slide, p.node,
-        'Text "' + p.node.name + '" ' + (p.style ? 'uses the text style "' + p.style + '"' : 'has no text style') + '. Slide text should use a "Slide/…" style.'));
-    });
-    if (styleProblems.length > MAX_STYLE_FINDINGS) {
-      out.push(finding('text', ['SD-034'], 'warning', slide, null, (styleProblems.length - MAX_STYLE_FINDINGS) + ' more text layers on this slide have no "Slide/…" text style.'));
+    // One note per slide. On the real decks most text has no text style, so listing every layer buried the real problems.
+    if (styleProblems.length) {
+      var first = styleProblems[0];
+      out.push(finding('text', ['SD-034'], 'info', slide, first.node,
+        styleProblems.length + ' text layer' + (styleProblems.length === 1 ? '' : 's') + ' on this slide ' + (styleProblems.length === 1 ? 'has' : 'have') +
+        ' no "Slide/…" text style (first one: "' + first.node.name + '").'));
     }
     return out;
   }
@@ -664,7 +711,8 @@ var textCheck = {
 // The heights on T08 and T40 themselves are checked by the agenda-arrows check.
 
 
-var TOL = 1;
+var TOPIC_TOL = 1;
+var TOPIC_ROW_HEIGHT = 101; // height of a topic box in the template (SD-011)
 
 function rowsOf(slide) {
   return outermost(slide, nodesNamed(slide, 'Session Topics')).sort(function (a, b) { return a.y - b.y; });
@@ -680,6 +728,8 @@ var topicPositionsCheck = {
     var agenda = slide.template === 'T08' || slide.template === 'T40';
     if (!progress && !agenda) return out;
     var rows = rowsOf(slide);
+    // Some decks number their templates differently from the playbook, so "T35" or "T40" there is another layout.
+    if (!rows.length && (slide.template === 'T35' || slide.template === 'T40')) return out;
     if (!rows.length) {
       out.push(finding('topic-positions', ['SD-017'], 'warning', slide, null, 'No topic boxes found (layers named "Session Topics"). Check their positions by hand.'));
       return out;
@@ -687,7 +737,7 @@ var topicPositionsCheck = {
     var wantX = progress ? v.x_on_T09_T35 : v.x_on_T08;
     var xRule = slide.template === 'T40' ? 'SD-182' : 'SD-017';
     rows.forEach(function (row, i) {
-      if (!near(row.x, wantX, TOL)) {
+      if (!near(row.x, wantX, TOPIC_TOL)) {
         out.push(finding('topic-positions', [xRule], 'error', slide, row, 'Topic box ' + (i + 1) + ' starts at x ' + px(row.x) + ', should start at x ' + wantX + ' on ' + slide.template + '.'));
       }
     });
@@ -696,9 +746,11 @@ var topicPositionsCheck = {
       if (!wantY) {
         out.push(finding('topic-positions', ['SD-017'], 'error', slide, null, 'Found ' + rows.length + ' topic boxes. The slide must have 5, 4 or 3, the same as the agenda.'));
       } else {
+        var shift = commonShift(rows.map(function (r) { return r.y + r.height / 2; }), wantY.map(function (y) { return y + TOPIC_ROW_HEIGHT / 2; }));
         rows.forEach(function (row, i) {
-          if (!near(row.y, wantY[i], TOL)) {
-            out.push(finding('topic-positions', ['SD-017'], 'error', slide, row, 'Topic box ' + (i + 1) + ' is at y ' + px(row.y) + ', should be at y ' + wantY[i] + ' to line up with the agenda.'));
+          var wantMiddle = wantY[i] + TOPIC_ROW_HEIGHT / 2 + shift; // compared by the middle of the box, as in the agenda check
+          if (!near(row.y + row.height / 2, wantMiddle, TOPIC_TOL)) {
+            out.push(finding('topic-positions', ['SD-017'], 'error', slide, row, 'Topic box ' + (i + 1) + ' is at y ' + px(row.y) + ', should be at y ' + px(wantMiddle - row.height / 2) + ' to line up with the agenda.'));
           }
         });
       }
@@ -766,11 +818,12 @@ function runChecks(slides, rules, colours) {
   slides.forEach(function (slide) {
     CHECKS.forEach(function (check) { safely(check, slide, function () { return check.run(slide, rules, colours); }); });
   });
-  if (slides.length) {
+  // Checks that compare slides with each other run once per deck (a page can hold several decks).
+  splitDecks(slides).forEach(function (deck) {
     CHECKS.forEach(function (check) {
-      if (check.runDeck) safely(check, slides[0], function () { return check.runDeck(slides, rules, colours); });
+      if (check.runDeck) safely(check, deck[0], function () { return check.runDeck(deck, rules, colours); });
     });
-  }
+  });
   return findings;
 }
 
@@ -1443,8 +1496,9 @@ figma.skipInvisibleInstanceChildren = true;
 var SLIDE_W = 1920, SLIDE_H = 1080;
 
 function templateCode(name) {
-  var m = /^\s*(T\d{2}|K\d{2})\b/.exec(name || '');
-  return m ? m[1] : null;
+  // "T08 · Today's agenda" (library component) or "Template · T08" (how the deck builder names the copy inside a slide)
+  var m = /^\s*(?:Template\s*[·:\-]\s*)?(T\d{2}|K\d{2})\b/i.exec(name || '');
+  return m ? m[1].toUpperCase() : null;
 }
 
 async function mainComponentName(node) {
@@ -1457,20 +1511,22 @@ async function mainComponentName(node) {
 
 // Which template is this slide? Looks at the slide itself, then at a full-size template placed inside it, then at the slide's name.
 async function findTemplate(slide) {
-  var names = [await mainComponentName(slide)], offsets = [null];
+  var names = [await mainComponentName(slide)], offsets = [null], linked = [slide.type !== 'FRAME'];
   var origin = slide.absoluteBoundingBox || { x: slide.absoluteTransform[0][2], y: slide.absoluteTransform[1][2] };
   if ('children' in slide) {
     for (var i = 0; i < slide.children.length; i++) {
       var child = slide.children[i];
-      if (child.type === 'INSTANCE' && Math.abs(child.width - SLIDE_W) < 1 && Math.abs(child.height - SLIDE_H) < 1) {
-        names.push(await mainComponentName(child));
-        offsets.push({ x: box(child, origin).x, y: box(child, origin).y });
+      var fullSize = Math.abs(child.width - SLIDE_W) < 1 && Math.abs(child.height - SLIDE_H) < 1;
+      if (fullSize && (child.type === 'INSTANCE' || child.type === 'FRAME')) {
+        var offset = { x: box(child, origin).x, y: box(child, origin).y };
+        if (child.type === 'INSTANCE') { names.push(await mainComponentName(child)); offsets.push(offset); linked.push(true); }
+        names.push(child.name); offsets.push(offset); linked.push(child.type === 'INSTANCE'); // a detached copy keeps its name
       }
     }
   }
-  names.push(slide.name);
-  for (var j = 0; j < names.length; j++) { if (templateCode(names[j])) return { code: templateCode(names[j]), name: names[j], offset: offsets[j] || null }; }
-  return { code: null, name: null, offset: null };
+  names.push(slide.name); linked.push(slide.type !== 'FRAME');
+  for (var j = 0; j < names.length; j++) { if (templateCode(names[j])) return { code: templateCode(names[j]), name: names[j], offset: offsets[j] || null, linked: !!linked[j] }; }
+  return { code: null, name: null, offset: null, linked: false };
 }
 
 function box(node, origin) {
@@ -1563,7 +1619,7 @@ async function snapshot(slide) {
   await walk(slide, null);
   var template = await findTemplate(slide);
   return { id: slide.id, name: slide.name, width: slide.width, height: slide.height, fills: fillColours(slide.fills),
-    template: template.code, templateName: template.name, templateOffset: template.offset, nodes: nodes };
+    template: template.code, templateName: template.name, templateOffset: template.offset, templateLinked: template.linked, nodes: nodes };
 }
 
 function isSlide(node) {
@@ -1604,7 +1660,7 @@ async function run(scope) {
     type: 'result',
     scope: scope,
     page: figma.currentPage.name,
-    slides: snapshots.map(function (s) { return { id: s.id, name: s.name, template: s.template }; }),
+    slides: snapshots.map(function (s) { return { id: s.id, name: s.name, template: s.template, linked: s.templateLinked }; }),
     skipped: found.skipped,
     findings: findings,
     checks: CHECKS.map(function (c) { return { id: c.id, title: c.title, rules: c.rules }; }),

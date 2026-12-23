@@ -2,7 +2,7 @@
 
 A Figma plugin that checks a session deck against the Novatr Brain rules and lists what is wrong, slide by slide. It only reads the file. It never changes anything.
 
-**Status: Part B milestone 2.** All version 1 checks are in. Tested with 74 automatic tests outside Figma; **not yet run inside Figma on a real deck** (milestone 3 runs it on the ETABS and STAAD.Pro decks and removes false alarms).
+**Status: Part B milestone 3.** All version 1 checks are in and have been run on two pages of the real ETABS and STAAD.Pro file (260 slides). The false alarms found there are fixed. 83 automatic tests pass. The plugin window itself has still not been opened inside Figma by a person.
 
 ## What it checks
 
@@ -99,9 +99,40 @@ npm run test:linter
 - Commit `linter/plugin/code.js` with your change, so the plugin can be installed without running anything.
 - To add a check: add a file in `checks/`, list it in `checks/index.js`, add tests. A check has `run(slide, rules, colours)` and, if it needs the whole deck, `runDeck(slides, rules, colours)`.
 
+## What the run on the real decks showed (2026-12-23)
+
+Run read-only on "M01_LV01 · ETABS" (58 slides) and "M02_LV01 · STAAD Pro" (202 slides, two decks on one page) in the file "Structural Analysis with ETABS & STAAD.Pro".
+
+False alarms found and fixed:
+
+| What the plugin got wrong | Why | Fix |
+| --- | --- | --- |
+| Almost every slide showed "template not recognised" | Slides hold a copy named "Template · T08" that is no longer linked to the library | The copy's name is now read. The window says how many slides use unlinked copies. |
+| Every statement slide failed | The real text box is only as tall as its text and sits in the middle; it looks the same as the template | A hugging box whose middle is within 12 px of the slide's middle passes |
+| Every agenda and progress slide failed by 2.5 to 3.5 px | Topic boxes are 94 px tall on the same middle line, or the whole column sits a few px lower | Boxes are compared by their middle; a shift of up to 4 px is fine if all boxes move together |
+| 130 "no text style" warnings buried everything else | Most text in these decks has no text style | Now one note per slide, not a warning per layer |
+| Slides numbered T39, T40, T35 were checked as the wrong layout | These decks number some templates differently from the playbook | Those checks now run only when the slide has that layout's parts |
+| Two labels inside a timer chip "overlap" | They are the chip's own design | Text inside the same small library component is not compared |
+| A deck's closing summary counted as "between topics" | The page holds two decks | Checks that compare slides now run per deck (a new deck starts at T01 or when the frame name changes) |
+
+Also fixed: in the built plugin two checks shared a setting name, so one used the other's tolerance. The build now refuses duplicate names.
+
+What it still reports on those pages, and looks real:
+
+- "Keep your mobile handy", four house rules, and "Put all your questions in the chat box" (2 slides each).
+- An agenda with 7 topics, and its 7 progress slides.
+- A "Let's summarise what we learned" slide between topics (5 slides).
+- Session cards with a Gray 500 pill instead of Gray 400.
+- One older agenda copy where every topic has its own arrow from the session card (the old design).
+- Pictures with no border (about 65) and pictures with corner radius 32 where the rule says 24 or 16 (about 75). These two are the bulk of the findings. See the open question in `playbooks/session-decks/README.md`.
+- Statement text boxes that are narrower than 1400 and sit about 55 px below the middle (18 slides, older template copies).
+
+The fixes made after the second page were checked with automatic tests only, not by a third run in Figma.
+
 ## Known limits
 
-- Not yet tried inside Figma on a real deck. Real decks may name layers differently from the templates; expect some false alarms until milestone 3.
+- The checks have run on real slides, but the plugin window has not been opened in Figma by a person yet.
+- Template numbers: the real decks use some numbers differently from the playbook (their T40 is a slide with a large image, their T42 is the last session pointer). Until the numbering is confirmed, checks tied to T35, T39 and T40 only run when the slide has the matching layout.
 - The checks find things by layer name, as in the Figma templates: "Session Topics", "Bracket…", "Session Card", "Label Pill", "Play Disc", "Statement", "Image Placeholder", "Rule disc…". Where a layer was renamed, the plugin says "check by hand" rather than guessing.
 - Slide order is read from the canvas: top row first, left to right. This matters only for the "summary between topics" check.
 - Image borders: round pictures (mentor photos), edge-to-edge pictures and pictures inside a rounded, clipping card are skipped. The plugin cannot tell a photo from a screenshot, so every other picture is held to the screenshot rule (SD-019).

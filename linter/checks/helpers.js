@@ -112,3 +112,30 @@ export function inkOf(node) {
 export function hasText(node) {
   return node.type === 'TEXT' && (node.characters === undefined || String(node.characters).trim() !== '');
 }
+
+// ---- added in milestone 3 ----
+// Older copies of the agenda templates have every topic box a few pixels lower than the playbook.
+// If all boxes are off by the same small amount, the layout is intact: return that amount, else 0.
+export var SHIFT_TOL = 4;
+export function commonShift(middles, wantedMiddles) {
+  if (!middles.length || middles.length !== wantedMiddles.length) return 0;
+  var first = middles[0] - wantedMiddles[0];
+  if (Math.abs(first) > SHIFT_TOL) return 0;
+  for (var i = 1; i < middles.length; i++) { if (Math.abs((middles[i] - wantedMiddles[i]) - first) > 1) return 0; }
+  return first;
+}
+
+// One Figma page can hold several decks (for example the ACP and BIMC versions of a session).
+// A new deck starts at a waiting slide (T01) or when the frame name changes its stem (BIMC_M02_LV01_07 → ACP_M02_LV01_01).
+export function splitDecks(slides) {
+  var decks = [], current = null, stem = null;
+  slides.forEach(function (slide) {
+    var m = /^(.*\D)\d+\s*$/.exec(slide.name || '');
+    var thisStem = m ? m[1] : null;
+    var stemChanged = thisStem !== null && stem !== null && thisStem !== stem;
+    if (!current || (slide.template === 'T01' && current.length) || stemChanged) { current = []; decks.push(current); }
+    current.push(slide);
+    if (thisStem !== null) stem = thisStem;
+  });
+  return decks;
+}

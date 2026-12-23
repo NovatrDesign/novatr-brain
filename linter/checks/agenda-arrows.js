@@ -3,9 +3,10 @@
 //   SD-011  T08: the row level with the session card gets the one straight arrow (5 → row 4, 4 → row 3, 3 → row 2)
 //   SD-182  T40: same grid and same arrow rule as the agenda
 //   SD-013  every other arrow branches off the straight line
-import { finding, near, px, nodesNamed, outermost } from './helpers.js';
+import { finding, near, px, nodesNamed, outermost, commonShift } from './helpers.js';
 
 var ROW_TOL = 1;     // topic box position
+var ROW_HEIGHT = 101; // height of a topic box in the template (SD-011)
 var LINE_TOL = 1;    // arrow height / y
 var END_TOL = 2;     // arrow start and end x
 
@@ -21,6 +22,8 @@ export var agendaArrowsCheck = {
     var arrows = slide.nodes.filter(function (n) { return isArrowShape(n) && /^bracket/i.test(n.name); });
     var isAgenda = slide.template === 'T08' || slide.template === 'T40' || (!slide.template && rows.length >= 2 && arrows.length >= 1);
     if (!isAgenda) return [];
+    // Some decks number their templates differently from the playbook, so "T40" there is another layout.
+    if (slide.template === 'T40' && !rows.length && !arrows.length) return [];
 
     var v = rules[ruleId].values;
     var count = rules['SD-181'].values;
@@ -38,11 +41,15 @@ export var agendaArrowsCheck = {
     }
 
     // 1. Topic boxes at the right heights.
+    // Compared by the middle of the box: the real decks use slightly shorter boxes that sit on the same middle line.
     var wantY = v.row_y_by_topic_count[String(n)];
+    // If every box is off by the same few pixels, measure everything from there (see commonShift in helpers.js).
+    var shift = commonShift(rows.map(function (r) { return r.y + r.height / 2; }), wantY.map(function (y) { return y + ROW_HEIGHT / 2; }));
     rows.forEach(function (row, i) {
-      if (!near(row.y, wantY[i], ROW_TOL)) {
+      var wantMiddle = wantY[i] + ROW_HEIGHT / 2 + shift;
+      if (!near(row.y + row.height / 2, wantMiddle, ROW_TOL)) {
         out.push(finding('agenda-arrows', [ruleId], 'error', slide, row,
-          'Topic box ' + (i + 1) + ' is at y ' + px(row.y) + ', should be at y ' + wantY[i] + ' for a ' + n + '-topic slide.'));
+          'Topic box ' + (i + 1) + ' is at y ' + px(row.y) + ', should be at y ' + px(wantMiddle - row.height / 2) + ' for a ' + n + '-topic slide.'));
       }
     });
 
@@ -55,7 +62,7 @@ export var agendaArrowsCheck = {
       out.push(finding('agenda-arrows', [ruleId], 'error', slide, null, 'Found ' + arrows.length + ' arrows for ' + n + ' topics. Each topic gets exactly one arrow.'));
     }
     var straight = arrows.filter(function (a) { return a.height <= LINE_TOL; });
-    var line = v.straight_arrow;
+    var line = { x_from: v.straight_arrow.x_from, x_to: v.straight_arrow.x_to, y: v.straight_arrow.y + shift };
     var wantRow = v.straight_arrow_row_by_topic_count[String(n)];
     if (straight.length !== 1) {
       out.push(finding('agenda-arrows', [ruleId], 'error', slide, straight[1] || null,

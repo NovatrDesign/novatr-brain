@@ -3,9 +3,10 @@
 //           they start at x 947 there and at x 1025 on the agenda
 //   SD-182  T40 uses the agenda grid
 // The heights on T08 and T40 themselves are checked by the agenda-arrows check.
-import { finding, near, px, nodesNamed, outermost } from './helpers.js';
+import { finding, near, px, nodesNamed, outermost, commonShift } from './helpers.js';
 
-var TOL = 1;
+var TOPIC_TOL = 1;
+var TOPIC_ROW_HEIGHT = 101; // height of a topic box in the template (SD-011)
 
 function rowsOf(slide) {
   return outermost(slide, nodesNamed(slide, 'Session Topics')).sort(function (a, b) { return a.y - b.y; });
@@ -21,6 +22,8 @@ export var topicPositionsCheck = {
     var agenda = slide.template === 'T08' || slide.template === 'T40';
     if (!progress && !agenda) return out;
     var rows = rowsOf(slide);
+    // Some decks number their templates differently from the playbook, so "T35" or "T40" there is another layout.
+    if (!rows.length && (slide.template === 'T35' || slide.template === 'T40')) return out;
     if (!rows.length) {
       out.push(finding('topic-positions', ['SD-017'], 'warning', slide, null, 'No topic boxes found (layers named "Session Topics"). Check their positions by hand.'));
       return out;
@@ -28,7 +31,7 @@ export var topicPositionsCheck = {
     var wantX = progress ? v.x_on_T09_T35 : v.x_on_T08;
     var xRule = slide.template === 'T40' ? 'SD-182' : 'SD-017';
     rows.forEach(function (row, i) {
-      if (!near(row.x, wantX, TOL)) {
+      if (!near(row.x, wantX, TOPIC_TOL)) {
         out.push(finding('topic-positions', [xRule], 'error', slide, row, 'Topic box ' + (i + 1) + ' starts at x ' + px(row.x) + ', should start at x ' + wantX + ' on ' + slide.template + '.'));
       }
     });
@@ -37,9 +40,11 @@ export var topicPositionsCheck = {
       if (!wantY) {
         out.push(finding('topic-positions', ['SD-017'], 'error', slide, null, 'Found ' + rows.length + ' topic boxes. The slide must have 5, 4 or 3, the same as the agenda.'));
       } else {
+        var shift = commonShift(rows.map(function (r) { return r.y + r.height / 2; }), wantY.map(function (y) { return y + TOPIC_ROW_HEIGHT / 2; }));
         rows.forEach(function (row, i) {
-          if (!near(row.y, wantY[i], TOL)) {
-            out.push(finding('topic-positions', ['SD-017'], 'error', slide, row, 'Topic box ' + (i + 1) + ' is at y ' + px(row.y) + ', should be at y ' + wantY[i] + ' to line up with the agenda.'));
+          var wantMiddle = wantY[i] + TOPIC_ROW_HEIGHT / 2 + shift; // compared by the middle of the box, as in the agenda check
+          if (!near(row.y + row.height / 2, wantMiddle, TOPIC_TOL)) {
+            out.push(finding('topic-positions', ['SD-017'], 'error', slide, row, 'Topic box ' + (i + 1) + ' is at y ' + px(row.y) + ', should be at y ' + px(wantMiddle - row.height / 2) + ' to line up with the agenda.'));
           }
         });
       }
