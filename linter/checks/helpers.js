@@ -38,3 +38,77 @@ export function outermost(slide, list) {
     return true;
   });
 }
+
+// ---- added in milestone 2 ----
+// Extra snapshot fields used by the newer checks (all optional):
+//   slide:  index (place in the deck), fills, templateOffset { x, y }
+//   node:   fills ["#RRGGBB"], stroke { hex, weight, align }, cornerRadius, cornerSmoothing (0 to 1), opacity, clips
+//   text:   characters, textColors ["#RRGGBB"], textStyles ["Slide/Title 56 SemiBold" or ""], ink { x, y, width, height } (where the letters really are)
+
+export function norm(s) {
+  return String(s || '').toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"').replace(/\s+/g, ' ').trim();
+}
+
+export function sameHex(a, b) {
+  return !!a && !!b && a.toUpperCase() === b.toUpperCase();
+}
+
+// How light a colour is, from 0 (black) to 1 (white).
+export function lightness(hex) {
+  var c = [1, 3, 5].map(function (i) {
+    var v = parseInt(hex.substr(i, 2), 16) / 255;
+    return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+  });
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+}
+
+export function overlapOf(a, b) {
+  return {
+    width: Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x),
+    height: Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y)
+  };
+}
+
+export function inside(outer, inner, tolerance) {
+  return inner.x >= outer.x - tolerance && inner.y >= outer.y - tolerance &&
+    inner.x + inner.width <= outer.x + outer.width + tolerance && inner.y + inner.height <= outer.y + outer.height + tolerance;
+}
+
+export function byId(slide) {
+  var map = {};
+  slide.nodes.forEach(function (n) { map[n.id] = n; });
+  return map;
+}
+
+export function ancestorsOf(node, map) {
+  var list = [], p = node.parentId;
+  while (p && map[p]) { list.push(map[p]); p = map[p].parentId; }
+  return list;
+}
+
+export function descendantsOf(slide, node) {
+  var map = byId(slide);
+  return slide.nodes.filter(function (n) {
+    return ancestorsOf(n, map).some(function (a) { return a.id === node.id; });
+  });
+}
+
+// The part of a node you can actually see: cut down by every parent that clips its content.
+export function visibleBox(node, map) {
+  var box = { x: node.x, y: node.y, width: node.width, height: node.height };
+  ancestorsOf(node, map).forEach(function (a) {
+    if (!a.clips) return;
+    var x1 = Math.max(box.x, a.x), y1 = Math.max(box.y, a.y);
+    var x2 = Math.min(box.x + box.width, a.x + a.width), y2 = Math.min(box.y + box.height, a.y + a.height);
+    box = { x: x1, y: y1, width: Math.max(0, x2 - x1), height: Math.max(0, y2 - y1) };
+  });
+  return box;
+}
+
+export function inkOf(node) {
+  return node.ink || { x: node.x, y: node.y, width: node.width, height: node.height };
+}
+
+export function hasText(node) {
+  return node.type === 'TEXT' && (node.characters === undefined || String(node.characters).trim() !== '');
+}

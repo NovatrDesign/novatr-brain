@@ -19,7 +19,8 @@
   h2 { font-size: 12px; margin: 16px 0 6px; display: flex; justify-content: space-between; gap: 8px; }
   h2 span { font-weight: 400; color: var(--figma-color-text-secondary, #6b7280); }
   .finding { border: 1px solid var(--figma-color-border, #e5e7eb); border-radius: 8px; padding: 8px 10px; margin-bottom: 6px; cursor: pointer; }
-  .finding:hover { border-color: var(--figma-color-border-brand, #7a5af8); }
+  .finding.plain { cursor: default; }
+  .finding[data-node]:hover { border-color: var(--figma-color-border-brand, #7a5af8); }
   .finding .top { display: flex; gap: 6px; align-items: center; margin-bottom: 4px; flex-wrap: wrap; }
   .rule { font-size: 11px; color: var(--figma-color-text-secondary, #6b7280); }
   details { margin-top: 14px; color: var(--figma-color-text-secondary, #6b7280); }
@@ -71,17 +72,21 @@
       });
     });
 
-    var unknown = r.slides.filter(function (s) { return !s.template; }).length;
+    if (r.slides.length) {
+      html += '<h2>Still to check by hand<span>the plugin cannot see the draft</span></h2>';
+      r.byHand.forEach(function (id) {
+        html += '<div class="finding plain"><div class="top"><span class="pill warning">Check by hand</span><span class="rule">' + esc(id) + '</span></div>' + esc(r.rules[id].statement) + '</div>';
+      });
+    }
     html += '<details><summary>What was checked</summary>';
     r.checks.forEach(function (c) {
       html += '<p><b>' + esc(c.title) + '</b> (' + esc(c.rules.join(', ')) + ')</p>';
       c.rules.forEach(function (id) { html += '<p>' + esc(id) + ': ' + esc(r.rules[id].statement) + '<br><span class="rule">Source: ' + esc(r.rules[id].source) + '</span></p>'; });
     });
-    if (unknown) html += '<p>' + unknown + ' slide' + (unknown === 1 ? '' : 's') + ' could not be matched to a template (no template code such as “T08” in the component or frame name). Template-specific checks were skipped there.</p>';
     if (r.skipped) html += '<p>' + r.skipped + ' frame' + (r.skipped === 1 ? ' was' : 's were') + ' skipped because ' + (r.skipped === 1 ? 'it is' : 'they are') + ' not 1920 × 1080.</p>';
-    html += '<p>This version has three checks. Everything else in the playbook still needs a person.</p><p class="rule">' + esc(r.builtFrom) + '</p></details>';
+    html += '<p>Anything not listed here still needs a person.</p><p class="rule">' + esc(r.builtFrom) + '</p></details>';
     out.innerHTML = html;
-    Array.prototype.forEach.call(out.querySelectorAll('.finding'), function (el) { el.onclick = function () { send({ type: 'focus', nodeId: el.getAttribute('data-node') }); }; });
+    Array.prototype.forEach.call(out.querySelectorAll('.finding[data-node]'), function (el) { el.onclick = function () { send({ type: 'focus', nodeId: el.getAttribute('data-node') }); }; });
   }
 
   onmessage = function (e) {

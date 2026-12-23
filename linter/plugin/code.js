@@ -44,88 +44,79 @@ function outermost(slide, list) {
   });
 }
 
-// ---- checks/fonts.js
-// Check: only the allowed typefaces are used (rule SD-030).
+// ---- added in milestone 2 ----
+// Extra snapshot fields used by the newer checks (all optional):
+//   slide:  index (place in the deck), fills, templateOffset { x, y }
+//   node:   fills ["#RRGGBB"], stroke { hex, weight, align }, cornerRadius, cornerSmoothing (0 to 1), opacity, clips
+//   text:   characters, textColors ["#RRGGBB"], textStyles ["Slide/Title 56 SemiBold" or ""], ink { x, y, width, height } (where the letters really are)
 
-
-var fontsCheck = {
-  id: 'fonts',
-  title: 'Fonts',
-  rules: ['SD-030'],
-  run: function (slide, rules) {
-    var allowed = rules['SD-030'].values.fonts.map(function (f) { return f.toLowerCase(); });
-    var out = [];
-    slide.nodes.forEach(function (node) {
-      if (node.type !== 'TEXT' || !node.fonts) return;
-      var wrong = node.fonts.filter(function (family, i, all) {
-        return allowed.indexOf(family.toLowerCase()) === -1 && all.indexOf(family) === i;
-      });
-      if (wrong.length) {
-        out.push(finding('fonts', ['SD-030'], 'error', slide, node,
-          'Text "' + node.name + '" uses ' + wrong.join(', ') + '. Only ' + rules['SD-030'].values.fonts.join(' and ') + ' are allowed.'));
-      }
-    });
-    return out;
-  }
-};
-
-// ---- checks/fixed-sizes.js
-// Check: boxes that must have one fixed size and position.
-//   SD-008  statement slides (T11, T12): text box 1400 x 980 at (260, 50), centred both ways
-//   SD-009  session introduction (T39): hero image 860 x 980 at (1010, 50)
-
-
-var TOL = 0.5;
-
-function boxProblems(node, want) {
-  var bad = [];
-  if (!near(node.width, want.width, TOL) || !near(node.height, want.height, TOL)) {
-    bad.push('size is ' + px(node.width) + ' × ' + px(node.height) + ', should be ' + want.width + ' × ' + want.height);
-  }
-  if (!near(node.x, want.x, TOL) || !near(node.y, want.y, TOL)) {
-    bad.push('position is x ' + px(node.x) + ', y ' + px(node.y) + ', should be x ' + want.x + ', y ' + want.y);
-  }
-  return bad;
+function norm(s) {
+  return String(s || '').toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"').replace(/\s+/g, ' ').trim();
 }
 
-function biggest(list) {
-  return list.slice().sort(function (a, b) { return b.width * b.height - a.width * a.height; })[0] || null;
+function sameHex(a, b) {
+  return !!a && !!b && a.toUpperCase() === b.toUpperCase();
 }
 
-var fixedSizesCheck = {
-  id: 'fixed-sizes',
-  title: 'Fixed sizes',
-  rules: ['SD-008', 'SD-009'],
-  run: function (slide, rules) {
-    var out = [];
-    var statement = rules['SD-008'].values;
-    if (statement.templates[slide.template]) {
-      var texts = slide.nodes.filter(function (n) { return n.type === 'TEXT'; });
-      var box = nodesNamed(slide, 'Statement').filter(function (n) { return n.type === 'TEXT'; })[0] || biggest(texts);
-      if (!box) {
-        out.push(finding('fixed-sizes', ['SD-008'], 'warning', slide, null, 'No statement text found on this statement slide.'));
-      } else {
-        var want = { x: statement.text_box.x, y: statement.text_box.y, width: statement.text_box.width_px, height: statement.text_box.height_px };
-        var bad = boxProblems(box, want);
-        if (box.alignH && box.alignH !== 'CENTER') bad.push('text is not centred left-to-right');
-        if (box.alignV && box.alignV !== 'CENTER') bad.push('text is not centred top-to-bottom (middle)');
-        if (bad.length) out.push(finding('fixed-sizes', ['SD-008'], 'error', slide, box, 'Statement text box: ' + bad.join('; ') + '.'));
-      }
-    }
-    var intro = rules['SD-009'].values;
-    if (slide.template === intro.template) {
-      var image = nodesNamed(slide, 'Image Placeholder')[0] ||
-        biggest(slide.nodes.filter(function (n) { return n.hasImageFill && n.x >= slide.width / 2 - 1; }));
-      if (!image) {
-        out.push(finding('fixed-sizes', ['SD-009'], 'warning', slide, null, 'Could not find the session introduction image. Check by hand that it is ' + intro.width_px + ' × ' + intro.height_px + '.'));
-      } else {
-        var badImage = boxProblems(image, { x: intro.x, y: intro.y, width: intro.width_px, height: intro.height_px });
-        if (badImage.length) out.push(finding('fixed-sizes', ['SD-009'], 'error', slide, image, 'Session introduction image: ' + badImage.join('; ') + '.'));
-      }
-    }
-    return out;
-  }
-};
+// How light a colour is, from 0 (black) to 1 (white).
+function lightness(hex) {
+  var c = [1, 3, 5].map(function (i) {
+    var v = parseInt(hex.substr(i, 2), 16) / 255;
+    return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+  });
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+}
+
+function overlapOf(a, b) {
+  return {
+    width: Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x),
+    height: Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y)
+  };
+}
+
+function inside(outer, inner, tolerance) {
+  return inner.x >= outer.x - tolerance && inner.y >= outer.y - tolerance &&
+    inner.x + inner.width <= outer.x + outer.width + tolerance && inner.y + inner.height <= outer.y + outer.height + tolerance;
+}
+
+function byId(slide) {
+  var map = {};
+  slide.nodes.forEach(function (n) { map[n.id] = n; });
+  return map;
+}
+
+function ancestorsOf(node, map) {
+  var list = [], p = node.parentId;
+  while (p && map[p]) { list.push(map[p]); p = map[p].parentId; }
+  return list;
+}
+
+function descendantsOf(slide, node) {
+  var map = byId(slide);
+  return slide.nodes.filter(function (n) {
+    return ancestorsOf(n, map).some(function (a) { return a.id === node.id; });
+  });
+}
+
+// The part of a node you can actually see: cut down by every parent that clips its content.
+function visibleBox(node, map) {
+  var box = { x: node.x, y: node.y, width: node.width, height: node.height };
+  ancestorsOf(node, map).forEach(function (a) {
+    if (!a.clips) return;
+    var x1 = Math.max(box.x, a.x), y1 = Math.max(box.y, a.y);
+    var x2 = Math.min(box.x + box.width, a.x + a.width), y2 = Math.min(box.y + box.height, a.y + a.height);
+    box = { x: x1, y: y1, width: Math.max(0, x2 - x1), height: Math.max(0, y2 - y1) };
+  });
+  return box;
+}
+
+function inkOf(node) {
+  return node.ink || { x: node.x, y: node.y, width: node.width, height: node.height };
+}
+
+function hasText(node) {
+  return node.type === 'TEXT' && (node.characters === undefined || String(node.characters).trim() !== '');
+}
 
 // ---- checks/agenda-arrows.js
 // Check: the arrow rule on the agenda (T08) and on "What we learned in the last session" (T40).
@@ -234,6 +225,503 @@ var agendaArrowsCheck = {
   }
 };
 
+// ---- checks/banned.js
+// Check: banned slides and banned lines.
+//   SD-018  House rules (T03): no "Keep your mobile handy"; exactly three rules
+//   SD-021  no "Put all your questions in the chat box"
+//   SD-002  no "Let's summarise what we learned" slide between topics (the summary comes at the end)
+
+
+function textWith(slide, phrase) {
+  var wanted = norm(phrase);
+  return slide.nodes.filter(function (n) { return hasText(n) && norm(n.characters).indexOf(wanted) !== -1; })[0] || null;
+}
+
+var bannedCheck = {
+  id: 'banned',
+  title: 'Banned slides and lines',
+  rules: ['SD-018', 'SD-021', 'SD-002'],
+  run: function (slide, rules) {
+    var out = [];
+    ['SD-018', 'SD-021'].forEach(function (id) {
+      rules[id].values.banned_text.forEach(function (phrase) {
+        var hit = textWith(slide, phrase);
+        if (hit) out.push(finding('banned', [id], 'error', slide, hit, 'This slide says "' + phrase + '". That line is no longer used.'));
+      });
+    });
+    var house = rules['SD-018'].values;
+    if (slide.template === house.template) {
+      var discs = slide.nodes.filter(function (n) { return /^rule disc/i.test(n.name); });
+      if (discs.length && discs.length !== house.rule_count) {
+        out.push(finding('banned', ['SD-018'], 'error', slide, null, 'House rules has ' + discs.length + ' rules. It must have exactly ' + house.rule_count + '.'));
+      }
+    }
+    return out;
+  },
+  // Needs the whole deck: is the summary slide sitting between topics?
+  runDeck: function (slides, rules) {
+    var out = [];
+    var lastProgress = -1;
+    slides.forEach(function (s, i) { if (s.template === 'T09') lastProgress = i; });
+    slides.forEach(function (slide, i) {
+      rules['SD-002'].values.banned_text.forEach(function (phrase) {
+        var hit = textWith(slide, phrase);
+        if (!hit) return;
+        if (lastProgress === -1) {
+          out.push(finding('banned', ['SD-002'], 'warning', slide, hit, 'This slide says "' + phrase + '". That is only allowed at the end of the session, not between topics. Check by hand where it sits.'));
+        } else if (i < lastProgress) {
+          out.push(finding('banned', ['SD-002'], 'error', slide, hit, 'This slide says "' + phrase + '" and sits between topics. The summary comes only at the end of the session.'));
+        }
+      });
+    });
+    return out;
+  }
+};
+
+// ---- checks/fixed-sizes.js
+// Check: boxes that must have one fixed size and position.
+//   SD-008  statement slides (T11, T12): text box 1400 x 980 at (260, 50), centred both ways
+//   SD-009  session introduction (T39): hero image 860 x 980 at (1010, 50)
+
+
+var TOL = 0.5;
+
+function boxProblems(node, want) {
+  var bad = [];
+  if (!near(node.width, want.width, TOL) || !near(node.height, want.height, TOL)) {
+    bad.push('size is ' + px(node.width) + ' × ' + px(node.height) + ', should be ' + want.width + ' × ' + want.height);
+  }
+  if (!near(node.x, want.x, TOL) || !near(node.y, want.y, TOL)) {
+    bad.push('position is x ' + px(node.x) + ', y ' + px(node.y) + ', should be x ' + want.x + ', y ' + want.y);
+  }
+  return bad;
+}
+
+function biggest(list) {
+  return list.slice().sort(function (a, b) { return b.width * b.height - a.width * a.height; })[0] || null;
+}
+
+var fixedSizesCheck = {
+  id: 'fixed-sizes',
+  title: 'Fixed sizes',
+  rules: ['SD-008', 'SD-009'],
+  run: function (slide, rules) {
+    var out = [];
+    var statement = rules['SD-008'].values;
+    if (statement.templates[slide.template]) {
+      var texts = slide.nodes.filter(function (n) { return n.type === 'TEXT'; });
+      var box = nodesNamed(slide, 'Statement').filter(function (n) { return n.type === 'TEXT'; })[0] || biggest(texts);
+      if (!box) {
+        out.push(finding('fixed-sizes', ['SD-008'], 'warning', slide, null, 'No statement text found on this statement slide.'));
+      } else {
+        var want = { x: statement.text_box.x, y: statement.text_box.y, width: statement.text_box.width_px, height: statement.text_box.height_px };
+        var bad = boxProblems(box, want);
+        if (box.alignH && box.alignH !== 'CENTER') bad.push('text is not centred left-to-right');
+        if (box.alignV && box.alignV !== 'CENTER') bad.push('text is not centred top-to-bottom (middle)');
+        if (bad.length) out.push(finding('fixed-sizes', ['SD-008'], 'error', slide, box, 'Statement text box: ' + bad.join('; ') + '.'));
+      }
+    }
+    var intro = rules['SD-009'].values;
+    if (slide.template === intro.template) {
+      var image = nodesNamed(slide, 'Image Placeholder')[0] ||
+        biggest(slide.nodes.filter(function (n) { return n.hasImageFill && n.x >= slide.width / 2 - 1; }));
+      if (!image) {
+        out.push(finding('fixed-sizes', ['SD-009'], 'warning', slide, null, 'Could not find the session introduction image. Check by hand that it is ' + intro.width_px + ' × ' + intro.height_px + '.'));
+      } else {
+        var badImage = boxProblems(image, { x: intro.x, y: intro.y, width: intro.width_px, height: intro.height_px });
+        if (badImage.length) out.push(finding('fixed-sizes', ['SD-009'], 'error', slide, image, 'Session introduction image: ' + badImage.join('; ') + '.'));
+      }
+    }
+    return out;
+  }
+};
+
+// ---- checks/fonts.js
+// Check: only the allowed typefaces are used (rule SD-030).
+
+
+var fontsCheck = {
+  id: 'fonts',
+  title: 'Fonts',
+  rules: ['SD-030'],
+  run: function (slide, rules) {
+    var allowed = rules['SD-030'].values.fonts.map(function (f) { return f.toLowerCase(); });
+    var out = [];
+    slide.nodes.forEach(function (node) {
+      if (node.type !== 'TEXT' || !node.fonts) return;
+      var wrong = node.fonts.filter(function (family, i, all) {
+        return allowed.indexOf(family.toLowerCase()) === -1 && all.indexOf(family) === i;
+      });
+      if (wrong.length) {
+        out.push(finding('fonts', ['SD-030'], 'error', slide, node,
+          'Text "' + node.name + '" uses ' + wrong.join(', ') + '. Only ' + rules['SD-030'].values.fonts.join(' and ') + ' are allowed.'));
+      }
+    });
+    return out;
+  }
+};
+
+// ---- checks/images.js
+// Check: image and screenshot borders.
+//   SD-019  3 px Gray 300 stroke, inside, corner smoothing 100%
+//   SD-048  corner radius by the shorter side: 800+ → 24, 300 to 799 → 16, under 300 → 8.
+//           Radius 0 only for edge-to-edge images, illustrations, or inside a masked card.
+//   SD-161  empty image placeholders (warning)
+// Skipped on purpose: round pictures (mentor photos), edge-to-edge images, and pictures inside a rounded, clipping card.
+
+
+var imagesCheck = {
+  id: 'images',
+  title: 'Image and screenshot borders',
+  rules: ['SD-019', 'SD-048', 'SD-161'],
+  run: function (slide, rules) {
+    var out = [], map = byId(slide);
+    var border = rules['SD-019'].values, radius = rules['SD-048'].values;
+
+    slide.nodes.forEach(function (n) {
+      if (!n.hasImageFill) return;
+      var short = Math.min(n.width, n.height);
+      var round = n.type === 'ELLIPSE' || (typeof n.cornerRadius === 'number' && n.cornerRadius >= short / 2 - 1);
+      var edgeToEdge = n.width >= slide.width - 1 || n.height >= slide.height - 1;
+      var masked = ancestorsOf(n, map).some(function (a) { return a.clips && a.cornerRadius > 0; });
+      if (round || edgeToEdge || masked) return;
+      var label = 'Image "' + n.name + '"';
+
+      // The stroke may sit on a frame of the same size wrapped around the picture.
+      var holder = n, parent = map[n.parentId];
+      if (!n.stroke && parent && parent.stroke && near(parent.width, n.width, 3) && near(parent.height, n.height, 3)) holder = parent;
+      var s = holder.stroke, bad = [];
+      if (!s) bad.push('has no border');
+      else {
+        if (!near(s.weight, border.border_px, 0.1)) bad.push('border is ' + px(s.weight) + ' px');
+        if (!sameHex(s.hex, border.colour.hex)) bad.push('border colour is ' + String(s.hex).toUpperCase());
+        if (s.align && s.align !== 'INSIDE') bad.push('border is set to ' + s.align.toLowerCase());
+      }
+      if (bad.length) {
+        out.push(finding('images', ['SD-019'], 'error', slide, n, label + ' ' + bad.join(', ') + '. It needs a ' + border.border_px + ' px ' + border.colour.name + ' (' + border.colour.hex + ') border, inside.'));
+      }
+
+      var want = short >= 800 ? radius.short_side_800_plus : short >= 300 ? radius.short_side_300_to_799 : radius.short_side_under_300;
+      var r = holder.cornerRadius;
+      if (typeof r !== 'number') {
+        out.push(finding('images', ['SD-048'], 'warning', slide, n, label + ' has different corner radii. Check by hand: it should be ' + want + ' on all corners.'));
+      } else if (r === 0) {
+        out.push(finding('images', ['SD-048'], 'warning', slide, n, label + ' has square corners. That is only allowed for edge-to-edge images and illustrations; otherwise the radius should be ' + want + '.'));
+      } else if (!near(r, want, 0.5)) {
+        out.push(finding('images', ['SD-048'], 'error', slide, n, label + ' has corner radius ' + px(r) + '. With a shorter side of ' + px(short) + ' px it should be ' + want + '.'));
+      }
+      if (typeof r === 'number' && r > 0 && typeof holder.cornerSmoothing === 'number' && holder.cornerSmoothing < 0.99) {
+        out.push(finding('images', ['SD-019'], 'error', slide, n, label + ' has corner smoothing ' + Math.round(holder.cornerSmoothing * 100) + '%. It should be ' + border.corner_smoothing_percent + '%.'));
+      }
+    });
+
+    nodesNamed(slide, 'Image Placeholder').forEach(function (ph) {
+      var filled = ph.hasImageFill || descendantsOf(slide, ph).some(function (d) { return d.hasImageFill; });
+      if (!filled) out.push(finding('images', ['SD-161'], 'warning', slide, ph, 'The image placeholder is still empty.'));
+    });
+    return out;
+  }
+};
+
+// ---- checks/overlap.js
+// Check: text that collides with something.
+//   SD-004  no text overlapping shapes
+//   SD-161  two text layers overlapping (copy too long) is an error; text running off the slide is a warning
+// It measures where the letters really are (not the text box), and what is really visible of a shape.
+
+
+var MIN = 8; // overlaps smaller than this many pixels are ignored
+
+function isShape(n) {
+  if (n.type === 'TEXT') return false;
+  if (n.hasImageFill) return true;
+  return (n.type === 'RECTANGLE' || n.type === 'ELLIPSE') && n.fills && n.fills.length > 0;
+}
+
+var overlapCheck = {
+  id: 'overlap',
+  title: 'Text overlap',
+  rules: ['SD-004', 'SD-161'],
+  run: function (slide) {
+    var out = [], map = byId(slide);
+    var texts = slide.nodes.filter(hasText).filter(function (t) { var i = inkOf(t); return i.width > 0 && i.height > 0; });
+    var shapes = slide.nodes.filter(isShape);
+
+    texts.forEach(function (t, i) {
+      var ink = inkOf(t);
+      if (ink.x < -1 || ink.y < -1 || ink.x + ink.width > slide.width + 1 || ink.y + ink.height > slide.height + 1) {
+        out.push(finding('overlap', ['SD-161'], 'warning', slide, t, 'Text "' + t.name + '" runs off the slide.'));
+      }
+      texts.slice(i + 1).forEach(function (other) {
+        var o = overlapOf(ink, inkOf(other));
+        if (o.width > MIN && o.height > MIN) {
+          out.push(finding('overlap', ['SD-004', 'SD-161'], 'error', slide, t, 'Text "' + t.name + '" overlaps text "' + other.name + '". The copy is probably too long.'));
+        }
+      });
+      var parents = ancestorsOf(t, map);
+      shapes.forEach(function (s) {
+        if (parents.indexOf(s) !== -1) return;
+        var box = visibleBox(s, map);
+        var o = overlapOf(ink, box);
+        if (o.width > MIN && o.height > MIN && !inside(box, ink, 1)) {
+          out.push(finding('overlap', ['SD-004'], 'warning', slide, t, 'Text "' + t.name + '" partly overlaps "' + s.name + '". Text should sit fully on a shape or fully off it.'));
+        }
+      });
+    });
+    return out;
+  }
+};
+
+// ---- checks/session-cards.js
+// Check: session card colours.
+//   SD-016  three states. Current: accent 500 pill, accent 100 disc. Completed: Success 500 pill, Success 100 disc.
+//           Other sessions: Gray 400 pill, Gray 100 disc, whole card at 40% opacity.
+//   SD-093  T07 A: every card current. T07 B: one completed card, the rest "other". T07 C: one current card, the rest "other".
+//   SD-025  never mix two tracks' accents
+
+
+function fillOf(slide, card, name) {
+  var layer = descendantsOf(slide, card).filter(function (n) { return n.name.toLowerCase() === name.toLowerCase() && n.fills && n.fills.length; })[0];
+  return layer ? layer.fills[layer.fills.length - 1] : null;
+}
+
+var sessionCardsCheck = {
+  id: 'session-cards',
+  title: 'Session card colours',
+  rules: ['SD-016', 'SD-093', 'SD-025'],
+  run: function (slide, rules, colours) {
+    var cards = outermost(slide, nodesNamed(slide, 'Session Card'));
+    if (!cards.length) return [];
+    var out = [], p = colours.palette, other = rules['SD-016'].values.other;
+    var states = [];
+
+    cards.forEach(function (card, i) {
+      var pill = fillOf(slide, card, 'Label Pill'), disc = fillOf(slide, card, 'Play Disc');
+      var name = 'Session card ' + (i + 1);
+      if (!pill || !disc) {
+        out.push(finding('session-cards', ['SD-016'], 'warning', slide, card, name + ': could not find its "Label Pill" and "Play Disc" layers. Check its colours by hand.'));
+        states.push(null);
+        return;
+      }
+      var opacity = card.opacity === undefined ? 1 : card.opacity;
+      var state = null, wantDisc = null, wantOpacity = 1, track = null;
+      Object.keys(colours.tracks).forEach(function (t) {
+        if (sameHex(pill, p[colours.tracks[t]]['500'])) { state = 'current'; track = t; wantDisc = p[colours.tracks[t]]['100']; }
+      });
+      if (sameHex(pill, p.Success['500'])) { state = 'completed'; wantDisc = p.Success['100']; }
+      if (sameHex(pill, p.Gray['400'])) { state = 'other'; wantDisc = p.Gray['100']; wantOpacity = other.card_opacity; }
+      states.push(state ? { state: state, track: track, card: card } : null);
+
+      if (!state) {
+        out.push(finding('session-cards', ['SD-016'], 'error', slide, card, name + ': the pill is ' + pill.toUpperCase() + '. It must be accent 500 (current), Success 500 (completed) or Gray 400 (other sessions).'));
+        return;
+      }
+      var label = { current: 'current session', completed: 'completed session', other: 'other session' }[state];
+      if (!sameHex(disc, wantDisc)) {
+        out.push(finding('session-cards', ['SD-016'], 'error', slide, card, name + ' (' + label + '): the play disc is ' + disc.toUpperCase() + ', should be ' + wantDisc + '.'));
+      }
+      if (!near(opacity, wantOpacity, 0.01)) {
+        out.push(finding('session-cards', ['SD-016'], 'error', slide, card, name + ' (' + label + '): the card is at ' + Math.round(opacity * 100) + '% opacity, should be ' + Math.round(wantOpacity * 100) + '%.'));
+      }
+    });
+
+    var known = states.filter(Boolean);
+    var tracks = known.filter(function (s) { return s.track; }).map(function (s) { return s.track; }).filter(function (t, i, all) { return all.indexOf(t) === i; });
+    if (tracks.length > 1) {
+      out.push(finding('session-cards', ['SD-025'], 'error', slide, null, 'Session cards use the accents of more than one track (' + tracks.join(', ') + ').'));
+    }
+
+    var version = slide.template === 'T07' ? (/\(\s*([ABC])\s*·/.exec(slide.templateName || '') || [])[1] : null;
+    if (version && known.length === cards.length) {
+      var count = function (s) { return known.filter(function (k) { return k.state === s; }).length; };
+      var want = {
+        A: { ok: count('current') === cards.length, text: 'every session card must be in the current (accent) state' },
+        B: { ok: count('completed') === 1 && count('other') === cards.length - 1, text: 'exactly one card (the last session) must be green and every other card grey at 40%' },
+        C: { ok: count('current') === 1 && count('other') === cards.length - 1, text: 'exactly one card (this session) must be in the accent colour and every other card grey at 40%' }
+      }[version];
+      if (!want.ok) {
+        out.push(finding('session-cards', ['SD-093'], 'error', slide, null,
+          'T07 version ' + version + ': ' + want.text + '. Found ' + count('current') + ' current, ' + count('completed') + ' completed, ' + count('other') + ' other.'));
+      }
+    }
+    return out;
+  }
+};
+
+// ---- checks/template.js
+// Check: every slide holds one library template, placed at 0,0 (from the playbook's own linter list, SD-161).
+
+
+var templateCheck = {
+  id: 'template',
+  title: 'Slide template',
+  rules: ['SD-161'],
+  run: function (slide) {
+    if (!slide.template) {
+      return [finding('template', ['SD-161'], 'warning', slide, null, 'No library template recognised on this slide. It may be detached or hand-built. Checks that depend on the template were skipped.')];
+    }
+    var o = slide.templateOffset;
+    if (o && (!near(o.x, 0, 0.5) || !near(o.y, 0, 0.5))) {
+      return [finding('template', ['SD-161'], 'error', slide, null, 'The template sits at x ' + px(o.x) + ', y ' + px(o.y) + ' inside the slide. It must sit at 0, 0.')];
+    }
+    return [];
+  }
+};
+
+// ---- checks/text.js
+// Check: text colours, sizes and text styles.
+//   SD-027  never pure black (or the other listed near-blacks) as a text colour
+//   SD-177  no white text on a light background
+//   SD-038  nothing under 14 px; under 16 px is a warning (levels from the playbook's own list, SD-161)
+//   SD-034  slide text uses the "Slide/…" text styles
+//   SD-161  hand notes still set in Figtree instead of Catways
+
+
+var MAX_STYLE_FINDINGS = 5;
+
+// The colour directly behind a piece of text: the topmost filled layer under it, else the slide's own fill.
+function backgroundBehind(slide, text) {
+  var ink = inkOf(text), found = null;
+  for (var i = 0; i < slide.nodes.length; i++) {
+    var n = slide.nodes[i];
+    if (n.id === text.id) break; // layers after the text are in front of it
+    if (n.type === 'TEXT' || !inside(n, ink, 1)) continue;
+    if (n.hasImageFill) found = 'image';
+    else if (n.fills && n.fills.length) found = n.fills[n.fills.length - 1];
+  }
+  if (!found && slide.fills && slide.fills.length) found = slide.fills[slide.fills.length - 1];
+  return found;
+}
+
+function lightTints(colours) {
+  var list = ['#FFFFFF'];
+  Object.keys(colours.palette).forEach(function (family) {
+    ['25', '50', '100', '200'].forEach(function (step) { if (colours.palette[family][step]) list.push(colours.palette[family][step]); });
+  });
+  return list;
+}
+
+var textCheck = {
+  id: 'text',
+  title: 'Text colours, sizes and styles',
+  rules: ['SD-027', 'SD-177', 'SD-038', 'SD-034', 'SD-161'],
+  run: function (slide, rules, colours) {
+    var out = [], styleProblems = [];
+    var banned = rules['SD-027'].values.errors_as_text;
+    var min = rules['SD-038'].values;
+    var tints = lightTints(colours);
+
+    slide.nodes.forEach(function (node) {
+      if (!hasText(node)) return;
+      var label = 'Text "' + node.name + '"';
+
+      (node.textColors || []).forEach(function (hex) {
+        if (banned.some(function (b) { return sameHex(b, hex); })) {
+          out.push(finding('text', ['SD-027'], 'error', slide, node, label + ' is ' + hex.toUpperCase() + '. Use Gray 800 (' + rules['SD-027'].values.main.hex + ') for titles and body, never black.'));
+        }
+        if (sameHex(hex, '#FFFFFF')) {
+          var behind = backgroundBehind(slide, node);
+          if (behind && behind !== 'image' && (tints.some(function (t) { return sameHex(t, behind); }) || lightness(behind) > 0.85)) {
+            out.push(finding('text', ['SD-177'], 'error', slide, node, label + ' is white on a light background (' + behind.toUpperCase() + ').'));
+          }
+        }
+      });
+
+      var smallest = Math.min.apply(null, node.fontSizes && node.fontSizes.length ? node.fontSizes : [999]);
+      if (smallest < min.absolute_min_px) {
+        out.push(finding('text', ['SD-038'], 'error', slide, node, label + ' is ' + smallest + ' px. Nothing may be smaller than ' + min.absolute_min_px + ' px.'));
+      } else if (smallest < min.footnote_min_px) {
+        out.push(finding('text', ['SD-038'], 'warning', slide, node, label + ' is ' + smallest + ' px. The minimum for footnotes and sources is ' + min.footnote_min_px + ' px.'));
+      }
+
+      var isHandNote = /catways|hand note/i.test(node.name);
+      var usesCatways = (node.fonts || []).some(function (f) { return /catways/i.test(f); });
+      if (isHandNote && !usesCatways) {
+        out.push(finding('text', ['SD-161'], 'info', slide, node, label + ' is a hand note but is not set in Catways yet.'));
+      }
+      if (node.textStyles && !isHandNote && !usesCatways) {
+        var off = node.textStyles.filter(function (s) { return !/^Slide\//.test(s); });
+        if (off.length) styleProblems.push({ node: node, style: off[0] });
+      }
+    });
+
+    styleProblems.slice(0, MAX_STYLE_FINDINGS).forEach(function (p) {
+      out.push(finding('text', ['SD-034'], 'warning', slide, p.node,
+        'Text "' + p.node.name + '" ' + (p.style ? 'uses the text style "' + p.style + '"' : 'has no text style') + '. Slide text should use a "Slide/…" style.'));
+    });
+    if (styleProblems.length > MAX_STYLE_FINDINGS) {
+      out.push(finding('text', ['SD-034'], 'warning', slide, null, (styleProblems.length - MAX_STYLE_FINDINGS) + ' more text layers on this slide have no "Slide/…" text style.'));
+    }
+    return out;
+  }
+};
+
+// ---- checks/topic-positions.js
+// Check: topic boxes line up between the agenda and the progress slides.
+//   SD-017  on T09 (progress) and T35 (session summary) the topic boxes sit at the same heights as on the agenda (T08);
+//           they start at x 947 there and at x 1025 on the agenda
+//   SD-182  T40 uses the agenda grid
+// The heights on T08 and T40 themselves are checked by the agenda-arrows check.
+
+
+var TOL = 1;
+
+function rowsOf(slide) {
+  return outermost(slide, nodesNamed(slide, 'Session Topics')).sort(function (a, b) { return a.y - b.y; });
+}
+
+var topicPositionsCheck = {
+  id: 'topic-positions',
+  title: 'Topic box positions',
+  rules: ['SD-017', 'SD-011', 'SD-182'],
+  run: function (slide, rules) {
+    var out = [], v = rules['SD-017'].values;
+    var progress = slide.template === 'T09' || slide.template === 'T35';
+    var agenda = slide.template === 'T08' || slide.template === 'T40';
+    if (!progress && !agenda) return out;
+    var rows = rowsOf(slide);
+    if (!rows.length) {
+      out.push(finding('topic-positions', ['SD-017'], 'warning', slide, null, 'No topic boxes found (layers named "Session Topics"). Check their positions by hand.'));
+      return out;
+    }
+    var wantX = progress ? v.x_on_T09_T35 : v.x_on_T08;
+    var xRule = slide.template === 'T40' ? 'SD-182' : 'SD-017';
+    rows.forEach(function (row, i) {
+      if (!near(row.x, wantX, TOL)) {
+        out.push(finding('topic-positions', [xRule], 'error', slide, row, 'Topic box ' + (i + 1) + ' starts at x ' + px(row.x) + ', should start at x ' + wantX + ' on ' + slide.template + '.'));
+      }
+    });
+    if (progress) {
+      var wantY = rules['SD-011'].values.row_y_by_topic_count[String(rows.length)];
+      if (!wantY) {
+        out.push(finding('topic-positions', ['SD-017'], 'error', slide, null, 'Found ' + rows.length + ' topic boxes. The slide must have 5, 4 or 3, the same as the agenda.'));
+      } else {
+        rows.forEach(function (row, i) {
+          if (!near(row.y, wantY[i], TOL)) {
+            out.push(finding('topic-positions', ['SD-017'], 'error', slide, row, 'Topic box ' + (i + 1) + ' is at y ' + px(row.y) + ', should be at y ' + wantY[i] + ' to line up with the agenda.'));
+          }
+        });
+      }
+    }
+    return out;
+  },
+  // Needs the whole deck: same number of topics as the agenda on the same page.
+  runDeck: function (slides) {
+    var out = [];
+    var counts = slides.filter(function (s) { return s.template === 'T08'; }).map(function (s) { return rowsOf(s).length; })
+      .filter(function (n, i, all) { return n > 0 && all.indexOf(n) === i; });
+    if (counts.length !== 1) return out; // no agenda here, or several agendas with different counts: cannot compare
+    slides.forEach(function (slide) {
+      if (slide.template !== 'T09' && slide.template !== 'T35') return;
+      var n = rowsOf(slide).length;
+      if (n && n !== counts[0]) {
+        out.push(finding('topic-positions', ['SD-017'], 'error', slide, null, 'This slide has ' + n + ' topic boxes but the agenda (T08) has ' + counts[0] + '. They must match.'));
+      }
+    });
+    return out;
+  }
+};
+
 // ---- checks/index.js
 // The list of checks, and one function that runs them all.
 // To add a check: write a file in this folder, import it here and add it to CHECKS.
@@ -242,35 +730,106 @@ var agendaArrowsCheck = {
 
 
 
-var CHECKS = [fontsCheck, fixedSizesCheck, agendaArrowsCheck];
+
+
+
+
+
+
+
+var CHECKS = [templateCheck, fontsCheck, textCheck, overlapCheck, fixedSizesCheck, agendaArrowsCheck, topicPositionsCheck, sessionCardsCheck, imagesCheck, bannedCheck];
+
+// Rules the plugin cannot check, because they need the draft file or a person's judgement.
+// The window lists them once per run as "check by hand".
+var BY_HAND = ['SD-001', 'SD-003', 'SD-005', 'SD-006', 'SD-015'];
 
 // Every rule id the checks need. The build puts exactly these rules into the plugin.
 function neededRuleIds() {
   var ids = [];
   CHECKS.forEach(function (c) { c.rules.forEach(function (id) { if (ids.indexOf(id) === -1) ids.push(id); }); });
+  BY_HAND.forEach(function (id) { if (ids.indexOf(id) === -1) ids.push(id); });
   return ids;
 }
 
-// slides: list of snapshots (see helpers.js). rules: { "SD-011": { statement, values, source }, ... }
-function runChecks(slides, rules) {
+// slides:  list of snapshots, in deck order (see helpers.js)
+// rules:   { "SD-011": { statement, values, source }, ... }
+// colours: { palette: { Gray: { "400": "#98A2B3" }, ... }, tracks: { ARCHI: "Purple", ... } }
+function runChecks(slides, rules, colours) {
   var findings = [];
+  function safely(check, slide, fn) {
+    try {
+      findings = findings.concat(fn());
+    } catch (e) {
+      findings.push(finding(check.id, check.rules, 'warning', slide, null, 'The "' + check.title + '" check could not run' + (slide ? ' on this slide' : '') + ' (' + e.message + '). Check by hand.'));
+    }
+  }
   slides.forEach(function (slide) {
-    CHECKS.forEach(function (check) {
-      try {
-        findings = findings.concat(check.run(slide, rules));
-      } catch (e) {
-        findings.push(finding(check.id, check.rules, 'warning', slide, null, 'The "' + check.title + '" check could not run on this slide (' + e.message + '). Check by hand.'));
-      }
-    });
+    CHECKS.forEach(function (check) { safely(check, slide, function () { return check.run(slide, rules, colours); }); });
   });
+  if (slides.length) {
+    CHECKS.forEach(function (check) {
+      if (check.runDeck) safely(check, slides[0], function () { return check.runDeck(slides, rules, colours); });
+    });
+  }
   return findings;
 }
 
 // ---- rules used by the checks, copied from rules/rules.json
 
 var RULES = {
+  "SD-161": {
+    "statement": "The playbook defines a deck linter with these checks and levels.",
+    "check": "automatic",
+    "values": {
+      "checks": [
+        {
+          "check": "Every slide holds one library template at 0,0 (not detached / hand-built)",
+          "level": "Error"
+        },
+        {
+          "check": "Frame names PREFIX_Mmm_LVll_nn, sequential",
+          "level": "Error / warning"
+        },
+        {
+          "check": "1920 × 1080",
+          "level": "Error"
+        },
+        {
+          "check": "Max one kicker; no kicker on dark slides; overlays never on template text",
+          "level": "Error"
+        },
+        {
+          "check": "Two template text layers overlap (copy too long)",
+          "level": "Error"
+        },
+        {
+          "check": "Text < 14 px (error), < 16 px (warning); fonts other than Figtree / Catways",
+          "level": "Error"
+        },
+        {
+          "check": "Black text; white text on a light background",
+          "level": "Error"
+        },
+        {
+          "check": "Text running off the slide",
+          "level": "Warning"
+        },
+        {
+          "check": "Empty image placeholders; Catways notes still in Figtree",
+          "level": "Warning / info"
+        },
+        {
+          "check": "Flow: opening T01–T04, agenda, session intro, one break, T09 per topic, Revit cues, closing T35 T34 T22 T21, T40/T41 for sessions 2+",
+          "level": "Error / warning"
+        }
+      ],
+      "policy": "Fix every error; fix or justify every warning."
+    },
+    "source": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P137 · node 312:9884"
+  },
   "SD-030": {
     "statement": "Two typefaces only: Figtree for every slide text, and Catways (handwritten) for informal callouts only. Never a third typeface. Never Catways for titles or body.",
+    "check": "automatic",
     "values": {
       "fonts": [
         "Figtree",
@@ -286,8 +845,184 @@ var RULES = {
     },
     "source": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P017 · node 312:1982"
   },
+  "SD-027": {
+    "statement": "Text colour: Gray 800 for titles and body, Gray 600 for secondary text, white on dark slides. Never pure black.",
+    "check": "automatic",
+    "values": {
+      "main": {
+        "name": "Gray 800",
+        "hex": "#1D2939"
+      },
+      "secondary": {
+        "name": "Gray 600",
+        "hex": "#475467"
+      },
+      "muted": {
+        "name": "Gray 400",
+        "hex": "#98A2B3"
+      },
+      "errors_as_text": [
+        "#000000",
+        "#0C111D",
+        "#344054"
+      ]
+    },
+    "source": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P011 · node 312:1646"
+  },
+  "SD-177": {
+    "statement": "No white text on light tints (accent 50–200, Gray 50–200) or on any light background.",
+    "check": "automatic",
+    "values": {
+      "light_tints": [
+        "accent 50–200",
+        "Gray 50–200"
+      ]
+    },
+    "source": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P129 · node 312:9162"
+  },
+  "SD-038": {
+    "statement": "Minimum text sizes: 24 px body, 16 px footnotes and sources, 14 px absolute minimum. 32 px is the target for anything learners must read.",
+    "check": "automatic",
+    "values": {
+      "body_min_px": 24,
+      "footnote_min_px": 16,
+      "absolute_min_px": 14,
+      "target_px": 32
+    },
+    "source": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P019 · node 312:2203"
+  },
+  "SD-034": {
+    "statement": "Slide text uses the slide type scale (text styles named Slide/…).",
+    "check": "automatic",
+    "values": {
+      "styles": [
+        {
+          "style": "Slide/Display 120 Bold",
+          "size": 120,
+          "weight": "Bold",
+          "line_height": "100%",
+          "tracking": "−1%",
+          "used_for": "Dark statement, Any Questions?"
+        },
+        {
+          "style": "Slide/Display 108 Bold",
+          "size": 108,
+          "weight": "Bold",
+          "note": "+128.9 gradient line",
+          "line_height": "110%",
+          "used_for": "Welcome"
+        },
+        {
+          "style": "Slide/Display 96 Bold",
+          "size": 96,
+          "weight": "Bold",
+          "line_height": "100–110%",
+          "used_for": "Break, Revit task, light statement, Feedback"
+        },
+        {
+          "style": "Slide/Heading 80 Bold",
+          "size": 80,
+          "weight": "Bold",
+          "used_for": "Agenda, discussion question, concept-split title"
+        },
+        {
+          "style": "Slide/Heading 72 Bold",
+          "size": 72,
+          "weight": "Bold",
+          "used_for": "\"Let's head to Revit\""
+        },
+        {
+          "style": "Slide/Title 64 Bold / SemiBold",
+          "size": 64,
+          "used_for": "Content title when long or prominent (judgement)"
+        },
+        {
+          "style": "Slide/Title 56 SemiBold",
+          "size": 56,
+          "weight": "SemiBold",
+          "used_for": "Content title (default)"
+        },
+        {
+          "style": "Slide/Title 56 Bold",
+          "size": 56,
+          "weight": "Bold",
+          "colour": "accent 500",
+          "used_for": "Walkthrough step title"
+        },
+        {
+          "style": "Slide/Body 48 SemiBold / Medium",
+          "size": 48,
+          "line_height": "110–120%",
+          "used_for": "Mentor bio, concept-split body, prompts"
+        },
+        {
+          "style": "Slide/Sub 44 · 40 Medium",
+          "size": "44 / 40",
+          "weight": "Medium",
+          "line_height": "120%",
+          "used_for": "House-rule captions, subtitles"
+        },
+        {
+          "style": "Slide/Label 40 · 36 SemiBold",
+          "size": "40 / 36",
+          "weight": "SemiBold",
+          "line_height": "100% / 125%",
+          "tracking": "0",
+          "used_for": "CTA and timer labels, Session Topic rows"
+        },
+        {
+          "style": "Slide/Body 32 Medium · Bold",
+          "size": 32,
+          "line_height": "125%",
+          "used_for": "Bullets: Bold accent lead-in + Medium body"
+        },
+        {
+          "style": "Slide/Value 32 SemiBold",
+          "size": 32,
+          "weight": "SemiBold",
+          "note": "UPPER for kickers",
+          "used_for": "Card values, kicker labels"
+        },
+        {
+          "style": "Slide/Kicker 28 SemiBold",
+          "size": 28,
+          "weight": "SemiBold",
+          "case": "UPPER",
+          "used_for": "Topic kicker above a step title"
+        },
+        {
+          "style": "Slide/Label · Pill 24 SemiBold",
+          "size": 24,
+          "weight": "SemiBold",
+          "line_height": "100–120%",
+          "tracking": "0 / −1%",
+          "used_for": "Pills (UPPER), step pills, card headings"
+        },
+        {
+          "style": "Slide/Body 24 Medium",
+          "size": 24,
+          "weight": "Medium",
+          "used_for": "Card body: minimum body size"
+        },
+        {
+          "style": "Slide/Caption 20 · Footnote 16",
+          "size": "20 SemiBold / 16 Medium",
+          "line_height": "135%",
+          "used_for": "Grid captions, sources: absolute minimum 14"
+        }
+      ]
+    },
+    "source": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P018 · node 312:1997"
+  },
+  "SD-004": {
+    "statement": "No text overlapping shapes.",
+    "check": "automatic",
+    "values": {},
+    "source": "Handoff and PRD, 2026-12-23 (starter rule)"
+  },
   "SD-008": {
     "statement": "Statement slides (T11 dark, T12 light): the text box is fixed at 1400 × 980 at x 260, y 50, aligned centre horizontally and middle vertically. Long statements wrap to the next line and stay centred both ways.",
+    "check": "automatic",
     "values": {
       "templates": {
         "T11": "dark",
@@ -313,6 +1048,7 @@ var RULES = {
   },
   "SD-009": {
     "statement": "The session introduction (T39) hero image is always 860 × 980, at x 1010, y 50.",
+    "check": "automatic",
     "values": {
       "template": "T39",
       "width_px": 860,
@@ -325,6 +1061,7 @@ var RULES = {
   },
   "SD-011": {
     "statement": "On the agenda slide (T08), the topic row level with the session card (y 664) always gets one straight arrow. 5 topics: row 4 is straight (three above, one below). 4 topics: row 3 (two above, one below). 3 topics: row 2 (one above, one below).",
+    "check": "automatic",
     "values": {
       "template": "T08",
       "straight_arrow_row_by_topic_count": {
@@ -368,6 +1105,7 @@ var RULES = {
   },
   "SD-013": {
     "statement": "Agenda arrows are dashed lines with arrowheads: 3 px, dash 12-10, Gray 300, radius 24 at the elbows. Every branch starts on the straight line.",
+    "check": "automatic",
     "values": {
       "stroke_px": 3,
       "dash": [
@@ -389,6 +1127,7 @@ var RULES = {
   },
   "SD-181": {
     "statement": "A session has five topics. The agenda slide (T08) also has 4-topic and 3-topic versions because some older sessions have 3 or 4 topics. Use the version that matches the number of topics in the draft.",
+    "check": "automatic",
     "values": {
       "template": "T08",
       "standard_topic_count": 5,
@@ -407,6 +1146,7 @@ var RULES = {
   },
   "SD-182": {
     "statement": "The last session recap slide (T40) uses the same grid as the agenda and adapts to the number of topics in the last session. The row level with the session card (y 664) gets the straight arrow: 5 topics: row 4. 4 topics: row 3. 3 topics: row 2.",
+    "check": "automatic",
     "values": {
       "template": "T40",
       "straight_arrow_row_by_topic_count": {
@@ -442,10 +1182,252 @@ var RULES = {
       "template_node": "312:1317"
     },
     "source": "Vignesh Pillai, 2026-12-23 (answers to the open questions)"
+  },
+  "SD-017": {
+    "statement": "On progress slides (T09) and the session summary (T35), topic boxes sit at the same heights as the boxes on the agenda (T08), so the slides line up when you click through.",
+    "check": "automatic",
+    "values": {
+      "row_y": [
+        214.5,
+        347.5,
+        480.5,
+        613.5,
+        746.5
+      ],
+      "row_pitch_px": 133,
+      "x_on_T08": 1025,
+      "x_on_T09_T35": 947,
+      "template_node_T09": "343:7228"
+    },
+    "source": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P052 · node 312:3906"
+  },
+  "SD-016": {
+    "statement": "Session cards have three colour states. Current: accent (purple in ARCHI). Completed: Success green. Other sessions: grey, with the whole card at 40% opacity.",
+    "check": "automatic",
+    "values": {
+      "current": {
+        "pill": "accent 500",
+        "disc": "accent 100",
+        "icon": "accent 300"
+      },
+      "completed": {
+        "pill": "Success 500",
+        "disc": "Success 100",
+        "icon": "Success 300"
+      },
+      "other": {
+        "pill": "Gray 400",
+        "disc": "Gray 100",
+        "icon": "Gray 300",
+        "card_opacity": 0.4
+      },
+      "card": {
+        "width_px": 366,
+        "height_px": 214,
+        "box_fill": "Gray 50",
+        "radius_px": 16
+      }
+    },
+    "source": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P033 · node 312:2734"
+  },
+  "SD-093": {
+    "statement": "T07 Module sessions (A · B · C): Three versions. A · All sessions: every session card in the current (purple) state, no pointer. B · Last session: sessions 2+ only; previous session card green with a green \"Last Session\" pointer; every other card at 40% with Gray pills. C · You are here: session 1 only; session 1 card purple with a purple \"You are here!\" pointer; every other card at 40% with Gray pills. B and C are never used in the same session. Connectors are dashed with arrowheads. Session 1: A → C → T39. Session 2 onwards: A → B → T40 → recap → T39.",
+    "check": "automatic",
+    "values": {
+      "versions": {
+        "A": "All sessions",
+        "B": "Last session (sessions 2+)",
+        "C": "You are here (session 1)"
+      },
+      "order_session_1": [
+        "T07 A",
+        "T07 C",
+        "T39"
+      ],
+      "order_session_2_plus": [
+        "T07 A",
+        "T07 B",
+        "T40",
+        "T39"
+      ]
+    },
+    "source": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P050 · node 312:3635"
+  },
+  "SD-025": {
+    "statement": "Every track-coloured property is bound to a Track variable (accent/25–950, secondary/25–950). No raw hex on slides. Never mix two tracks' accents.",
+    "check": "automatic",
+    "values": {
+      "variable_collection": "Track",
+      "modes": [
+        "ARCHI",
+        "MEP",
+        "CIVIL"
+      ]
+    },
+    "source": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P010 · node 312:1617"
+  },
+  "SD-019": {
+    "statement": "Images and screenshots have a 3 px Gray 300 stroke, inside, with corner smoothing 100%.",
+    "check": "automatic",
+    "values": {
+      "border_px": 3,
+      "colour": {
+        "name": "Gray 300",
+        "hex": "#D0D5DD"
+      },
+      "stroke_align": "inside",
+      "corner_smoothing_percent": 100
+    },
+    "source": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P021 · node 312:2277"
+  },
+  "SD-048": {
+    "statement": "Image and screenshot corner radius goes by the shorter side: 800 px or more → 24; 300–799 px → 16; under 300 px → 8. Corner smoothing 100%. Radius 0 only for edge-to-edge images, illustrations, or inside a masked card.",
+    "check": "automatic",
+    "values": {
+      "short_side_800_plus": 24,
+      "short_side_300_to_799": 16,
+      "short_side_under_300": 8,
+      "corner_smoothing_percent": 100
+    },
+    "source": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P099 · node 312:7955"
+  },
+  "SD-018": {
+    "statement": "House rules (T03) has no \"Keep your mobile handy\" rule. Exactly three rules.",
+    "check": "automatic",
+    "values": {
+      "template": "T03",
+      "banned_text": [
+        "Keep your mobile handy"
+      ],
+      "rule_count": 3
+    },
+    "source": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P046 · node 312:3237"
+  },
+  "SD-021": {
+    "statement": "Starter slides do not include \"Put all your questions in the chat box\".",
+    "check": "automatic",
+    "values": {
+      "banned_text": [
+        "Put all your questions in the chat box"
+      ]
+    },
+    "source": "Vignesh Pillai, 2026-12-23 (answers to the open questions)"
+  },
+  "SD-002": {
+    "statement": "No \"Let's summarise what we learned\" slides between topics.",
+    "check": "automatic",
+    "values": {
+      "banned_text": [
+        "Let's summarise what we learned"
+      ]
+    },
+    "source": "Vignesh Pillai, 2026-12-23 (answers to the open questions)"
+  },
+  "SD-001": {
+    "statement": "No student activity slides.",
+    "check": "person",
+    "values": {},
+    "source": "Vignesh Pillai, 2026-12-23 (answers to the open questions)"
+  },
+  "SD-003": {
+    "statement": "No extra topics are added beyond what the draft has.",
+    "check": "draft-file",
+    "values": {},
+    "source": "Vignesh Pillai, 2026-12-23 (answers to the open questions)"
+  },
+  "SD-005": {
+    "statement": "Image order must never change from the draft.",
+    "check": "draft-file",
+    "values": {},
+    "source": "Vignesh Pillai, 2026-12-23 (answers to the open questions)"
+  },
+  "SD-006": {
+    "statement": "Demo slides stay where the draft has them and are never skipped.",
+    "check": "draft-file",
+    "values": {},
+    "source": "Vignesh Pillai, 2026-12-23 (answers to the open questions)"
+  },
+  "SD-015": {
+    "statement": "The agenda uses the topic names exactly as in the draft. One line each: rewrite, do not shrink.",
+    "check": "draft-file",
+    "values": {},
+    "source": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P051 · node 312:3766"
   }
 };
 
-var BUILD_INFO = "Rules built in: SD-030, SD-008, SD-009, SD-011, SD-013, SD-181, SD-182";
+// ---- colours used by the checks, copied from brand/learning-content/tokens.json
+
+var COLOURS = {
+  "palette": {
+    "Gray": {
+      "25": "#FCFCFD",
+      "50": "#F9FAFB",
+      "100": "#F2F4F7",
+      "200": "#EAECF0",
+      "300": "#D0D5DD",
+      "400": "#98A2B3",
+      "500": "#667085",
+      "600": "#475467",
+      "700": "#344054",
+      "800": "#1D2939",
+      "900": "#101828",
+      "950": "#0C111D"
+    },
+    "Success": {
+      "100": "#D1FADF",
+      "500": "#12B76A"
+    },
+    "Purple": {
+      "25": "#FAFAFF",
+      "50": "#F4F3FF",
+      "100": "#EBE9FE",
+      "200": "#D9D6FE",
+      "300": "#BDB4FE",
+      "400": "#9B8AFB",
+      "500": "#7A5AF8",
+      "600": "#6938EF",
+      "700": "#5925DC",
+      "800": "#4A1FB8",
+      "900": "#3E1C96",
+      "950": "#27115F"
+    },
+    "Rose": {
+      "25": "#FFF5F6",
+      "50": "#FFF1F3",
+      "100": "#FFE4E8",
+      "200": "#FECDD6",
+      "300": "#FEA3B4",
+      "400": "#FD6F8E",
+      "500": "#F63D68",
+      "600": "#E31B54",
+      "700": "#C01048",
+      "800": "#A11043",
+      "900": "#89123E",
+      "950": "#510B24"
+    },
+    "Teal": {
+      "25": "#F6FEFC",
+      "50": "#F0FDF9",
+      "100": "#CCFBEF",
+      "200": "#99F6E0",
+      "300": "#5FE9D0",
+      "400": "#2ED3B7",
+      "500": "#15B79E",
+      "600": "#0E9384",
+      "700": "#107569",
+      "800": "#125D56",
+      "900": "#134E48",
+      "950": "#0A2926"
+    }
+  },
+  "tracks": {
+    "ARCHI": "Purple",
+    "MEP": "Rose",
+    "CIVIL": "Teal"
+  }
+};
+
+var BUILD_INFO = "Rules built in: SD-161, SD-030, SD-027, SD-177, SD-038, SD-034, SD-004, SD-008, SD-009, SD-011, SD-013, SD-181, SD-182, SD-017, SD-016, SD-093, SD-025, SD-019, SD-048, SD-018, SD-021, SD-002, SD-001, SD-003, SD-005, SD-006, SD-015";
 
 // ---- plugin/main.js
 
@@ -475,16 +1457,20 @@ async function mainComponentName(node) {
 
 // Which template is this slide? Looks at the slide itself, then at a full-size template placed inside it, then at the slide's name.
 async function findTemplate(slide) {
-  var names = [await mainComponentName(slide)];
+  var names = [await mainComponentName(slide)], offsets = [null];
+  var origin = slide.absoluteBoundingBox || { x: slide.absoluteTransform[0][2], y: slide.absoluteTransform[1][2] };
   if ('children' in slide) {
     for (var i = 0; i < slide.children.length; i++) {
       var child = slide.children[i];
-      if (child.type === 'INSTANCE' && Math.abs(child.width - SLIDE_W) < 1 && Math.abs(child.height - SLIDE_H) < 1) names.push(await mainComponentName(child));
+      if (child.type === 'INSTANCE' && Math.abs(child.width - SLIDE_W) < 1 && Math.abs(child.height - SLIDE_H) < 1) {
+        names.push(await mainComponentName(child));
+        offsets.push({ x: box(child, origin).x, y: box(child, origin).y });
+      }
     }
   }
   names.push(slide.name);
-  for (var j = 0; j < names.length; j++) { if (templateCode(names[j])) return { code: templateCode(names[j]), name: names[j] }; }
-  return { code: null, name: null };
+  for (var j = 0; j < names.length; j++) { if (templateCode(names[j])) return { code: templateCode(names[j]), name: names[j], offset: offsets[j] || null }; }
+  return { code: null, name: null, offset: null };
 }
 
 function box(node, origin) {
@@ -494,18 +1480,68 @@ function box(node, origin) {
   return { x: t[0][2] - origin.x, y: t[1][2] - origin.y, width: node.width, height: node.height };
 }
 
-function describe(node, parentId, origin) {
+function toHex(c) {
+  return '#' + [c.r, c.g, c.b].map(function (v) { var h = Math.round(v * 255).toString(16).toUpperCase(); return h.length === 1 ? '0' + h : h; }).join('');
+}
+
+// Visible colours of a fill list. A gradient counts as the average of its colour stops.
+function fillColours(fills) {
+  if (!Array.isArray(fills)) return [];
+  var out = [];
+  fills.forEach(function (f) {
+    if (f.visible === false || (f.opacity !== undefined && f.opacity < 0.5)) return;
+    if (f.type === 'SOLID') out.push(toHex(f.color));
+    else if (f.gradientStops && f.gradientStops.length) {
+      var sum = { r: 0, g: 0, b: 0 };
+      f.gradientStops.forEach(function (s) { sum.r += s.color.r; sum.g += s.color.g; sum.b += s.color.b; });
+      var n = f.gradientStops.length;
+      out.push(toHex({ r: sum.r / n, g: sum.g / n, b: sum.b / n }));
+    }
+  });
+  return out;
+}
+
+var styleNames = {};
+async function styleName(id) {
+  if (!id || typeof id !== 'string') return '';
+  if (!(id in styleNames)) {
+    var style = await figma.getStyleByIdAsync(id);
+    styleNames[id] = style ? style.name : '';
+  }
+  return styleNames[id];
+}
+
+function unique(list) { return list.filter(function (v, i) { return list.indexOf(v) === i; }); }
+
+async function describe(node, parentId, origin) {
   var b = box(node, origin);
   var d = { id: node.id, parentId: parentId, name: node.name, type: node.type, x: b.x, y: b.y, width: b.width, height: b.height };
+  if ('opacity' in node) d.opacity = node.opacity;
+  if ('clipsContent' in node) d.clips = node.clipsContent;
+  if ('cornerRadius' in node) d.cornerRadius = typeof node.cornerRadius === 'number' ? node.cornerRadius : null;
+  if ('cornerSmoothing' in node && typeof node.cornerSmoothing === 'number') d.cornerSmoothing = node.cornerSmoothing;
+  if ('strokes' in node && Array.isArray(node.strokes)) {
+    var strokes = fillColours(node.strokes);
+    if (strokes.length) d.stroke = { hex: strokes[0], weight: typeof node.strokeWeight === 'number' ? node.strokeWeight : null, align: node.strokeAlign };
+  }
   if (node.type === 'TEXT') {
-    var len = node.characters.length;
-    var fonts = len ? node.getRangeAllFontNames(0, len) : (node.fontName === figma.mixed ? [] : [node.fontName]);
-    d.fonts = fonts.map(function (f) { return f.family; });
-    d.fontSizes = len ? node.getRangeAllFontSizes(0, len) : [];
+    var segments = node.characters.length ? node.getStyledTextSegments(['fontName', 'fontSize', 'fills', 'textStyleId']) : [];
+    var styles = [], colours = [];
+    for (var i = 0; i < segments.length; i++) {
+      styles.push(await styleName(segments[i].textStyleId));
+      colours = colours.concat(fillColours(segments[i].fills));
+    }
+    d.characters = node.characters;
+    d.fonts = unique(segments.map(function (s) { return s.fontName.family; }));
+    d.fontSizes = unique(segments.map(function (s) { return s.fontSize; }));
+    d.textStyles = unique(styles);
+    d.textColors = unique(colours);
     d.alignH = node.textAlignHorizontal;
     d.alignV = node.textAlignVertical;
-  }
-  if ('fills' in node && Array.isArray(node.fills)) {
+    var r = node.absoluteRenderBounds;
+    if (r) d.ink = { x: r.x - origin.x, y: r.y - origin.y, width: r.width, height: r.height };
+  } else if ('fills' in node && Array.isArray(node.fills)) {
+    d.fills = fillColours(node.fills);
     d.hasImageFill = node.fills.some(function (f) { return f.type === 'IMAGE' && f.visible !== false; });
   }
   return d;
@@ -515,16 +1551,19 @@ async function snapshot(slide) {
   var b = slide.absoluteBoundingBox || { x: slide.absoluteTransform[0][2], y: slide.absoluteTransform[1][2] };
   var origin = { x: b.x, y: b.y };
   var nodes = [];
-  (function walk(node, parentId) {
+  async function walk(node, parentId) {
     if (!('children' in node)) return;
-    node.children.forEach(function (child) {
-      if (child.visible === false) return;
-      nodes.push(describe(child, parentId, origin));
-      walk(child, child.id);
-    });
-  })(slide, null);
+    for (var i = 0; i < node.children.length; i++) {
+      var child = node.children[i];
+      if (child.visible === false) continue;
+      nodes.push(await describe(child, parentId, origin));
+      await walk(child, child.id);
+    }
+  }
+  await walk(slide, null);
   var template = await findTemplate(slide);
-  return { id: slide.id, name: slide.name, width: slide.width, height: slide.height, template: template.code, templateName: template.name, nodes: nodes };
+  return { id: slide.id, name: slide.name, width: slide.width, height: slide.height, fills: fillColours(slide.fills),
+    template: template.code, templateName: template.name, templateOffset: template.offset, nodes: nodes };
 }
 
 function isSlide(node) {
@@ -543,6 +1582,11 @@ function collectSlides(scope) {
       else if (node.type === 'FRAME' || node.type === 'COMPONENT' || node.type === 'INSTANCE') skipped++;
     });
   })(start);
+  // Deck order: top row first, left to right within a row.
+  slides.sort(function (a, b) {
+    var pa = a.absoluteTransform, pb = b.absoluteTransform;
+    return Math.abs(pa[1][2] - pb[1][2]) > SLIDE_H / 2 ? pa[1][2] - pb[1][2] : pa[0][2] - pb[0][2];
+  });
   return { slides: slides, skipped: skipped };
 }
 
@@ -550,10 +1594,12 @@ async function run(scope) {
   var found = collectSlides(scope);
   var snapshots = [];
   for (var i = 0; i < found.slides.length; i++) {
-    snapshots.push(await snapshot(found.slides[i]));
+    var shot = await snapshot(found.slides[i]);
+    shot.index = i;
+    snapshots.push(shot);
     if (i % 10 === 0) figma.ui.postMessage({ type: 'progress', done: i + 1, total: found.slides.length });
   }
-  var findings = runChecks(snapshots, RULES);
+  var findings = runChecks(snapshots, RULES, COLOURS);
   figma.ui.postMessage({
     type: 'result',
     scope: scope,
@@ -562,6 +1608,7 @@ async function run(scope) {
     skipped: found.skipped,
     findings: findings,
     checks: CHECKS.map(function (c) { return { id: c.id, title: c.title, rules: c.rules }; }),
+    byHand: BY_HAND,
     rules: RULES,
     builtFrom: BUILD_INFO
   });

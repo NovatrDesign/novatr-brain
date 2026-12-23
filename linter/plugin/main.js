@@ -24,16 +24,20 @@ async function mainComponentName(node) {
 
 // Which template is this slide? Looks at the slide itself, then at a full-size template placed inside it, then at the slide's name.
 async function findTemplate(slide) {
-  var names = [await mainComponentName(slide)];
+  var names = [await mainComponentName(slide)], offsets = [null];
+  var origin = slide.absoluteBoundingBox || { x: slide.absoluteTransform[0][2], y: slide.absoluteTransform[1][2] };
   if ('children' in slide) {
     for (var i = 0; i < slide.children.length; i++) {
       var child = slide.children[i];
-      if (child.type === 'INSTANCE' && Math.abs(child.width - SLIDE_W) < 1 && Math.abs(child.height - SLIDE_H) < 1) names.push(await mainComponentName(child));
+      if (child.type === 'INSTANCE' && Math.abs(child.width - SLIDE_W) < 1 && Math.abs(child.height - SLIDE_H) < 1) {
+        names.push(await mainComponentName(child));
+        offsets.push({ x: box(child, origin).x, y: box(child, origin).y });
+      }
     }
   }
   names.push(slide.name);
-  for (var j = 0; j < names.length; j++) { if (templateCode(names[j])) return { code: templateCode(names[j]), name: names[j] }; }
-  return { code: null, name: null };
+  for (var j = 0; j < names.length; j++) { if (templateCode(names[j])) return { code: templateCode(names[j]), name: names[j], offset: offsets[j] || null }; }
+  return { code: null, name: null, offset: null };
 }
 
 function box(node, origin) {
@@ -43,18 +47,68 @@ function box(node, origin) {
   return { x: t[0][2] - origin.x, y: t[1][2] - origin.y, width: node.width, height: node.height };
 }
 
-function describe(node, parentId, origin) {
+function toHex(c) {
+  return '#' + [c.r, c.g, c.b].map(function (v) { var h = Math.round(v * 255).toString(16).toUpperCase(); return h.length === 1 ? '0' + h : h; }).join('');
+}
+
+// Visible colours of a fill list. A gradient counts as the average of its colour stops.
+function fillColours(fills) {
+  if (!Array.isArray(fills)) return [];
+  var out = [];
+  fills.forEach(function (f) {
+    if (f.visible === false || (f.opacity !== undefined && f.opacity < 0.5)) return;
+    if (f.type === 'SOLID') out.push(toHex(f.color));
+    else if (f.gradientStops && f.gradientStops.length) {
+      var sum = { r: 0, g: 0, b: 0 };
+      f.gradientStops.forEach(function (s) { sum.r += s.color.r; sum.g += s.color.g; sum.b += s.color.b; });
+      var n = f.gradientStops.length;
+      out.push(toHex({ r: sum.r / n, g: sum.g / n, b: sum.b / n }));
+    }
+  });
+  return out;
+}
+
+var styleNames = {};
+async function styleName(id) {
+  if (!id || typeof id !== 'string') return '';
+  if (!(id in styleNames)) {
+    var style = await figma.getStyleByIdAsync(id);
+    styleNames[id] = style ? style.name : '';
+  }
+  return styleNames[id];
+}
+
+function unique(list) { return list.filter(function (v, i) { return list.indexOf(v) === i; }); }
+
+async function describe(node, parentId, origin) {
   var b = box(node, origin);
   var d = { id: node.id, parentId: parentId, name: node.name, type: node.type, x: b.x, y: b.y, width: b.width, height: b.height };
+  if ('opacity' in node) d.opacity = node.opacity;
+  if ('clipsContent' in node) d.clips = node.clipsContent;
+  if ('cornerRadius' in node) d.cornerRadius = typeof node.cornerRadius === 'number' ? node.cornerRadius : null;
+  if ('cornerSmoothing' in node && typeof node.cornerSmoothing === 'number') d.cornerSmoothing = node.cornerSmoothing;
+  if ('strokes' in node && Array.isArray(node.strokes)) {
+    var strokes = fillColours(node.strokes);
+    if (strokes.length) d.stroke = { hex: strokes[0], weight: typeof node.strokeWeight === 'number' ? node.strokeWeight : null, align: node.strokeAlign };
+  }
   if (node.type === 'TEXT') {
-    var len = node.characters.length;
-    var fonts = len ? node.getRangeAllFontNames(0, len) : (node.fontName === figma.mixed ? [] : [node.fontName]);
-    d.fonts = fonts.map(function (f) { return f.family; });
-    d.fontSizes = len ? node.getRangeAllFontSizes(0, len) : [];
+    var segments = node.characters.length ? node.getStyledTextSegments(['fontName', 'fontSize', 'fills', 'textStyleId']) : [];
+    var styles = [], colours = [];
+    for (var i = 0; i < segments.length; i++) {
+      styles.push(await styleName(segments[i].textStyleId));
+      colours = colours.concat(fillColours(segments[i].fills));
+    }
+    d.characters = node.characters;
+    d.fonts = unique(segments.map(function (s) { return s.fontName.family; }));
+    d.fontSizes = unique(segments.map(function (s) { return s.fontSize; }));
+    d.textStyles = unique(styles);
+    d.textColors = unique(colours);
     d.alignH = node.textAlignHorizontal;
     d.alignV = node.textAlignVertical;
-  }
-  if ('fills' in node && Array.isArray(node.fills)) {
+    var r = node.absoluteRenderBounds;
+    if (r) d.ink = { x: r.x - origin.x, y: r.y - origin.y, width: r.width, height: r.height };
+  } else if ('fills' in node && Array.isArray(node.fills)) {
+    d.fills = fillColours(node.fills);
     d.hasImageFill = node.fills.some(function (f) { return f.type === 'IMAGE' && f.visible !== false; });
   }
   return d;
@@ -64,16 +118,19 @@ async function snapshot(slide) {
   var b = slide.absoluteBoundingBox || { x: slide.absoluteTransform[0][2], y: slide.absoluteTransform[1][2] };
   var origin = { x: b.x, y: b.y };
   var nodes = [];
-  (function walk(node, parentId) {
+  async function walk(node, parentId) {
     if (!('children' in node)) return;
-    node.children.forEach(function (child) {
-      if (child.visible === false) return;
-      nodes.push(describe(child, parentId, origin));
-      walk(child, child.id);
-    });
-  })(slide, null);
+    for (var i = 0; i < node.children.length; i++) {
+      var child = node.children[i];
+      if (child.visible === false) continue;
+      nodes.push(await describe(child, parentId, origin));
+      await walk(child, child.id);
+    }
+  }
+  await walk(slide, null);
   var template = await findTemplate(slide);
-  return { id: slide.id, name: slide.name, width: slide.width, height: slide.height, template: template.code, templateName: template.name, nodes: nodes };
+  return { id: slide.id, name: slide.name, width: slide.width, height: slide.height, fills: fillColours(slide.fills),
+    template: template.code, templateName: template.name, templateOffset: template.offset, nodes: nodes };
 }
 
 function isSlide(node) {
@@ -92,6 +149,11 @@ function collectSlides(scope) {
       else if (node.type === 'FRAME' || node.type === 'COMPONENT' || node.type === 'INSTANCE') skipped++;
     });
   })(start);
+  // Deck order: top row first, left to right within a row.
+  slides.sort(function (a, b) {
+    var pa = a.absoluteTransform, pb = b.absoluteTransform;
+    return Math.abs(pa[1][2] - pb[1][2]) > SLIDE_H / 2 ? pa[1][2] - pb[1][2] : pa[0][2] - pb[0][2];
+  });
   return { slides: slides, skipped: skipped };
 }
 
@@ -99,10 +161,12 @@ async function run(scope) {
   var found = collectSlides(scope);
   var snapshots = [];
   for (var i = 0; i < found.slides.length; i++) {
-    snapshots.push(await snapshot(found.slides[i]));
+    var shot = await snapshot(found.slides[i]);
+    shot.index = i;
+    snapshots.push(shot);
     if (i % 10 === 0) figma.ui.postMessage({ type: 'progress', done: i + 1, total: found.slides.length });
   }
-  var findings = runChecks(snapshots, RULES);
+  var findings = runChecks(snapshots, RULES, COLOURS);
   figma.ui.postMessage({
     type: 'result',
     scope: scope,
@@ -111,6 +175,7 @@ async function run(scope) {
     skipped: found.skipped,
     findings: findings,
     checks: CHECKS.map(function (c) { return { id: c.id, title: c.title, rules: c.rules }; }),
+    byHand: BY_HAND,
     rules: RULES,
     builtFrom: BUILD_INFO
   });

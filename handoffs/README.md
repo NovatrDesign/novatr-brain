@@ -12,8 +12,8 @@ Part A: the Brain
 5. Skills written, then tested by answering sample questions using only the repo. **Done 2026-12-23, waiting for check-in. Test record: `skills/TESTS.md`.**
 
 Part B: Playbook Linter (starts only after Part A milestone 2)
-1. Plugin skeleton and three checks, with install steps. **Done 2026-12-23, waiting for check-in. Not yet run inside Figma.**
-2. All version 1 checks.
+1. Plugin skeleton and three checks, with install steps. Done 2026-12-23.
+2. All version 1 checks. **Done 2026-12-23, waiting for check-in. 74 automatic tests pass; not yet run inside Figma.**
 3. Run on the ETABS and STAAD.Pro decks; fix false alarms.
 4. One-click fixes.
 
