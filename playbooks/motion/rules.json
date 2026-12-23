@@ -2,7 +2,7 @@
   "playbook": "motion",
   "title": "Motion rules",
   "figma_source": null,
-  "source_note": "Rules come from the handoff of 2026-12-23. To be extracted in milestone 4.",
+  "source_note": "Rules come from the handoff of 2026-12-23. No motion source could be read in milestone 4: the motion-design repo (Novatr Motion Kit) is outside this session's access, and none of the Figma files given holds these rules. All rules stay unverified.",
   "rules": [
     {
       "id": "MO-001",
@@ -23,7 +23,8 @@
         "figma_node": null,
         "verified": false
       },
-      "status": "active"
+      "status": "active",
+      "notes": "CONFLICT: the Video Production Playbook (January 2024) says all videos are made at 60 fps (VD-002). Vignesh to say which stands."
     },
     {
       "id": "MO-002",
@@ -60,7 +61,8 @@
         "figma_node": null,
         "verified": false
       },
-      "status": "active"
+      "status": "active",
+      "notes": "The Video Production Playbook allows blur \"within reasonable limits\" for videos in general (VD-016)."
     }
   ]
 }

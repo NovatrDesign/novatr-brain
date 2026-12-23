@@ -7,8 +7,8 @@ Copy `TEMPLATE.md`, name it `YYYY-MM-DD-short-title.md`, and fill it in whenever
 Part A: the Brain
 1. Repo skeleton, rule format, build script, starter rules entered. Done 2026-12-23.
 2. Session deck playbook fully extracted from Figma. Done 2026-12-23 (questions in `playbooks/session-decks/README.md` still open).
-3. Read asset, imagery and video playbooks extracted. **Done 2026-12-23, waiting for check-in.**
-4. Novatr for Work and motion rules and tokens extracted.
+3. Read asset, imagery and video playbooks extracted. Done 2026-12-23 (questions in each playbook README still open).
+4. Novatr for Work and motion rules and tokens extracted. **Partly done 2026-12-23: no written source found for either. Waiting for Vignesh (see `playbooks/novatr-for-work/README.md` and `playbooks/motion/README.md`).**
 5. Skills written, then tested by answering sample questions using only the repo.
 
 Part B: Playbook Linter (starts only after Part A milestone 2)
@@ -26,9 +26,9 @@ Part B: Playbook Linter (starts only after Part A milestone 2)
 | Novatr Image Generation Playbook | https://www.figma.com/design/Zy4BYrf4eUBn7cVOnSdv4w/Novatr-Image-Generation-Playbook | Imagery rules and prompts (milestone 3, done) |
 | Learning Design Playbook_Video | https://www.figma.com/design/vCz51dWIGsLoTwpmI52om2/Learning-Design-Playbook_Video | Opened in milestone 3. Looks like an older copy (v1.1) of the Learning Design Playbook; nothing taken from it |
 | Video Production Playbook | https://www.figma.com/design/gZW92mNsYaCUWlNuevXCPK/Video-Production-Playbook | Video rules (milestone 3, done; "Playbook" page only) |
-| Video Engine - Screens | https://www.figma.com/design/qWooaYkvULZ9rlNQ38s94S/Video-Engine---Screens | Not opened yet |
-| Sketch - Full Library | https://www.figma.com/design/uZDTkeGoD0WnaEJMrapZXg/Sketch---Full-Library | Not opened yet |
-| Novatr for work - Landing Page Explorations | https://www.figma.com/design/k3LSYR8jGp0aHvGSz7rWdr/Novatr-%7C-for-work---Landing-Page-Explorations | Milestone 4 (not opened yet) |
+| Video Engine - Screens | https://www.figma.com/design/qWooaYkvULZ9rlNQ38s94S/Video-Engine---Screens | Opened in milestone 4. Screens of the LUE video tool; no rules taken |
+| Sketch - Full Library | https://www.figma.com/design/uZDTkeGoD0WnaEJMrapZXg/Sketch---Full-Library | Opened in milestone 4 (README and Motion pages). Mascot library, still Draft; no rules taken |
+| Novatr for work - Landing Page Explorations | https://www.figma.com/design/k3LSYR8jGp0aHvGSz7rWdr/Novatr-%7C-for-work---Landing-Page-Explorations | Milestone 4. Page designs only, no rules page; observed values in `brand/novatr-for-work/tokens.json` |
 | Learning Design Repo | https://www.figma.com/design/ECqp7tFFYKMZfflt6WjmYs/Learning-Design-Repo | Finished decks and Read assets (examples, not rules) |
 | LUE - Content Assets | https://www.figma.com/design/CeJMtTHanlAAUXYAWhaTWo/LUE---Content-Assets | Sample and test decks |
 

@@ -16,7 +16,7 @@
     {
       "playbook": "novatr-for-work",
       "title": "Novatr for Work design rules",
-      "figma_source": null,
+      "figma_source": "https://www.figma.com/design/k3LSYR8jGp0aHvGSz7rWdr/Novatr-%7C-for-work---Landing-Page-Explorations",
       "rule_count": 6
     },
     {
@@ -1839,6 +1839,7 @@
         "verified": false
       },
       "status": "active",
+      "notes": "CONFLICT: the Video Production Playbook (January 2024) says all videos are made at 60 fps (VD-002). Vignesh to say which stands.",
       "playbook": "motion"
     },
     {
@@ -1878,6 +1879,7 @@
         "verified": false
       },
       "status": "active",
+      "notes": "The Video Production Playbook allows blur \"within reasonable limits\" for videos in general (VD-016).",
       "playbook": "motion"
     },
     {
@@ -1903,6 +1905,7 @@
         "verified": false
       },
       "status": "active",
+      "notes": "Seen in Figma 2026-12-23: Figtree is the main font on both designs. An italic serif accent is used in landing page headings (\"your data.\"), but the Figma tool reports it as Times New Roman Italic, so Marjorie could not be confirmed there; a layer named \"Subheading (Marjorie Italic)\" exists in the older explorations (714:15). DIFFERENCE: the Challenge page also uses Inter in its \"Caption S\" text styles.",
       "playbook": "novatr-for-work"
     },
     {
@@ -1925,6 +1928,7 @@
         "verified": false
       },
       "status": "active",
+      "notes": "Seen in Figma 2026-12-23: on the v04 landing page, body and small text are at −2% (18 px → −0.36), H2 at about −4.1% (64 px → −2.612) and the hero heading at −4.5% (106.56 px → −4.7952), slightly past −4%. DIFFERENCE: on the Challenge page, heading styles are at −2 and body styles are at 0.",
       "playbook": "novatr-for-work"
     },
     {
@@ -1949,7 +1953,7 @@
         "verified": false
       },
       "status": "active",
-      "notes": "Palette colour values are not in the handoff. To be extracted in milestone 4.",
+      "notes": "Palette colour values are not in the handoff. To be extracted in milestone 4. Seen in Figma 2026-12-23: no colour or variable named \"Mist\" was found in the pages read. The Challenge page uses the \"Blue dark\" and \"Gray Cool\" scales (values in brand/novatr-for-work/tokens.json). The landing page uses unlinked blues such as #2f6bf2, #3b5bdb and #2b54b8. No Gold values were seen. Vignesh to say which colours make up \"Mist blue\".",
       "playbook": "novatr-for-work"
     },
     {
@@ -1973,6 +1977,7 @@
         "verified": false
       },
       "status": "active",
+      "notes": "Seen in Figma 2026-12-23: frames are 1440 wide. The Challenge page content sits at x 80 with width 1280 (80 px margins). DIFFERENCE: the v04 landing page data section uses 96 px side padding (content 1248 wide). Column count and gutters could not be read: no layout grid is exposed by the tool.",
       "playbook": "novatr-for-work"
     },
     {
@@ -2002,7 +2007,7 @@
         "verified": false
       },
       "status": "active",
-      "notes": "Subtitle weight is not in the handoff.",
+      "notes": "Subtitle weight is not in the handoff. Seen in Figma 2026-12-23. DIFFERENCE: on the Challenge page the text style \"Heading/H1/Desktop/Medium\" is 48/56 Medium, and 40/48 Medium is \"Heading/H2/Desktop/Medium\". A 20/28 style exists as \"Heading/H6/Desktop/SemiBold\". The landing page hero heading is 106.56 SemiBold and its subtitle 19.44/30.13 Regular. Vignesh to say which page type this rule is for.",
       "playbook": "novatr-for-work"
     },
     {
@@ -2023,6 +2028,7 @@
         "verified": false
       },
       "status": "active",
+      "notes": "Not checked against Figma: spelling was not audited.",
       "playbook": "novatr-for-work"
     },
     {
