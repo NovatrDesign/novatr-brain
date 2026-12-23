@@ -147,7 +147,7 @@ What it still reports on those pages, and looks real:
 - Session cards with a Gray 500 pill instead of Gray 400.
 - One older agenda copy where every topic has its own arrow from the session card (the old design).
 - Pictures with corner radius 32 where the rule says 24 or 16 (about 75). Confirmed real on 2026-12-23: 32 is the old rule.
-- Pictures with no border (about 65). Whether photos need the border is still an open question in `playbooks/session-decks/README.md`.
+- Pictures with no border (about 65). Answered 2026-12-23: photos need the border too, except a picture with a white background and a cut-out main element. The plugin cannot see that, so a picture with no border is a "check" item with a Fix button.
 - Statement text boxes that are narrower than 1400 and sit about 55 px below the middle (18 slides, older template copies).
 
 ### The other six pages (2026-12-23)

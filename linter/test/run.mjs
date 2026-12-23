@@ -101,7 +101,7 @@ expect('purple and rose cards on one slide', change(moduleSessions('A'), (s) => 
 expect('a card with renamed layers is handed to a person', change(agenda(5), (s) => { find(s, 'Label Pill').name = 'Frame 12'; }), [{ rule: 'SD-016', level: 'warning', says: 'by hand' }], true);
 
 console.log('Image and screenshot borders');
-expect('no border', screenshotSlide({ stroke: undefined }), [{ rule: 'SD-019', says: 'has no border' }], true);
+expect('no border at all is a "check" that names the cut-out exception', screenshotSlide({ stroke: undefined }), [{ rule: 'SD-019', level: 'warning', says: 'white background with a cut-out' }], true);
 expect('2 px black border, centred', screenshotSlide({ stroke: { hex: '#000000', weight: 2, align: 'CENTER' } }), [{ rule: 'SD-019', says: 'border is 2 px, border colour is #000000, border is set to center' }], true);
 expect('radius 24 on a picture whose shorter side is 700', screenshotSlide({ cornerRadius: 24 }), [{ rule: 'SD-048', says: 'should be 16' }], true);
 expect('square corners are handed to a person', screenshotSlide({ cornerRadius: 0 }), [{ rule: 'SD-048', level: 'warning', says: 'square corners' }], true);

@@ -455,7 +455,10 @@ var imagesCheck = {
         if (s.align && s.align !== 'INSIDE') bad.push('border is set to ' + s.align.toLowerCase());
       }
       if (bad.length) {
-        out.push(withFix(finding('images', ['SD-019'], 'error', slide, n, label + ' ' + bad.join(', ') + '. It needs a ' + border.border_px + ' px ' + border.colour.name + ' (' + border.colour.hex + ') border, inside.'),
+        // A picture with a white background and a cut-out main element needs no border (SD-019 exception).
+        // The plugin cannot see what a picture shows, so "no border at all" is a "check", not a "must fix".
+        var none = !s;
+        out.push(withFix(finding('images', ['SD-019'], none ? 'warning' : 'error', slide, n, label + ' ' + bad.join(', ') + '. It needs a ' + border.border_px + ' px ' + border.colour.name + ' (' + border.colour.hex + ') border, inside.' + (none && border.exception ? ' Leave it only if the picture has a white background with a cut-out main element.' : '')),
           'Set border', holder.id, { stroke: { hex: border.colour.hex, weight: border.border_px, align: 'INSIDE' } }));
       }
 
@@ -1346,7 +1349,12 @@ var RULES = {
         "hex": "#D0D5DD"
       },
       "stroke_align": "inside",
-      "corner_smoothing_percent": 100
+      "corner_smoothing_percent": 100,
+      "applies_to": [
+        "screenshots",
+        "photos"
+      ],
+      "exception": "An image with a white background and a cut-out-like main element needs no border."
     },
     "source": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P021 · node 312:2277"
   },

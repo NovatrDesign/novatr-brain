@@ -6,6 +6,13 @@ Newest first. Never delete an entry. When a decision is replaced, change its sta
 Format:
 
 ```
+## 2026-12-23: The image border applies to photos too, with one exception
+- Status: active
+- Decided by: Vignesh Pillai (in chat)
+- Decision: The 3 px Gray 300 border (SD-019) applies to screenshots and photos. An image with a white background and a cut-out-like main element needs no border.
+- Why: About 320 pictures in the ETABS and STAAD.Pro decks have no border, so the question was whether photos are covered.
+- Affects: SD-019 (exception added to its values and notes). The Playbook Linter cannot see what a picture shows, so a picture with no border at all is now a "check" item that names the exception, with a Fix button. A wrong border stays "must fix".
+
 ## 2026-12-23: The BIMC decks in the ETABS and STAAD.Pro file are old decks
 - Status: active
 - Decided by: Vignesh Pillai (in chat, after the linter run on all eight session pages)

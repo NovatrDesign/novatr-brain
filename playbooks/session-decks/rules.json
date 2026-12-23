@@ -541,7 +541,12 @@
           "hex": "#D0D5DD"
         },
         "stroke_align": "inside",
-        "corner_smoothing_percent": 100
+        "corner_smoothing_percent": 100,
+        "applies_to": [
+          "screenshots",
+          "photos"
+        ],
+        "exception": "An image with a white background and a cut-out-like main element needs no border."
       },
       "tags": [
         "screenshots",
@@ -553,7 +558,8 @@
         "figma_node": "312:2277",
         "verified": true
       },
-      "status": "active"
+      "status": "active",
+      "notes": "Clarified by Vignesh on 2026-12-23: the border applies to screenshots and photos, except an image that has a white background with a cut-out-like main element. The exception is not written on playbook page P021."
     },
     {
       "id": "SD-020",
