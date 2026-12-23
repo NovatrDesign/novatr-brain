@@ -2,7 +2,7 @@
 
 A Figma plugin that checks a session deck against the Novatr Brain rules and lists what is wrong, slide by slide. It only reads the file, unless you click a **Fix** button on a finding. A fix changes one layer, and Ctrl/Cmd + Z takes it back.
 
-**Status: Part B milestone 4.** All version 1 checks, tested on two pages of the real ETABS and STAAD.Pro file, plus one-click fixes for six kinds of finding. 97 automatic tests pass. **The Fix buttons have not been clicked inside Figma yet**: try them on a copy of a deck first.
+**Status: Part B milestone 4.** All version 1 checks, run on all eight session pages of the real ETABS and STAAD.Pro file (1,312 slides), plus one-click fixes for six kinds of finding. 97 automatic tests pass. **The plugin window and the Fix buttons have not been used inside Figma by a person yet**: try them on a copy of a deck first.
 
 ## What it checks
 
@@ -150,7 +150,30 @@ What it still reports on those pages, and looks real:
 - Pictures with no border (about 65). Whether photos need the border is still an open question in `playbooks/session-decks/README.md`.
 - Statement text boxes that are narrower than 1400 and sit about 55 px below the middle (18 slides, older template copies).
 
-The fixes made after the second page were checked with automatic tests only, not by a third run in Figma.
+### The other six pages (2026-12-23)
+
+Run read-only on M01_LV02, LV03, LV04 and M02_LV02, LV03, LV04: 1,052 slides, no check crashed. This run included every fix made after the first two pages.
+
+| Page | Slides | Must fix | Check | Have a Fix button |
+| --- | --- | --- | --- | --- |
+| M01_LV02 | 187 | 186 | 27 | 77 |
+| M01_LV03 | 134 | 89 | 26 | 51 |
+| M01_LV04 | 160 | 153 | 32 | 100 |
+| M02_LV02 | 235 | 264 | 138 | 221 |
+| M02_LV03 | 157 | 215 | 23 | 162 |
+| M02_LV04 | 179 | 245 | 30 | 193 |
+
+One more false alarm found and fixed: on M02_LV02, 98 "text runs off the slide" warnings on 8 slides were text that a frame cuts off completely, so nobody sees it. Such text is now left alone. The "Check" number for M02_LV02 above includes those 98. This last fix is checked by an automatic test only.
+
+The same patterns repeat on every page:
+
+- Picture corner radius 32 (527 pictures) and pictures with no border (258). Both have a Fix button.
+- Every page holds a BIMC deck built on older template copies: statement text narrower than 1400 and below the middle (89 slides), an agenda where every topic has its own arrow from the session card, 4-topic progress slides whose boxes start at the top row instead of the second row, and a current session card with a grey play disc.
+- "Keep your mobile handy" with four house rules, "Put all your questions in the chat box" and a "Let's summarise what we learned" slide between topics, in every BIMC deck.
+- Progress slides with 6 or 2 topic boxes on two pages.
+- Gray 700 (#344054) text on 5 slides, which SD-027 lists as not allowed.
+
+Not sure yet: on each page 5 to 10 slides warn that the text "Value" partly overlaps "Rectangle 5". This is the title on the small session cards of the last session pointer slide, which crosses a tinted corner shape. It may be the template's own design.
 
 ## Known limits
 

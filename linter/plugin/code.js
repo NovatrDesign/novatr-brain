@@ -1614,6 +1614,9 @@ async function describe(node, parentId, origin) {
     d.alignV = node.textAlignVertical;
     var r = node.absoluteRenderBounds;
     if (r) d.ink = { x: r.x - origin.x, y: r.y - origin.y, width: r.width, height: r.height };
+    // No render bounds means nothing of this text is drawn (a frame cuts it off completely). Nobody can see it,
+    // so give it an empty ink box: the overlap and off-slide checks then leave it alone.
+    else if (r === null) d.ink = { x: d.x, y: d.y, width: 0, height: 0 };
   } else if ('fills' in node && Array.isArray(node.fills)) {
     d.fills = fillColours(node.fills);
     d.hasImageFill = node.fills.some(function (f) { return f.type === 'IMAGE' && f.visible !== false; });

@@ -161,7 +161,9 @@ const frame = (name, x, y, kids) => mk('FRAME', name, x, y, 1920, 1080, { fills:
   mk('INSTANCE', 'T12 · Statement (light)', x, y, 1920, 1080, { getMainComponentAsync: async () => templateT12, children: kids(x, y) })] });
 const goodSlide = frame('BIMA_M01_LV01_07', OX, OY, (x, y) => [
   mk('RECTANGLE', 'Background', x, y, 1920, 1080, { fills: [{ type: 'GRADIENT_LINEAR', gradientStops: [{ color: rgb('#F9FAFB') }, { color: rgb('#F2F4F7') }] }] }),
-  textNode('Statement', x + 260, y + 50, 1400, 980, 'Figtree', '#1D2939', 'S:1')]);
+  textNode('Statement', x + 260, y + 50, 1400, 980, 'Figtree', '#1D2939', 'S:1'),
+  // as in the real STAAD.Pro decks: text that a frame cuts off completely, parked outside the slide
+  Object.assign(textNode('Cut off', x + 2100, y + 50, 400, 200, 'Figtree', '#1D2939', 'S:1'), { absoluteRenderBounds: null })]);
 const badSlide = frame('BIMA_M01_LV01_08', OX + 2000, OY, (x, y) => [
   textNode('Statement', x + 300, y + 50, 1320, 980, 'Inter', '#000000', ''),
   mk('RECTANGLE', 'shot', x + 60, y + 700, 400, 300, { fills: [{ type: 'IMAGE' }], cornerRadius: mixed, strokes: [solid('#D0D5DD')], strokeWeight: 1, strokeAlign: 'INSIDE' }),
