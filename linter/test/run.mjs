@@ -4,12 +4,12 @@
 // Part 2 runs the built plugin file against a pretend Figma, to catch crashes in the Figma code.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import vm from 'node:vm';
-import { runReadChecks } from '../checks/index.js';
+import { runReadChecks, resolveTemplates } from '../checks/index.js';
 import { runChecks } from '../checks/index.js';
 import { loadForChecks } from '../rules-for-checks.mjs';
 import { C, node, text, slide, agenda, progress, statement, sessionIntro, moduleSessions, houseRules, screenshotSlide, find } from './fixtures.mjs';
 
-const { rules: RULES, colours: COLOURS } = loadForChecks();
+const { rules: RULES, colours: COLOURS, templates: TEMPLATES } = loadForChecks();
 
 let failed = 0, passed = 0;
 // wanted: [] means "nothing to report". Otherwise every wanted finding must be there.
@@ -184,6 +184,22 @@ expect('two slides with the same number', change(named([agenda(5), progress(5), 
 {
   const notes = runChecks([change(statement(), (s) => { find(s, 'Statement').textColors = ['#98A2B3']; })], RULES, COLOURS).filter((f) => f.rules.includes('SD-178'));
   check('low contrast is one note per slide, not a warning', notes.length === 1 && notes[0].level === 'info' && /2\.[0-9]:1/.test(notes[0].message), JSON.stringify(notes));
+}
+
+console.log('Templates recognised by name (a library numbered differently from the playbook)');
+{
+  const as = (s, templateName) => Object.assign(s, { templateName, template: /T\d{2}/.exec(templateName)[0] });
+  const same = [as(agenda(5), 'T08 · Today’s agenda (5 topics)'), as(statement('T11'), 'T11 · Section statement (dark)'), as(moduleSessions('B'), 'T07 · Module sessions (B · Last session)')];
+  check('same numbering as the playbook: nothing changes', resolveTemplates(same, TEMPLATES).length === 0 && same.every((s) => !s.templateNote), JSON.stringify(same.map((s) => s.templateNote)));
+  const deck = [as(agenda(5), 'T08 · Today’s agenda (5 topics)'), as(progress(5, 'T36'), 'T36 · Let’s summarise the session'), as(statement(), 'T19 · Summary cards (3×2)'), as(sessionIntro(), 'Template · T40'), as(statement('T11'), 'Template · T11')];
+  const diff = resolveTemplates(deck, TEMPLATES);
+  check('"T36 · Let’s summarise the session" is checked as the playbook\'s T35', deck[1].template === 'T35' && deck[1].templateAsNamed === 'T36', JSON.stringify([deck[1].template, deck[1].templateAsNamed]));
+  check('a template name the playbook does not have is left alone, not guessed', deck[2].template === null && deck[2].templateUncertain === true, JSON.stringify(deck[2].template));
+  check('a copy with only a number, past the first difference, is "cannot tell"', deck[3].template === null && deck[3].templateUncertain === true && /cannot tell/.test(deck[3].templateNote), JSON.stringify(deck[3].templateNote));
+  check('a copy with only a number below the first difference keeps its number', deck[4].template === 'T11' && !deck[4].templateUncertain, JSON.stringify(deck[4].template));
+  const fs = runChecks(deck, RULES, COLOURS);
+  check('the difference is reported once, as something to ask about', diff.length === 2 && fs.filter((f) => /numbers 2 templates differently/.test(f.message)).length === 1, JSON.stringify(diff));
+  check('"cannot tell" slides get a note, not a "no template" warning', !fs.some((f) => f.slideId === deck[3].id && /No library template recognised/.test(f.message)) && fs.some((f) => f.slideId === deck[3].id && f.level === 'info'), '');
 }
 
 console.log('Read assets');

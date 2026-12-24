@@ -2,6 +2,7 @@
 // To add a check: write a file in this folder, import it here and add it to CHECKS.
 import { finding, splitDecks } from './helpers.js';
 import { templateCheck } from './template.js';
+import { resolveTemplates } from './template-names.js';
 import { fontsCheck } from './fonts.js';
 import { textCheck } from './text.js';
 import { overlapCheck } from './overlap.js';
@@ -27,7 +28,7 @@ import { READ_CHECKS } from './read-assets.js';
 
 export var CHECKS = [templateCheck, slideFrameCheck, fontsCheck, textCheck, textFormatCheck, contrastCheck, overlapCheck, fixedSizesCheck, agendaArrowsCheck, topicPositionsCheck,
   sessionCardsCheck, imagesCheck, imageFillCheck, strokesCheck, radiusScaleCheck, effectsCheck, wordmarkCheck, kickersCheck, fixedLayoutsCheck, bannedCheck, sequenceCheck, namingCheck];
-export { READ_CHECKS };
+export { READ_CHECKS, resolveTemplates };
 
 // Rules the plugin cannot check, because they need the draft file or a person's judgement.
 // The window lists them once per run as "check by hand".

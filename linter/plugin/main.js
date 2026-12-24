@@ -222,6 +222,7 @@ async function run(scope) {
     figma.ui.postMessage({ type: 'progress', done: found.slides.length + k + 1, total: total });
   }
   lastSnapshots = { slides: snapshots, assets: assets };
+  resolveTemplates(snapshots, TEMPLATES); // recognise templates by name where the file's library is numbered differently
   var findings = runChecks(snapshots, RULES, COLOURS).concat(runReadChecks(assets, RULES, COLOURS));
   var ignored = await loadIgnored(), hidden = 0;
   findings.forEach(function (f) { f.key = ignoreKeyOf(f); if (ignored[f.key]) { f.ignored = true; hidden++; } });
@@ -231,7 +232,7 @@ async function run(scope) {
     scope: scope,
     page: figma.currentPage.name,
     file: figma.root.name,
-    slides: snapshots.map(function (s) { return { id: s.id, name: s.name, template: s.template, linked: s.templateLinked, kind: 'slide' }; })
+    slides: snapshots.map(function (s) { return { id: s.id, name: s.name, template: s.template || (s.templateAsNamed ? s.templateAsNamed + '?' : null), linked: s.templateLinked, kind: 'slide' }; })
       .concat(assets.map(function (a) { return { id: a.id, name: a.name, template: null, linked: true, kind: 'read' }; })),
     slideCount: snapshots.length,
     assetCount: assets.length,

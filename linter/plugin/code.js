@@ -1077,6 +1077,59 @@ var strokesCheck = {
   }
 };
 
+// ---- checks/template-names.js
+// Works out which playbook template a slide uses, from the template's NAME, not only its number.
+// Why: a deck can be linked to a library that numbers templates differently from the playbook. In the ETABS and
+// STAAD.Pro file (read 2026-12-24) the library calls "Let's summarise the session" T36; the playbook calls it T35.
+// The name is trusted over the number. Nothing is guessed: a copy that carries only a number ("Template · T36")
+// in a file whose library is numbered differently is marked as "cannot tell", and its template checks are skipped.
+//
+// templates: [{ code: "T35", name: "Let’s summarise the session" }, …] from playbooks/session-decks/templates.json
+
+
+function plainTitle(name) {
+  return norm(String(name || '').replace(/\([^)]*\)/g, ' ')).replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
+function splitTemplateName(name) {
+  var m = /^\s*(?:Template\s*[·:\-]\s*)?([TK]\d{2})\b\s*[·:\-]?\s*(.*)$/i.exec(name || '');
+  return m ? { code: m[1].toUpperCase(), title: m[2].trim() } : null;
+}
+
+// Changes the slides in place: sets template (the playbook's code), templateAsNamed, templateUncertain, templateNote.
+function resolveTemplates(slides, templates) {
+  var byTitle = {};
+  templates.forEach(function (t) { byTitle[plainTitle(t.name)] = t.code; });
+  var differences = [], seen = {}, lowestOdd = Infinity;
+  slides.forEach(function (slide) {
+    var parts = splitTemplateName(slide.templateName);
+    if (!parts || !parts.title) return;
+    var playbookCode = byTitle[plainTitle(parts.title)];
+    if (playbookCode === parts.code) return;
+    slide.templateAsNamed = parts.code;
+    if (playbookCode) {
+      slide.template = playbookCode;
+      slide.templateNote = 'This file\'s library calls this template ' + parts.code + ' ("' + parts.title + '"). In the playbook it is ' + playbookCode + ', and it was checked as ' + playbookCode + '.';
+    } else {
+      slide.template = null; slide.templateUncertain = true;
+      slide.templateNote = 'This slide uses "' + parts.code + ' · ' + parts.title + '". The playbook has no template with that name, so the checks tied to a template were skipped.';
+    }
+    if (/^T/.test(parts.code)) lowestOdd = Math.min(lowestOdd, Number(parts.code.slice(1)));
+    var key = parts.code + '|' + parts.title;
+    if (!seen[key]) { seen[key] = true; differences.push(parts.code + ' · ' + parts.title + (playbookCode ? ' is ' + playbookCode + ' in the playbook' : ' is not in the playbook')); }
+  });
+  if (!differences.length) return differences;
+  // Copies that carry only a number, from the first differently numbered template onwards, cannot be told apart.
+  slides.forEach(function (slide) {
+    var parts = splitTemplateName(slide.templateName);
+    if (!parts || parts.title || !/^T/.test(parts.code) || Number(parts.code.slice(1)) < lowestOdd) return;
+    slide.templateAsNamed = parts.code; slide.template = null; slide.templateUncertain = true;
+    slide.templateNote = 'This copy is only named "' + slide.templateName + '". The library in this file numbers templates differently from the playbook from T' + lowestOdd + ' on, so the plugin cannot tell which template it is. The checks tied to a template were skipped.';
+  });
+  if (slides.length) slides[0].templateDifferences = differences;
+  return differences;
+}
+
 // ---- checks/template.js
 // Check: every slide holds one library template, placed at 0,0 (from the playbook's own linter list, SD-161).
 
@@ -1086,15 +1139,22 @@ var templateCheck = {
   title: 'Slide template',
   rules: ['SD-161'],
   run: function (slide) {
+    var out = [];
+    if (slide.templateDifferences && slide.templateDifferences.length) {
+      out.push(finding('template', ['SD-161'], 'warning', slide, null, 'The template library used in this file numbers ' + slide.templateDifferences.length + ' template' + (slide.templateDifferences.length === 1 ? '' : 's') +
+        ' differently from the playbook: ' + slide.templateDifferences.slice(0, 12).join('; ') + '. Slides were checked by the template\'s name. Ask Learning Design which numbering is current.'));
+    }
+    if (slide.templateNote) out.push(finding('template', ['SD-161'], 'info', slide, null, slide.templateNote));
+    if (slide.templateUncertain) return out;
     if (!slide.template) {
-      return [finding('template', ['SD-161'], 'warning', slide, null, 'No library template recognised on this slide. It may be detached or hand-built. Checks that depend on the template were skipped.')];
+      return out.concat([finding('template', ['SD-161'], 'warning', slide, null, 'No library template recognised on this slide. It may be detached or hand-built. Checks that depend on the template were skipped.')]);
     }
     var o = slide.templateOffset;
     if (o && (!near(o.x, 0, 0.5) || !near(o.y, 0, 0.5))) {
       var found = finding('template', ['SD-161'], 'error', slide, null, 'The template sits at x ' + px(o.x) + ', y ' + px(o.y) + ' inside the slide. It must sit at 0, 0.');
-      return [slide.templateNodeId ? withFix(found, 'Move to 0, 0', slide.templateNodeId, { position: { x: 0, y: 0 } }) : found];
+      return out.concat([slide.templateNodeId ? withFix(found, 'Move to 0, 0', slide.templateNodeId, { position: { x: 0, y: 0 } }) : found]);
     }
-    return [];
+    return out;
   }
 };
 
@@ -1339,9 +1399,10 @@ var wordmarkCheck = {
 
 
 
+
 var CHECKS = [templateCheck, slideFrameCheck, fontsCheck, textCheck, textFormatCheck, contrastCheck, overlapCheck, fixedSizesCheck, agendaArrowsCheck, topicPositionsCheck,
   sessionCardsCheck, imagesCheck, imageFillCheck, strokesCheck, radiusScaleCheck, effectsCheck, wordmarkCheck, kickersCheck, fixedLayoutsCheck, bannedCheck, sequenceCheck, namingCheck];
-{ READ_CHECKS };
+
 
 // Rules the plugin cannot check, because they need the draft file or a person's judgement.
 // The window lists them once per run as "check by hand".
@@ -2594,6 +2655,10 @@ var COLOURS = {
   }
 };
 
+// ---- template codes and names, copied from playbooks/session-decks/templates.json
+
+var TEMPLATES = [{"code":"T01","name":"Waiting & readability check"},{"code":"T02","name":"Welcome to today’s session"},{"code":"T03","name":"House rules"},{"code":"T04","name":"Meet your mentor"},{"code":"T05","name":"Mentor projects"},{"code":"T06","name":"Studio & module map"},{"code":"T07","name":"Module sessions (A · B · C)"},{"code":"T08","name":"Today’s agenda (5, 4 or 3 topics)"},{"code":"T09","name":"Agenda progress"},{"code":"T10","name":"Let’s discuss"},{"code":"T11","name":"Section statement (dark)"},{"code":"T12","name":"Statement (light)"},{"code":"T13","name":"Let’s head to Revit"},{"code":"T14","name":"Break"},{"code":"T15","name":"Screenshot walkthrough (step rail)"},{"code":"T16","name":"Numbered callouts"},{"code":"T17","name":"Concept grid (3×3)"},{"code":"T18","name":"Hierarchy tree"},{"code":"T19","name":"Bullets + screenshot"},{"code":"T20","name":"Topic summary"},{"code":"T21","name":"Any questions? + breakout timer"},{"code":"T22","name":"Feedback please!"},{"code":"T23","name":"Concept split"},{"code":"T24","name":"Definition card"},{"code":"T25","name":"Recall + diagram"},{"code":"T26","name":"Statement + wide image"},{"code":"T27","name":"Comparison grid with reveal"},{"code":"T28","name":"Statement + side screenshot"},{"code":"T29","name":"Horizontal steps + screenshots"},{"code":"T30","name":"Note down walkthrough"},{"code":"T31","name":"Vertical progress rail walkthrough"},{"code":"T32","name":"Where we are in the program"},{"code":"T33","name":"Match the following"},{"code":"T34","name":"Quiz instructions"},{"code":"T35","name":"Let’s summarise the session"},{"code":"T36","name":"Milestone timeline"},{"code":"T37","name":"Side-tab list"},{"code":"T38","name":"Definition list"},{"code":"T39","name":"Session introduction"},{"code":"T40","name":"What we learned in the last session"},{"code":"T41","name":"Last session pointer"},{"code":"T42","name":"Concept split + kicker"},{"code":"T43","name":"Definition card + kicker"},{"code":"T44","name":"Definition list + kicker"},{"code":"T45","name":"Process flow"},{"code":"T46","name":"Comparison table"},{"code":"K01","name":"Vision split (photo + accent panel)"},{"code":"K02","name":"Stat statement (dark)"},{"code":"K03","name":"Bar chart"},{"code":"K04","name":"Week planner"},{"code":"K05","name":"Phase cards (indigo)"}];
+
 var BUILD_INFO = "Rules built in: SD-161, SD-042, SD-007, SD-030, SD-027, SD-177, SD-038, SD-034, SD-035, SD-037, SD-032, SD-178, SD-004, SD-008, SD-009, SD-011, SD-013, SD-181, SD-182, SD-017, SD-016, SD-093, SD-025, SD-019, SD-048, SD-148, SD-049, SD-047, SD-051, SD-052, SD-053, SD-022, SD-083, SD-054, SD-089, SD-094, SD-168, SD-018, SD-021, SD-002, SD-135, SD-137, SD-138, SD-171, RA-002, RA-005, RA-003, RA-008, RA-009, RA-010, RA-007, RA-016, RA-017, RA-018, RA-019, SD-001, SD-003, SD-005, SD-006, SD-015";
 
 // ---- plugin/main.js
@@ -2822,6 +2887,7 @@ async function run(scope) {
     figma.ui.postMessage({ type: 'progress', done: found.slides.length + k + 1, total: total });
   }
   lastSnapshots = { slides: snapshots, assets: assets };
+  resolveTemplates(snapshots, TEMPLATES); // recognise templates by name where the file's library is numbered differently
   var findings = runChecks(snapshots, RULES, COLOURS).concat(runReadChecks(assets, RULES, COLOURS));
   var ignored = await loadIgnored(), hidden = 0;
   findings.forEach(function (f) { f.key = ignoreKeyOf(f); if (ignored[f.key]) { f.ignored = true; hidden++; } });
@@ -2831,7 +2897,7 @@ async function run(scope) {
     scope: scope,
     page: figma.currentPage.name,
     file: figma.root.name,
-    slides: snapshots.map(function (s) { return { id: s.id, name: s.name, template: s.template, linked: s.templateLinked, kind: 'slide' }; })
+    slides: snapshots.map(function (s) { return { id: s.id, name: s.name, template: s.template || (s.templateAsNamed ? s.templateAsNamed + '?' : null), linked: s.templateLinked, kind: 'slide' }; })
       .concat(assets.map(function (a) { return { id: a.id, name: a.name, template: null, linked: true, kind: 'read' }; })),
     slideCount: snapshots.length,
     assetCount: assets.length,

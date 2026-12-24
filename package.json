@@ -10,6 +10,7 @@
     "build:linter": "node linter/build.mjs",
     "test:linter": "node linter/test/run.mjs",
     "lint:snapshot": "node linter/cli.mjs",
-    "test": "npm run check:rules && npm run build:linter -- --check && npm run test:linter"
+    "test": "npm run check:rules && npm run build:linter -- --check && npm run coverage -- --check && npm run test:linter",
+    "coverage": "node scripts/rule-coverage.mjs"
   }
 }

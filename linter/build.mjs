@@ -9,10 +9,10 @@ import { loadForChecks } from './rules-for-checks.mjs';
 
 const here = new URL('.', import.meta.url);
 const read = (p) => readFileSync(new URL(p, here), 'utf8');
-const { rules, colours } = loadForChecks();
+const { rules, colours, templates } = loadForChecks();
 
 // The checks are written as small modules. Figma wants one plain file, so drop the import lines and the word "export".
-const strip = (src) => src.replace(/^import .*$/gm, '').replace(/^export /gm, '');
+const strip = (src) => src.replace(/^import .*$/gm, '').replace(/^export \{.*$/gm, '').replace(/^export /gm, '');
 const files = readdirSync(new URL('checks/', here)).filter((f) => f.endsWith('.js') && f !== 'helpers.js' && f !== 'index.js').sort();
 const parts = ['helpers.js', ...files, 'index.js'].map((f) => `// ---- checks/${f}\n` + strip(read('checks/' + f)).trim());
 
@@ -32,6 +32,8 @@ const code = [
   'var RULES = ' + JSON.stringify(rules, null, 2) + ';',
   '// ---- colours used by the checks, copied from brand/learning-content/tokens.json',
   'var COLOURS = ' + JSON.stringify(colours, null, 2) + ';',
+  '// ---- template codes and names, copied from playbooks/session-decks/templates.json',
+  'var TEMPLATES = ' + JSON.stringify(templates) + ';',
   'var BUILD_INFO = ' + JSON.stringify(`Rules built in: ${Object.keys(rules).join(', ')}`) + ';',
   '// ---- plugin/main.js',
   read('plugin/main.js').trim(),

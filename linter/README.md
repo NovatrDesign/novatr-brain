@@ -148,6 +148,16 @@ This runs the same checks on a snapshot file and prints a summary. `--strict` ma
 - If no code is found, the slide shows "template not recognised" and template-specific checks are skipped. The agenda check still runs when the slide has layers named "Session Topics" and "Bracket".
 - The agenda check finds topic boxes by the layer name **Session Topics** and arrows by layer names starting with **Bracket**, as in the Figma templates. If those layers were renamed, it says "check by hand".
 
+### When a file's library is numbered differently from the playbook
+
+Found on 2026-12-24: the ETABS and STAAD.Pro decks link to a template library that is one number ahead of the playbook from T19 on (its "T36 · Let's summarise the session" is T35 in the playbook). The plugin therefore goes by the template's **name**:
+
+- A slide still linked to the library shows the full name. It is checked as the playbook template with that name, and a note says so.
+- The first slide gets one "check by hand" item that lists every difference found, so the question reaches Learning Design.
+- A copy that carries only a number ("Template · T36") cannot be told apart in such a file. From the first differing number on, its template-specific checks are skipped and a note says why. All other checks still run.
+
+This logic is covered by automatic tests. It has not been run on the real decks yet.
+
 ## Updating the plugin after a change
 
 When the repo changes, download the ZIP again and replace the old folder (or pull, if you use Git). Figma picks up the new files the next time you run the plugin.
@@ -244,9 +254,9 @@ Not sure yet: on each page 5 to 10 slides warn that the text "Value" partly over
 
 - The checks have run on real slides, but the plugin window has not been opened in Figma by a person yet.
 - The Read asset checks ran read-only on one real asset on 2026-12-24: the worked example "Quick Notes - Colour Theory" in the Read Asset Design Guidelines. It came back clean except for four shapes ("Back paper", "Front paper") with corner smoothing 0% where RA-018 says 100%. They have not run on the Learning Design Repo's older assets; expect more findings and some false alarms there.
-- The kicker check and the wordmark check go by layer names ("Kicker…", "Logo"). On the two real pages tried, neither reported anything, so it is not yet known whether real decks use those names.
+- The kicker check and the wordmark check go by layer names. Confirmed on two real pages on 2026-12-24: the wordmark layer is "Logo" (128 × 22 at 50, 50 on 244 slides) and kickers are instances named "Kicker".
 - "Fix all like this" has only run in tests.
-- Template numbers: the real decks use some numbers differently from the playbook (their T40 is a slide with a large image, their T42 is the last session pointer). Until the numbering is confirmed, checks tied to T35, T39 and T40 only run when the slide has the matching layout.
+- Template numbers: see "When a file's library is numbered differently from the playbook" above. Until Learning Design confirms which numbering is current, copies named only by number from T19 on are not checked against a template in such files.
 - The checks find things by layer name, as in the Figma templates: "Session Topics", "Bracket…", "Session Card", "Label Pill", "Play Disc", "Statement", "Image Placeholder", "Rule disc…". Where a layer was renamed, the plugin says "check by hand" rather than guessing.
 - Slide order is read from the canvas: top row first, left to right. This matters only for the "summary between topics" check.
 - Image borders: round pictures (mentor photos), edge-to-edge pictures and pictures inside a rounded, clipping card are skipped. The plugin cannot tell a photo from a screenshot, so every other picture is held to the screenshot rule (SD-019).

@@ -7,7 +7,7 @@
 // A snapshot comes from the plugin ("Download snapshot"), or from any tool that writes the format in linter/SNAPSHOT.md
 // (for example the Learning Units Engine, to check a deck it has built).
 import { readFileSync, writeFileSync } from 'node:fs';
-import { runChecks, runReadChecks } from './checks/index.js';
+import { runChecks, runReadChecks, resolveTemplates } from './checks/index.js';
 import { loadForChecks } from './rules-for-checks.mjs';
 
 const args = process.argv.slice(2);
@@ -22,7 +22,8 @@ if (!data || !Array.isArray(data.slides)) { console.error('This is not a linter 
 const slides = data.slides.map((s, i) => ({ index: i, ...s }));
 const assets = (data.assets || []).map((a, i) => ({ index: i, kind: 'read', ...a }));
 
-const { rules, colours } = loadForChecks();
+const { rules, colours, templates } = loadForChecks();
+resolveTemplates(slides, templates);
 const findings = [...runChecks(slides, rules, colours), ...runReadChecks(assets, rules, colours)];
 const LABEL = { error: 'Must fix', warning: 'Check by hand', info: 'Note' };
 const count = (level) => findings.filter((f) => f.level === level).length;

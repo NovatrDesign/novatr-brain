@@ -6,14 +6,21 @@ export var templateCheck = {
   title: 'Slide template',
   rules: ['SD-161'],
   run: function (slide) {
+    var out = [];
+    if (slide.templateDifferences && slide.templateDifferences.length) {
+      out.push(finding('template', ['SD-161'], 'warning', slide, null, 'The template library used in this file numbers ' + slide.templateDifferences.length + ' template' + (slide.templateDifferences.length === 1 ? '' : 's') +
+        ' differently from the playbook: ' + slide.templateDifferences.slice(0, 12).join('; ') + '. Slides were checked by the template\'s name. Ask Learning Design which numbering is current.'));
+    }
+    if (slide.templateNote) out.push(finding('template', ['SD-161'], 'info', slide, null, slide.templateNote));
+    if (slide.templateUncertain) return out;
     if (!slide.template) {
-      return [finding('template', ['SD-161'], 'warning', slide, null, 'No library template recognised on this slide. It may be detached or hand-built. Checks that depend on the template were skipped.')];
+      return out.concat([finding('template', ['SD-161'], 'warning', slide, null, 'No library template recognised on this slide. It may be detached or hand-built. Checks that depend on the template were skipped.')]);
     }
     var o = slide.templateOffset;
     if (o && (!near(o.x, 0, 0.5) || !near(o.y, 0, 0.5))) {
       var found = finding('template', ['SD-161'], 'error', slide, null, 'The template sits at x ' + px(o.x) + ', y ' + px(o.y) + ' inside the slide. It must sit at 0, 0.');
-      return [slide.templateNodeId ? withFix(found, 'Move to 0, 0', slide.templateNodeId, { position: { x: 0, y: 0 } }) : found];
+      return out.concat([slide.templateNodeId ? withFix(found, 'Move to 0, 0', slide.templateNodeId, { position: { x: 0, y: 0 } }) : found]);
     }
-    return [];
+    return out;
   }
 };

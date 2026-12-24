@@ -24,5 +24,7 @@ export function loadForChecks() {
   for (const [family, step] of [['Gray', '100'], ['Gray', '400'], ['Success', '100'], ['Success', '500'], ...Object.values(tracks).flatMap((f) => [[f, '100'], [f, '500']])]) {
     if (!palette[family][step]) throw new Error(`The session card check needs ${family} ${step}, but brand/learning-content/tokens.json has no value for it.`);
   }
-  return { rules, colours: { palette, tracks } };
+  // Template codes and names, so a slide can be recognised by the name of its template (see checks/template-names.js).
+  const templates = read('../playbooks/session-decks/templates.json').templates.map((t) => ({ code: t.code, name: t.name }));
+  return { rules, colours: { palette, tracks }, templates };
 }

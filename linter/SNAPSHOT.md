@@ -33,6 +33,7 @@ A plain list of slides (`[ {…}, {…} ]`) is also accepted.
 | `layoutMode` | `VERTICAL`, `HORIZONTAL` or `NONE` (auto-layout) |
 | `template` | Template code, `T08`, or `null` when not known |
 | `templateName` | Full template name, for example `T07 · Module sessions (B · Last session)` |
+| | When `templateName` has a title, the checks trust the title over the number (a library may be numbered differently from the playbook). |
 | `templateOffset` | `{ "x": 0, "y": 0 }`: where the template sits inside the slide |
 | `nodes` | Every visible layer, parents before children, in layer order (bottom first) |
 
