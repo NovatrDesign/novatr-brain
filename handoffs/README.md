@@ -43,3 +43,11 @@ SuperNova (the design system library) link: still needed.
 - Decisions of 2026-12-24 recorded: playbook template numbering is current; statement box that looks centred is "check"; copies T24, T28, T39 stay unmatched.
 - New "library parts" check (SD-066, SD-096, SD-082, SD-059) and SD-067 on empty image placeholders. 163 tests.
 - Open for Vignesh: hex values for Warning 500, Blue 500 and Error 500; whether the kicker wording list in SD-085 is complete.
+
+### Phase 1 closed on 2026-12-24
+
+- Summary of the phase: `PHASE-1.md` at the top of the repo.
+- Every question waiting for Vignesh, with the default taken if he says nothing: `handoffs/OPEN-QUESTIONS.md`.
+- The two check-ins waiting for him (Part A milestone 5, Part B milestone 5): `handoffs/CHECK-INS.md`.
+- Five-minute test of the Fix buttons, for a person to do in Figma: `handoffs/FIX-BUTTON-TEST.md`.
+- The LUE repo is now `NovatrDesign/novatr-lue` (corrected in `CLAUDE.md` and the glossary).

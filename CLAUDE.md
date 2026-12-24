@@ -19,7 +19,7 @@ This repo holds every rule, design token and decision of the Novatr Learning Des
 - Out of scope: content itself (it stays in Airtable), the Novatr for Work copy and asset guidelines, any website or dashboard.
 
 ## Do not rebuild
-- Learning Units Engine (LUE), repo `vigneshspillai-98/novatr-lue`: turns raw content into decks, Read assets and videos. It reads rules from this repo.
+- Learning Units Engine (LUE), repo `NovatrDesign/novatr-lue`: turns raw content into decks, Read assets and videos. It reads rules from this repo.
 - motion-design repo (Novatr Motion Kit): reads brand tokens from this repo.
 
 ## Finding things

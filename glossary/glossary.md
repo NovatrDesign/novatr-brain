@@ -18,7 +18,7 @@ Team terms, in alphabetical order. Sources: handoff of 2026-12-23 and the Learni
 | Kicker | The coloured label that tells learners what kind of moment a slide is (Discuss, Recall, Think, Key slide and so on). Twelve types. |
 | Light soft | The white background with two faint soft stars, used on T04, T12, T20 and T22. |
 | Lower third | The name-and-role label shown at the bottom of a video the first time a speaker appears. |
-| LUE | Learning Units Engine. Turns raw content into decks, Read assets and videos. Repo: `vigneshspillai-98/novatr-lue`. |
+| LUE | Learning Units Engine. Turns raw content into decks, Read assets and videos. Repo: `NovatrDesign/novatr-lue`. |
 | LV | A live session inside a module. Written LV01, LV02 (two digits). |
 | Motion Kit | The Novatr Motion Kit, in the motion-design repo. |
 | Novatr for Work | Novatr's hiring product: companies run hiring challenges and candidates take them. |
