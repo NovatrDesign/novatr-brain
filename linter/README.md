@@ -2,7 +2,7 @@
 
 A Figma plugin that checks a session deck against the Novatr Brain rules and lists what is wrong, slide by slide. It only reads the file, unless you click a **Fix** button on a finding. A fix changes one layer, and Ctrl/Cmd + Z takes it back.
 
-**Status (2026-12-24): Part B milestones 1 to 4 done, plus a second round of additions built while Vignesh was away.** 23 session deck checks, 4 Read asset checks, one-click fixes, "fix all of this kind", hiding, report download and a command-line checker. 166 automatic tests pass.
+**Status (2026-12-24): Part B milestones 1 to 4 done, plus a second round of additions built while Vignesh was away.** 23 session deck checks, 4 Read asset checks, one-click fixes, "fix all of this kind", hiding, report download and a command-line checker. 176 automatic tests pass.
 
 **Not yet done by a person:** the plugin window and the Fix buttons have never been used inside Figma. Try them on a copy of a deck first. The Read asset checks have run on one real asset only (the worked example in the Read Asset Design Guidelines).
 
@@ -16,7 +16,7 @@ A Figma plugin that checks a session deck against the Novatr Brain rules and lis
 | Text overlap | Two texts on top of each other. Text that sits half on, half off a picture or shape. Text running off the slide. | SD-004, SD-161 |
 | Fixed sizes (statement alignment and width) | Statement slides (T11, T12): text box 1400 × 980 at x 260, y 50, centred both ways. Session introduction (T39): image 860 × 980 at x 1010, y 50. | SD-008, SD-009 |
 | Agenda arrows | On the agenda (T08) and "What we learned in the last session" (T40): 5, 4 or 3 topic boxes at the right heights; exactly one straight arrow, level with the session card, going to the right topic (5 topics: topic 4; 4: topic 3; 3: topic 2); every other arrow branches off that line. | SD-011, SD-013, SD-181, SD-182 |
-| Topic box positions | On progress slides (T09) and the session summary (T35): topic boxes at the same heights as the agenda, starting at x 947; same number of topics as the agenda on that page. On T08 and T40: boxes start at x 1025. | SD-017, SD-182 |
+| Topic box positions | On progress slides (T09) and the session summary (T35): topic boxes at the same heights as the agenda, starting at x 947; same number of topics as the agenda of the same deck. If the agenda itself is wrong, that is reported once, on the agenda. On T08 and T40: boxes start at x 1025. | SD-017, SD-182 |
 | Session card colours | Each card is one of three states: current (accent pill and disc), completed (green), other (grey, card at 40%). On T07: version A all current; B one green, rest grey; C one current, rest grey. No mixing of two tracks' accents. | SD-016, SD-093, SD-025 |
 | Image and screenshot borders | 3 px Gray 300 border, inside, corner smoothing 100%. Corner radius by the shorter side (24 / 16 / 8). Empty image placeholders. | SD-019, SD-048, SD-161 |
 | Banned slides and lines | "Keep your mobile handy" and "Put all your questions in the chat box". House rules with more or fewer than three rules. A "Let's summarise what we learned" slide between topics. | SD-018, SD-021, SD-002 |
@@ -205,6 +205,17 @@ npm run test:linter
 - A check may attach a fix to a finding with `withFix(...)` (see `checks/helpers.js`). The fix is plain data; `applyFix` in `plugin/main.js` is the only code that changes the file.
 - To add a check: add a file in `checks/`, list it in `checks/index.js`, add tests. A check has `run(slide, rules, colours)` and, if it needs the whole deck, `runDeck(slides, rules, colours)`.
 
+## Review of the "must fix" findings (2026-12-24, latest numbers)
+
+Full result: `handoffs/WEEKEND-LINTER-REVIEW.md`. The full run with all 23 checks gave 1,249 "must fix", 941 "check" and 2,096 notes. Looking at examples showed four causes of false alarms or repeats, now fixed and tested:
+
+- Decks side by side on a page were read as one, row by row.
+- Progress slides (SD-017) were compared with the template instead of their own deck's agenda, so one wrong agenda was reported on every progress slide.
+- One wrong agenda arrow (SD-013) was reported twice.
+- A fourth house rule (SD-018) was reported twice.
+
+Corrected totals: **1,101 "must fix" and 933 "check"**. These are calculated by replaying the changed checks on the saved results, not from a second live run. The sections below keep the older numbers as a record.
+
 ## What the run on the real decks showed (2026-12-23, older; see the 2026-12-24 re-run below)
 
 Run read-only on "M01_LV01 · ETABS" (58 slides) and "M02_LV01 · STAAD Pro" (202 slides, two decks on one page) in the file "Structural Analysis with ETABS & STAAD.Pro".
@@ -314,7 +325,7 @@ Added after the full re-run, and run read-only on all eight pages (1,312 slides,
 - "Fix all like this" has only run in tests.
 - Template numbers: see "When a file's library is numbered differently from the playbook" above. Until Learning Design confirms which numbering is current, copies named only by number from T19 on are not checked against a template in such files.
 - The checks find things by layer name, as in the Figma templates: "Session Topics", "Bracket…", "Session Card", "Label Pill", "Play Disc", "Statement", "Image Placeholder", "Rule disc…". Where a layer was renamed, the plugin says "check by hand" rather than guessing.
-- Slide order is read from the canvas: top row first, left to right. This matters only for the "summary between topics" check.
+- Slide order is read from the canvas, one deck at a time: a wide empty gap (more than two slide widths) starts a new deck; inside a deck, top row first, left to right. Decks placed closer together than that can still be mixed. This matters for the checks that compare slides.
 - Image borders: round pictures (mentor photos), edge-to-edge pictures and pictures inside a rounded, clipping card are skipped. The plugin cannot tell a photo from a screenshot, so every other picture is held to the screenshot rule (SD-019).
 - Session cards: only the pill, the disc and the card opacity are checked, not the small play icon.
 - Text overlap looks at where the letters really are, not at the text box, and ignores overlaps under 8 px.

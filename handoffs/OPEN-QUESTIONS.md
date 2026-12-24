@@ -94,3 +94,12 @@ Written 2026-12-24, at the close of Phase 1. Every question that is waiting for 
 | 54 | The same value is sometimes written in several rules and in `brand/` tokens. Nothing checks that the copies stay the same. Build a check? | Not built. A Phase 2 candidate. |
 | 55 | The decision log entry on "what to do when only a rule's value changes" is waiting for you to confirm. | The upkeep skill's current steps are followed. |
 | 56 | Part A milestone 4 (Novatr for Work, motion): no written source found for either. | Stays "partly done". |
+
+## Added after the linter review (2026-12-24)
+
+Recommendations for these and for ten of the questions above are in `handoffs/WEEKEND-LINTER-REVIEW.md`.
+
+| # | Question | Default if you say nothing |
+| --- | --- | --- |
+| 57 | Each ETABS and STAAD.Pro session page (except M01_LV01) holds three or four versions of the deck. Is the left-most one the current one, and can the others be archived? | All versions stay and are all counted. |
+| 58 | M02_LV01 has 7 topics, M02_LV02 has 6 and M02_LV04 has 2, but SD-181 allows 5, 4 or 3. Regroup the topics, or allow more? | SD-181 stays. The linter keeps reporting these agendas. |

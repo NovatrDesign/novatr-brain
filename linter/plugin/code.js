@@ -281,7 +281,7 @@ var agendaArrowsCheck = {
 
     // 3. Every other topic has a bent arrow that starts on the straight line and ends at the middle of its box.
     var bent = arrows.filter(function (a) { return a.height > LINE_TOL; });
-    var used = {};
+    var used = {}, withoutArrow = 0;
     rows.forEach(function (row, i) {
       var middle = row.y + row.height / 2;
       if (near(middle, line.y, END_TOL)) return; // this is the straight-arrow row
@@ -290,6 +290,7 @@ var agendaArrowsCheck = {
         return !used[a.id] && ((near(top, middle, END_TOL) && near(bottom, line.y, END_TOL)) || (near(bottom, middle, END_TOL) && near(top, line.y, END_TOL)));
       })[0];
       if (!match) {
+        withoutArrow++;
         out.push(finding('agenda-arrows', ['SD-013'], 'error', slide, row,
           'Topic ' + (i + 1) + ' has no arrow that branches off the straight line (y ' + line.y + ') and ends at the middle of its box (y ' + px(middle) + ').'));
         return;
@@ -300,8 +301,11 @@ var agendaArrowsCheck = {
           'The arrow to topic ' + (i + 1) + ' ends at x ' + px(match.x + match.width) + ', should end at x ' + line.x_to + '.'));
       }
     });
-    bent.forEach(function (a) {
-      if (!used[a.id]) out.push(finding('agenda-arrows', ['SD-013'], 'error', slide, a, 'Arrow "' + a.name + '" does not connect the straight line to any topic box.'));
+    // An arrow that connects nothing is the same problem as the topic it misses, or as the missing straight arrow.
+    // So only the arrows that are left over after those are reported.
+    var explained = withoutArrow + (straight.length ? 0 : 1);
+    bent.filter(function (a) { return !used[a.id]; }).slice(explained).forEach(function (a) {
+      out.push(finding('agenda-arrows', ['SD-013'], 'error', slide, a, 'Arrow "' + a.name + '" does not connect the straight line to any topic box.'));
     });
     return out;
   }
@@ -324,17 +328,19 @@ var bannedCheck = {
   title: 'Banned slides and lines',
   rules: ['SD-018', 'SD-021', 'SD-002'],
   run: function (slide, rules) {
-    var out = [];
+    var out = [], extraRule = 0;
     ['SD-018', 'SD-021'].forEach(function (id) {
       rules[id].values.banned_text.forEach(function (phrase) {
         var hit = textWith(slide, phrase);
+        if (hit && id === 'SD-018') extraRule++;
         if (hit) out.push(finding('banned', [id], 'error', slide, hit, 'This slide says "' + phrase + '". That line is no longer used.'));
       });
     });
     var house = rules['SD-018'].values;
     if (slide.template === house.template) {
+      // The banned rule is already reported above; do not count the same rule a second time.
       var discs = slide.nodes.filter(function (n) { return /^rule disc/i.test(n.name); });
-      if (discs.length && discs.length !== house.rule_count) {
+      if (discs.length && discs.length !== house.rule_count && discs.length - extraRule !== house.rule_count) {
         out.push(finding('banned', ['SD-018'], 'error', slide, null, 'House rules has ' + discs.length + ' rules. It must have exactly ' + house.rule_count + '.'));
       }
     }
@@ -1412,6 +1418,8 @@ function rowsOf(slide) {
   return outermost(slide, nodesNamed(slide, 'Session Topics')).sort(function (a, b) { return a.y - b.y; });
 }
 
+function middle(row) { return row.y + row.height / 2; }
+
 var topicPositionsCheck = {
   id: 'topic-positions',
   title: 'Topic box positions',
@@ -1435,34 +1443,41 @@ var topicPositionsCheck = {
         out.push(finding('topic-positions', [xRule], 'error', slide, row, 'Topic box ' + (i + 1) + ' starts at x ' + px(row.x) + ', should start at x ' + wantX + ' on ' + slide.template + '.'));
       }
     });
-    if (progress) {
-      var wantY = rules['SD-011'].values.row_y_by_topic_count[String(rows.length)];
-      if (!wantY) {
-        out.push(finding('topic-positions', ['SD-017'], 'error', slide, null, 'Found ' + rows.length + ' topic boxes. The slide must have 5, 4 or 3, the same as the agenda.'));
-      } else {
-        var shift = commonShift(rows.map(function (r) { return r.y + r.height / 2; }), wantY.map(function (y) { return y + TOPIC_ROW_HEIGHT / 2; }));
-        rows.forEach(function (row, i) {
-          var wantMiddle = wantY[i] + TOPIC_ROW_HEIGHT / 2 + shift; // compared by the middle of the box, as in the agenda check
-          if (!near(row.y + row.height / 2, wantMiddle, TOPIC_TOL)) {
-            out.push(finding('topic-positions', ['SD-017'], 'error', slide, row, 'Topic box ' + (i + 1) + ' is at y ' + px(row.y) + ', should be at y ' + px(wantMiddle - row.height / 2) + ' to line up with the agenda.'));
-          }
-        });
-      }
-    }
     return out;
   },
-  // Needs the whole deck: same number of topics as the agenda on the same page.
-  runDeck: function (slides) {
+  // Needs the whole deck: the progress slides are compared with the agenda of their own deck.
+  // If that agenda is itself wrong (heights or number of topics), the agenda-arrows check says so once, on the agenda.
+  runDeck: function (slides, rules) {
     var out = [];
-    var counts = slides.filter(function (s) { return s.template === 'T08'; }).map(function (s) { return rowsOf(s).length; })
-      .filter(function (n, i, all) { return n > 0 && all.indexOf(n) === i; });
-    if (counts.length !== 1) return out; // no agenda here, or several agendas with different counts: cannot compare
+    var byCount = rules['SD-011'].values.row_y_by_topic_count;
+    var agendas = slides.filter(function (s) { return s.template === 'T08'; }).map(rowsOf).filter(function (rows) { return rows.length > 0; });
+    var counts = agendas.map(function (rows) { return rows.length; }).filter(function (n, i, all) { return all.indexOf(n) === i; });
     slides.forEach(function (slide) {
       if (slide.template !== 'T09' && slide.template !== 'T35') return;
-      var n = rowsOf(slide).length;
-      if (n && n !== counts[0]) {
-        out.push(finding('topic-positions', ['SD-017'], 'error', slide, null, 'This slide has ' + n + ' topic boxes but the agenda (T08) has ' + counts[0] + '. They must match.'));
+      var rows = rowsOf(slide), n = rows.length;
+      if (!n) return;
+      var agenda = agendas.filter(function (a) { return a.length === n; })[0];
+      var want; // the middle of every box, as in the agenda check
+      if (agenda) {
+        want = agenda.map(middle);
+      } else {
+        if (counts.length === 1) {
+          out.push(finding('topic-positions', ['SD-017'], 'error', slide, null, 'This slide has ' + n + ' topic boxes but the agenda (T08) has ' + counts[0] + '. They must match.'));
+        }
+        // No agenda to compare with: use the heights of the template.
+        if (!byCount[String(n)]) {
+          if (counts.length !== 1) out.push(finding('topic-positions', ['SD-017'], 'error', slide, null, 'Found ' + n + ' topic boxes. The slide must have 5, 4 or 3, the same as the agenda.'));
+          return;
+        }
+        want = byCount[String(n)].map(function (y) { return y + TOPIC_ROW_HEIGHT / 2; });
       }
+      var shift = commonShift(rows.map(middle), want);
+      rows.forEach(function (row, i) {
+        var wantMiddle = want[i] + shift;
+        if (!near(middle(row), wantMiddle, TOPIC_TOL)) {
+          out.push(finding('topic-positions', ['SD-017'], 'error', slide, row, 'Topic box ' + (i + 1) + ' is at y ' + px(row.y) + ', should be at y ' + px(wantMiddle - row.height / 2) + ' to line up with the agenda.'));
+        }
+      });
     });
     return out;
   }
@@ -3062,9 +3077,19 @@ function collect(scope) {
       else if (node.type === 'FRAME' || node.type === 'COMPONENT' || node.type === 'INSTANCE') skipped++;
     });
   })(start);
-  // Deck order: top row first, left to right within a row.
+  // Decks that stand side by side are read one after the other. A gap wider than two slides starts the next block;
+  // without this, the rows of two decks next to each other would be mixed.
+  var block = {}, blockNo = 0, right = null;
+  slides.slice().sort(function (a, b) { return a.absoluteTransform[0][2] - b.absoluteTransform[0][2]; }).forEach(function (s) {
+    var x = s.absoluteTransform[0][2];
+    if (right !== null && x - right > SLIDE_W * 2) blockNo++;
+    block[s.id] = blockNo;
+    right = x + SLIDE_W;
+  });
+  // Deck order: block by block, top row first, left to right within a row.
   slides.sort(function (a, b) {
     var pa = a.absoluteTransform, pb = b.absoluteTransform;
+    if (block[a.id] !== block[b.id]) return block[a.id] - block[b.id];
     return Math.abs(pa[1][2] - pb[1][2]) > SLIDE_H / 2 ? pa[1][2] - pb[1][2] : pa[0][2] - pb[0][2];
   });
   assets.sort(function (a, b) { return a.absoluteTransform[0][2] - b.absoluteTransform[0][2]; });

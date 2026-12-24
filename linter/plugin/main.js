@@ -183,9 +183,19 @@ function collect(scope) {
       else if (node.type === 'FRAME' || node.type === 'COMPONENT' || node.type === 'INSTANCE') skipped++;
     });
   })(start);
-  // Deck order: top row first, left to right within a row.
+  // Decks that stand side by side are read one after the other. A gap wider than two slides starts the next block;
+  // without this, the rows of two decks next to each other would be mixed.
+  var block = {}, blockNo = 0, right = null;
+  slides.slice().sort(function (a, b) { return a.absoluteTransform[0][2] - b.absoluteTransform[0][2]; }).forEach(function (s) {
+    var x = s.absoluteTransform[0][2];
+    if (right !== null && x - right > SLIDE_W * 2) blockNo++;
+    block[s.id] = blockNo;
+    right = x + SLIDE_W;
+  });
+  // Deck order: block by block, top row first, left to right within a row.
   slides.sort(function (a, b) {
     var pa = a.absoluteTransform, pb = b.absoluteTransform;
+    if (block[a.id] !== block[b.id]) return block[a.id] - block[b.id];
     return Math.abs(pa[1][2] - pb[1][2]) > SLIDE_H / 2 ? pa[1][2] - pb[1][2] : pa[0][2] - pb[0][2];
   });
   assets.sort(function (a, b) { return a.absoluteTransform[0][2] - b.absoluteTransform[0][2]; });

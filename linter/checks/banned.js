@@ -14,17 +14,19 @@ export var bannedCheck = {
   title: 'Banned slides and lines',
   rules: ['SD-018', 'SD-021', 'SD-002'],
   run: function (slide, rules) {
-    var out = [];
+    var out = [], extraRule = 0;
     ['SD-018', 'SD-021'].forEach(function (id) {
       rules[id].values.banned_text.forEach(function (phrase) {
         var hit = textWith(slide, phrase);
+        if (hit && id === 'SD-018') extraRule++;
         if (hit) out.push(finding('banned', [id], 'error', slide, hit, 'This slide says "' + phrase + '". That line is no longer used.'));
       });
     });
     var house = rules['SD-018'].values;
     if (slide.template === house.template) {
+      // The banned rule is already reported above; do not count the same rule a second time.
       var discs = slide.nodes.filter(function (n) { return /^rule disc/i.test(n.name); });
-      if (discs.length && discs.length !== house.rule_count) {
+      if (discs.length && discs.length !== house.rule_count && discs.length - extraRule !== house.rule_count) {
         out.push(finding('banned', ['SD-018'], 'error', slide, null, 'House rules has ' + discs.length + ' rules. It must have exactly ' + house.rule_count + '.'));
       }
     }

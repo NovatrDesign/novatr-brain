@@ -85,7 +85,7 @@ export var agendaArrowsCheck = {
 
     // 3. Every other topic has a bent arrow that starts on the straight line and ends at the middle of its box.
     var bent = arrows.filter(function (a) { return a.height > LINE_TOL; });
-    var used = {};
+    var used = {}, withoutArrow = 0;
     rows.forEach(function (row, i) {
       var middle = row.y + row.height / 2;
       if (near(middle, line.y, END_TOL)) return; // this is the straight-arrow row
@@ -94,6 +94,7 @@ export var agendaArrowsCheck = {
         return !used[a.id] && ((near(top, middle, END_TOL) && near(bottom, line.y, END_TOL)) || (near(bottom, middle, END_TOL) && near(top, line.y, END_TOL)));
       })[0];
       if (!match) {
+        withoutArrow++;
         out.push(finding('agenda-arrows', ['SD-013'], 'error', slide, row,
           'Topic ' + (i + 1) + ' has no arrow that branches off the straight line (y ' + line.y + ') and ends at the middle of its box (y ' + px(middle) + ').'));
         return;
@@ -104,8 +105,11 @@ export var agendaArrowsCheck = {
           'The arrow to topic ' + (i + 1) + ' ends at x ' + px(match.x + match.width) + ', should end at x ' + line.x_to + '.'));
       }
     });
-    bent.forEach(function (a) {
-      if (!used[a.id]) out.push(finding('agenda-arrows', ['SD-013'], 'error', slide, a, 'Arrow "' + a.name + '" does not connect the straight line to any topic box.'));
+    // An arrow that connects nothing is the same problem as the topic it misses, or as the missing straight arrow.
+    // So only the arrows that are left over after those are reported.
+    var explained = withoutArrow + (straight.length ? 0 : 1);
+    bent.filter(function (a) { return !used[a.id]; }).slice(explained).forEach(function (a) {
+      out.push(finding('agenda-arrows', ['SD-013'], 'error', slide, a, 'Arrow "' + a.name + '" does not connect the straight line to any topic box.'));
     });
     return out;
   }

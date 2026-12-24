@@ -51,3 +51,8 @@ SuperNova (the design system library) link: still needed.
 - The two check-ins waiting for him (Part A milestone 5, Part B milestone 5): `handoffs/CHECK-INS.md`.
 - Five-minute test of the Fix buttons, for a person to do in Figma: `handoffs/FIX-BUTTON-TEST.md`.
 - The LUE repo is now `NovatrDesign/novatr-lue` (corrected in `CLAUDE.md` and the glossary).
+
+### Weekend homework, 2026-12-24
+
+- Review of the 1,249 "must fix" findings, with recommendations and two new questions: `handoffs/WEEKEND-LINTER-REVIEW.md`. Waiting for Vignesh.
+- Four causes of false alarms or repeats fixed in the linter, 10 tests added (176 in total). On the branch `claude/friendly-mayer-f0s6oe`, not merged.

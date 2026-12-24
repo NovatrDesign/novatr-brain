@@ -21,6 +21,7 @@ function expect(label, slides, wanted, exact = false) {
   if (ok) { passed++; console.log('  ok    ' + label); }
   else { failed++; console.log('  FAIL  ' + label + '\n        wanted: ' + JSON.stringify(wanted) + '\n        got:    ' + JSON.stringify(got.map((f) => [f.rules.join('+'), f.level, f.message]))); }
 }
+const check = (label, ok, detail) => { if (ok) { passed++; console.log('  ok    ' + label); } else { failed++; console.log('  FAIL  ' + label + (detail ? '\n        ' + detail : '')); } };
 const change = (s, fn) => { fn(s); return s; };
 const rows = (s) => s.nodes.filter((n) => n.name === 'Session Topics' && n.type === 'INSTANCE');
 const cards = (s) => s.nodes.filter((n) => n.name === 'Session Card');
@@ -45,6 +46,8 @@ expect('4 topics, straight arrow on row 4 instead of row 3', change(agenda(4), (
 expect('5 topics, all rows moved up by one step', change(agenda(5), (s) => rows(s).forEach((r) => { r.y -= 133; })), [{ rule: 'SD-011', says: 'Topic box 1' }, { rule: 'SD-011', says: 'goes to topic 5' }]);
 expect('two straight arrows', change(agenda(5), (s) => Object.assign(find(s, 'Bracket 3'), { x: 508, y: 531, width: 513, height: 0 })), [{ rule: 'SD-011', says: 'Found 2 straight arrows' }, { rule: 'SD-013', says: 'Topic 3' }]);
 expect('a bent arrow that does not start on the straight line', change(agenda(5), (s) => Object.assign(find(s, 'Bracket 1'), { y: 265, height: 300 })), [{ rule: 'SD-013', says: 'Topic 1' }]);
+expect('... and its arrow is not reported a second time', change(agenda(5), (s) => Object.assign(find(s, 'Bracket 1'), { y: 265, height: 300 })), [{ rule: 'SD-013', says: 'Topic 1' }], true);
+expect('one arrow too many', change(agenda(5), (s) => s.nodes.push(node('Bracket 6', 'VECTOR', 742, 664, 279, 200))), [{ rule: 'SD-011', says: 'Found 6 arrows' }, { rule: 'SD-013', says: 'Bracket 6' }], true);
 expect('six topics', change(agenda(5), (s) => s.nodes.push(node('Session Topics', 'INSTANCE', 1025, 879.5, 845, 101))), [{ rule: 'SD-181', says: 'Found 6' }]);
 expect('T40 with 3 topics, straight arrow too short', change(agenda(3, 'T40'), (s) => Object.assign(find(s, 'Bracket 2'), { x: 742, width: 279 })), [{ rule: 'SD-182', says: 'straight arrow runs' }], true);
 expect('a missing arrow', change(agenda(4), (s) => s.nodes.splice(s.nodes.indexOf(find(s, 'Bracket 1')), 1)), [{ rule: 'SD-011', says: 'Found 3 arrows' }, { rule: 'SD-013', says: 'Topic 1' }], true);
@@ -53,6 +56,19 @@ console.log('Topic box positions');
 expect('T09 topic boxes pushed down 20 px', change(progress(5), (s) => rows(s).forEach((r) => { r.y += 20; })), [{ rule: 'SD-017', says: 'Topic box 1 is at y 234.5' }]);
 expect('T09 topic boxes at the agenda x (1025) instead of 947', change(progress(5), (s) => rows(s).forEach((r) => { r.x = 1025; })), [{ rule: 'SD-017', says: 'should start at x 947' }]);
 expect('agenda has 4 topics, a progress slide has 5', [agenda(4), progress(4), progress(5)], [{ rule: 'SD-017', says: 'has 5 topic boxes but the agenda (T08) has 4' }], true);
+const moveRows = (s, ys) => change(s, () => rows(s).forEach((r, i) => { r.y = ys[i]; }));
+expect('4 topics: the agenda is one row too high and the progress slides line up with it: reported once, on the agenda', [moveRows(agenda(4), [217, 350, 483, 616]), moveRows(progress(4), [217, 350, 483, 616])], [{ rule: 'SD-011', says: 'Topic box 1' }]);
+{
+  const got = runChecks([moveRows(agenda(4), [217, 350, 483, 616]), moveRows(progress(4), [217, 350, 483, 616])], RULES, COLOURS);
+  check('... and nothing on the progress slide', !got.some((f) => f.rules.includes('SD-017')), JSON.stringify(got.map((f) => f.message)));
+}
+expect('4 topics: the agenda is right and the progress slide is one row too high', [agenda(4), moveRows(progress(4), [217, 350, 483, 616])], [1, 2, 3, 4].map((n) => ({ rule: 'SD-017', says: 'Topic box ' + n })), true);
+{
+  const seven = (s) => { const r = rows(s)[0]; s.nodes = s.nodes.filter((n) => n.name !== 'Session Topics'); for (let i = 0; i < 7; i++) s.nodes.push({ ...r, id: r.id + '-' + i, y: 157 + i * 112, height: 94 }); return s; };
+  const got = runChecks([seven(agenda(5)), seven(progress(5))], RULES, COLOURS).filter((f) => f.level === 'error');
+  check('7 topics on the agenda and on the progress slide: reported once, on the agenda', got.some((f) => f.rules.includes('SD-181')) && !got.some((f) => f.rules.includes('SD-017')), JSON.stringify(got.map((f) => f.message)));
+}
+expect('a progress slide with 6 topics and no agenda to compare with', change(progress(5), (s) => s.nodes.push(node('Session Topics', 'INSTANCE', 947, 879.5, 923, 101))), [{ rule: 'SD-017', says: 'Found 6 topic boxes' }]);
 expect('T40 topic boxes at x 947', change(agenda(5, 'T40'), (s) => rows(s).forEach((r) => { r.x = 947; })), [{ rule: 'SD-182', says: 'should start at x 1025' }]);
 
 console.log('Fixed sizes');
@@ -116,6 +132,8 @@ expect('round mentor photo needs no border', change(screenshotSlide(), (s) => s.
 console.log('Banned slides and lines');
 expect('"Keep your mobile handy" with curly quotes and odd spacing', change(houseRules(), (s) => { find(s, 'Caption 3').characters = 'Keep  your mobile\nhandy'; }), [{ rule: 'SD-018', says: 'Keep your mobile handy' }], true);
 expect('four house rules', change(houseRules(), (s) => s.nodes.push(node('Rule disc 4', 'FRAME', 1600, 284, 232, 232))), [{ rule: 'SD-018', says: 'has 4 rules' }], true);
+expect('four house rules, the fourth is the banned one: reported once', change(houseRules(), (s) => s.nodes.push(node('Rule disc 4', 'FRAME', 1600, 284, 232, 232), { ...find(s, 'Caption 3'), id: 'cap4', name: 'Caption 4', y: 800, characters: 'Keep your mobile handy' })), [{ rule: 'SD-018', says: 'Keep your mobile handy' }], true);
+expect('five house rules, one of them the banned one: both reported', change(houseRules(), (s) => s.nodes.push(node('Rule disc 4', 'FRAME', 1600, 284, 232, 232), node('Rule disc 5', 'FRAME', 1600, 700, 232, 232), { ...find(s, 'Caption 3'), id: 'cap4', name: 'Caption 4', y: 800, characters: 'Keep your mobile handy' })), [{ rule: 'SD-018', says: 'Keep your mobile handy' }, { rule: 'SD-018', says: 'has 5 rules' }], true);
 expect('"Put all your questions in the chat box"', change(statement(), (s) => { find(s, 'Statement').characters = 'Put all your questions in the chat box!'; }), [{ rule: 'SD-021' }], true);
 expect('summary slide between topics', [agenda(5), progress(5), summary(), progress(5)], [{ rule: 'SD-002', says: 'between topics' }], true);
 expect('summary slide after the last topic is fine', [agenda(5), progress(5), progress(5), summary()], []);
@@ -150,7 +168,6 @@ fixOf('template off 0,0 → move back', change(statement(), (s) => { s.templateO
   else { failed++; console.log('  FAIL  unexpected fixes: ' + JSON.stringify(offered.map((f) => f.message))); }
 }
 
-const check = (label, ok, detail) => { if (ok) { passed++; console.log('  ok    ' + label); } else { failed++; console.log('  FAIL  ' + label + (detail ? '\n        ' + detail : '')); } };
 console.log('Second set of checks');
 const named = (list, stem = 'BIMA_M01_LV01_') => list.map((s, i) => Object.assign(s, { name: stem + String(i + 1).padStart(2, '0') }));
 expect('clip content off', change(statement(), (s) => { s.clips = false; }), [{ rule: 'SD-042', says: 'Clip content' }], true);
@@ -303,6 +320,20 @@ if (result) {
   check('good slide: nothing reported (positions measured from the slide, not the canvas)', of(goodSlide).length === 0, JSON.stringify(of(goodSlide)));
   check('bad slide: font, black text, statement box and image border all reported', ['SD-030', 'SD-027', 'SD-008', 'SD-019', 'SD-048'].every((r) => has(badSlide, r)), JSON.stringify(of(badSlide).map((f) => f.rules + ' ' + f.message)));
   check('lists the rules a person still has to check', result.byHand.length === 5 && result.byHand.every((id) => result.rules[id] && result.rules[id].statement), JSON.stringify(result.byHand));
+}
+
+// Two decks next to each other: each deck is read to its end before the next one starts.
+{
+  const plain = (name, x, y) => mk('FRAME', name, x, y, 1920, 1080, { fills: [solid('#FFFFFF')], children: [] });
+  const keep = figma.currentPage.children, keepSelection = figma.currentPage.selection;
+  const left = [plain('ACP_M01_LV02_01', 0, 0), plain('ACP_M01_LV02_02', 2320, 0), plain('ACP_M01_LV02_03', 0, 2280)];
+  const rightDeck = [plain('BIMC_M01_LV02_01', 30000, 100), plain('BIMC_M01_LV02_02', 32320, 100), plain('BIMC_M01_LV02_03', 30000, 2380)];
+  figma.currentPage.children = [...rightDeck, ...left]; figma.currentPage.selection = [];
+  messages.length = 0;
+  await figma.ui.onmessage({ type: 'run', scope: 'page' });
+  const both = messages.find((m) => m.type === 'result');
+  check('decks side by side are not mixed row by row', !!both && both.slides.map((s) => s.id).join() === [...left, ...rightDeck].map((s) => s.id).join(), both && JSON.stringify(both.slides.map((s) => s.name)));
+  figma.currentPage.children = keep; figma.currentPage.selection = keepSelection;
 }
 
 // One-click fix in the pretend Figma: click the border fix on the bad slide, then check again.

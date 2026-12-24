@@ -12,6 +12,8 @@ function rowsOf(slide) {
   return outermost(slide, nodesNamed(slide, 'Session Topics')).sort(function (a, b) { return a.y - b.y; });
 }
 
+function middle(row) { return row.y + row.height / 2; }
+
 export var topicPositionsCheck = {
   id: 'topic-positions',
   title: 'Topic box positions',
@@ -35,34 +37,41 @@ export var topicPositionsCheck = {
         out.push(finding('topic-positions', [xRule], 'error', slide, row, 'Topic box ' + (i + 1) + ' starts at x ' + px(row.x) + ', should start at x ' + wantX + ' on ' + slide.template + '.'));
       }
     });
-    if (progress) {
-      var wantY = rules['SD-011'].values.row_y_by_topic_count[String(rows.length)];
-      if (!wantY) {
-        out.push(finding('topic-positions', ['SD-017'], 'error', slide, null, 'Found ' + rows.length + ' topic boxes. The slide must have 5, 4 or 3, the same as the agenda.'));
-      } else {
-        var shift = commonShift(rows.map(function (r) { return r.y + r.height / 2; }), wantY.map(function (y) { return y + TOPIC_ROW_HEIGHT / 2; }));
-        rows.forEach(function (row, i) {
-          var wantMiddle = wantY[i] + TOPIC_ROW_HEIGHT / 2 + shift; // compared by the middle of the box, as in the agenda check
-          if (!near(row.y + row.height / 2, wantMiddle, TOPIC_TOL)) {
-            out.push(finding('topic-positions', ['SD-017'], 'error', slide, row, 'Topic box ' + (i + 1) + ' is at y ' + px(row.y) + ', should be at y ' + px(wantMiddle - row.height / 2) + ' to line up with the agenda.'));
-          }
-        });
-      }
-    }
     return out;
   },
-  // Needs the whole deck: same number of topics as the agenda on the same page.
-  runDeck: function (slides) {
+  // Needs the whole deck: the progress slides are compared with the agenda of their own deck.
+  // If that agenda is itself wrong (heights or number of topics), the agenda-arrows check says so once, on the agenda.
+  runDeck: function (slides, rules) {
     var out = [];
-    var counts = slides.filter(function (s) { return s.template === 'T08'; }).map(function (s) { return rowsOf(s).length; })
-      .filter(function (n, i, all) { return n > 0 && all.indexOf(n) === i; });
-    if (counts.length !== 1) return out; // no agenda here, or several agendas with different counts: cannot compare
+    var byCount = rules['SD-011'].values.row_y_by_topic_count;
+    var agendas = slides.filter(function (s) { return s.template === 'T08'; }).map(rowsOf).filter(function (rows) { return rows.length > 0; });
+    var counts = agendas.map(function (rows) { return rows.length; }).filter(function (n, i, all) { return all.indexOf(n) === i; });
     slides.forEach(function (slide) {
       if (slide.template !== 'T09' && slide.template !== 'T35') return;
-      var n = rowsOf(slide).length;
-      if (n && n !== counts[0]) {
-        out.push(finding('topic-positions', ['SD-017'], 'error', slide, null, 'This slide has ' + n + ' topic boxes but the agenda (T08) has ' + counts[0] + '. They must match.'));
+      var rows = rowsOf(slide), n = rows.length;
+      if (!n) return;
+      var agenda = agendas.filter(function (a) { return a.length === n; })[0];
+      var want; // the middle of every box, as in the agenda check
+      if (agenda) {
+        want = agenda.map(middle);
+      } else {
+        if (counts.length === 1) {
+          out.push(finding('topic-positions', ['SD-017'], 'error', slide, null, 'This slide has ' + n + ' topic boxes but the agenda (T08) has ' + counts[0] + '. They must match.'));
+        }
+        // No agenda to compare with: use the heights of the template.
+        if (!byCount[String(n)]) {
+          if (counts.length !== 1) out.push(finding('topic-positions', ['SD-017'], 'error', slide, null, 'Found ' + n + ' topic boxes. The slide must have 5, 4 or 3, the same as the agenda.'));
+          return;
+        }
+        want = byCount[String(n)].map(function (y) { return y + TOPIC_ROW_HEIGHT / 2; });
       }
+      var shift = commonShift(rows.map(middle), want);
+      rows.forEach(function (row, i) {
+        var wantMiddle = want[i] + shift;
+        if (!near(middle(row), wantMiddle, TOPIC_TOL)) {
+          out.push(finding('topic-positions', ['SD-017'], 'error', slide, row, 'Topic box ' + (i + 1) + ' is at y ' + px(row.y) + ', should be at y ' + px(wantMiddle - row.height / 2) + ' to line up with the agenda.'));
+        }
+      });
     });
     return out;
   }
