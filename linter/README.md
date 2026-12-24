@@ -162,7 +162,7 @@ This logic is covered by automatic tests and was tried read-only on three real p
 - 252 copies named only by number (mostly "Template · T27", "T28", "T39") were marked "cannot tell". Before this change they were checked against the playbook template with the same number, which may be the wrong one.
 - The other slides were unaffected.
 
-**Decided 2026-12-24 (Vignesh): the playbook's numbering is the current one.** The library in that file carries older numbers. Looking at the layers showed that the number-only copies use the older numbers too. Four of them could be matched with certainty and are now checked as the right playbook template: "Template · T20" (playbook T19), "T27" (T26), "T36" (T35) and "T40" (T39). Three could not be matched and stay "cannot tell": "Template · T24", "T28" and "T39". The list is in `playbooks/session-decks/other-numbering.json`.
+**Decided 2026-12-24 (Vignesh): the playbook's numbering is the current one.** The library in that file carries older numbers. Looking at the layers showed that the number-only copies use the older numbers too. Four of them could be matched with certainty and are now checked as the right playbook template: "Template · T20" (playbook T19), "T27" (T26), "T36" (T35) and "T40" (T39). Three could not be matched and stay "cannot tell": "Template · T24", "T28" and "T39". Vignesh said on 2026-12-24 to leave these unmatched, so their template-specific checks stay off. The list is in `playbooks/session-decks/other-numbering.json`.
 
 "Cannot tell" applies from T19 on, the first number at which that older library differs, and only in files that show at least one differently numbered template.
 

@@ -17,6 +17,7 @@
     { "copy_name": "Template · T36", "playbook_code": "T35", "evidence": "Title \"Let’s summarise the session now!\" with the session card and topic rows (ACP_M01_LV01_55)." },
     { "copy_name": "Template · T40", "playbook_code": "T39", "evidence": "Layers: Module Card, Connector, Session Card, Learning objective, Image Placeholder 861 × 980 (ACP_M01_LV01_10). Playbook T39 is Session introduction." }
   ],
+  "not_settled_note": "Vignesh, 2026-12-24: leave these three unmatched. Do not ask again unless he raises it.",
   "not_settled": [
     { "copy_name": "Template · T24", "seen": "Title 80 px, Body, one large Image Placeholder. Could be the playbook's T23 Concept split; not certain." },
     { "copy_name": "Template · T28", "seen": "Title 56 px and two to five Image Placeholders. Could be the playbook's T27 Comparison grid with reveal; not certain." },
