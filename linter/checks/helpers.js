@@ -150,3 +150,40 @@ export function withFix(found, label, nodeId, set) {
   found.fix = { label: label, nodeId: nodeId, set: set };
   return found;
 }
+
+// ---- added for the second set of checks ----
+// The colour right behind a layer: the topmost filled layer that fully contains it, else the slide's own fill.
+// Returns a hex colour, "image" when a picture is behind it, or null when nothing is known.
+export function backdropOf(slide, node) {
+  var b = inkOf(node), found = null;
+  for (var i = 0; i < slide.nodes.length; i++) {
+    var other = slide.nodes[i];
+    if (other.id === node.id) break;
+    if (other.type === 'TEXT' || !inside(other, b, 1)) continue;
+    if (other.hasImageFill) found = 'image';
+    else if (other.fills && other.fills.length) found = other.fills[other.fills.length - 1];
+  }
+  if (!found && slide.fills && slide.fills.length) found = slide.fills[slide.fills.length - 1];
+  return found;
+}
+
+// WCAG 2 contrast ratio between two hex colours (1 to 21).
+export function contrastRatio(hexA, hexB) {
+  var a = lightness(hexA), b = lightness(hexB);
+  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+}
+
+// True when the layer, or anything it sits in, is dimmed on purpose (opacity below 100%).
+export function isDimmed(node, lookup) {
+  if (node.opacity !== undefined && node.opacity < 0.99) return true;
+  return ancestorsOf(node, lookup).some(function (a) { return a.opacity !== undefined && a.opacity < 0.99; });
+}
+
+export function isBoxLike(node) {
+  return node.type === 'FRAME' || node.type === 'RECTANGLE' || node.type === 'INSTANCE' || node.type === 'COMPONENT';
+}
+
+// A fully rounded shape (pill, disc): its radius is at least half of its shorter side.
+export function isPill(node) {
+  return node.type === 'ELLIPSE' || (typeof node.cornerRadius === 'number' && node.cornerRadius >= Math.min(node.width, node.height) / 2 - 1);
+}

@@ -33,7 +33,7 @@ const topicRows = (topics, x, width) => ROW_Y[topics].flatMap((y, i) => {
 
 // Arrows exactly as drawn in Figma: bent ones span from the middle of their row to y 664.
 export function agenda(topics, template = 'T08') {
-  const nodes = [node('Logo', 'INSTANCE', 50, 50, 128, 22), text('Title', 142, 165, 520, 176, { fontSizes: [80], textStyles: ['Slide/Heading 80 Bold'] }),
+  const nodes = [node('Logo', 'INSTANCE', 50, 50, 128, 22), text('Title', 142, 165, 520, 176, { characters: 'What we’ll learn today', fontSizes: [80], textStyles: ['Slide/Heading 80 Bold'] }),
     ...sessionCard(142, 546), ...topicRows(topics, 1025, 845)];
   ROW_Y[topics].forEach((y, i) => {
     const middle = y + 50.5;
@@ -44,7 +44,7 @@ export function agenda(topics, template = 'T08') {
 }
 
 export const progress = (topics, template = 'T09') => slide(template + ' · progress', template, [
-  node('Logo', 'INSTANCE', 50, 50, 128, 22), text('Title', 142, 165, 620, 176, { fontSizes: [80], textStyles: ['Slide/Heading 80 Bold'] }),
+  node('Logo', 'INSTANCE', 50, 50, 128, 22), text('Title', 142, 165, 620, 176, { characters: 'Let’s head to the next topic!', fontSizes: [80], textStyles: ['Slide/Heading 80 Bold'] }),
   ...sessionCard(142, 546), node('Rail', 'VECTOR', 971, 261.5, 0, 532), ...topicRows(topics, 947, 923)]);
 
 export const statement = (template = 'T12') => slide(template + ' · Statement', template, [

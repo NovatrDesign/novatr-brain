@@ -156,6 +156,43 @@ function withFix(found, label, nodeId, set) {
   return found;
 }
 
+// ---- added for the second set of checks ----
+// The colour right behind a layer: the topmost filled layer that fully contains it, else the slide's own fill.
+// Returns a hex colour, "image" when a picture is behind it, or null when nothing is known.
+function backdropOf(slide, node) {
+  var b = inkOf(node), found = null;
+  for (var i = 0; i < slide.nodes.length; i++) {
+    var other = slide.nodes[i];
+    if (other.id === node.id) break;
+    if (other.type === 'TEXT' || !inside(other, b, 1)) continue;
+    if (other.hasImageFill) found = 'image';
+    else if (other.fills && other.fills.length) found = other.fills[other.fills.length - 1];
+  }
+  if (!found && slide.fills && slide.fills.length) found = slide.fills[slide.fills.length - 1];
+  return found;
+}
+
+// WCAG 2 contrast ratio between two hex colours (1 to 21).
+function contrastRatio(hexA, hexB) {
+  var a = lightness(hexA), b = lightness(hexB);
+  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+}
+
+// True when the layer, or anything it sits in, is dimmed on purpose (opacity below 100%).
+function isDimmed(node, lookup) {
+  if (node.opacity !== undefined && node.opacity < 0.99) return true;
+  return ancestorsOf(node, lookup).some(function (a) { return a.opacity !== undefined && a.opacity < 0.99; });
+}
+
+function isBoxLike(node) {
+  return node.type === 'FRAME' || node.type === 'RECTANGLE' || node.type === 'INSTANCE' || node.type === 'COMPONENT';
+}
+
+// A fully rounded shape (pill, disc): its radius is at least half of its shorter side.
+function isPill(node) {
+  return node.type === 'ELLIPSE' || (typeof node.cornerRadius === 'number' && node.cornerRadius >= Math.min(node.width, node.height) / 2 - 1);
+}
+
 // ---- checks/agenda-arrows.js
 // Check: the arrow rule on the agenda (T08) and on "What we learned in the last session" (T40).
 //   SD-181  5 topics is the standard; 4 and 3 are allowed for older sessions
@@ -323,6 +360,112 @@ var bannedCheck = {
   }
 };
 
+// ---- checks/contrast.js
+// Text contrast against what is right behind it (SD-178). White on light is already reported by the text check (SD-177).
+
+
+var contrastCheck = {
+  id: 'contrast',
+  title: 'Text contrast',
+  rules: ['SD-178'],
+  run: function (slide, rules) {
+    var out = [], low = [], v = rules['SD-178'].values, lookup = byId(slide);
+    slide.nodes.forEach(function (n) {
+      if (!hasText(n) || !n.textColors || !n.textColors.length) return;
+      if (isDimmed(n, lookup)) return; // dimmed on purpose (for example a session that is not active)
+      var back = backdropOf(slide, n);
+      if (!back || back === 'image') return;
+      var size = Math.min.apply(null, n.fontSizes && n.fontSizes.length ? n.fontSizes : [0]);
+      var bold = (n.fontStyles || []).some(function (s) { return /bold|black|heavy/i.test(s); });
+      var large = size >= 32 || (size >= 24 && bold);
+      var need = large ? v.large_text_min : v.body_min;
+      var worst = null;
+      n.textColors.forEach(function (c) {
+        if (sameHex(c, '#FFFFFF')) return;
+        var ratio = contrastRatio(c, back);
+        if (ratio < need && (worst === null || ratio < worst.ratio)) worst = { ratio: ratio, colour: c };
+      });
+      if (worst) low.push({ node: n, text: '"' + n.name + '" (' + worst.colour.toUpperCase() + ' on ' + back.toUpperCase() + ', ' + (Math.round(worst.ratio * 10) / 10) + ':1, needs ' + need + ':1)' });
+    });
+    // One note per slide. Several template colours (Gray 400 labels, Warning and Success kicker labels) sit below the
+    // target by design, so this is a note for a person to weigh, not a "must fix".
+    if (low.length) out.push(finding('contrast', ['SD-178'], 'info', slide, low[0].node, low.length + ' text layer' + (low.length === 1 ? ' is' : 's are') + ' below the contrast target. First one: ' + low[0].text + '.'));
+    return out;
+  }
+};
+
+// ---- checks/effects.js
+// Shadows, blur and blend modes (SD-051, SD-052, SD-053).
+
+
+var effectsCheck = {
+  id: 'effects',
+  title: 'Shadows, blur and blend modes',
+  rules: ['SD-051', 'SD-052', 'SD-053'],
+  run: function (slide, rules) {
+    var out = [], lookup = byId(slide);
+    var exception = String(rules['SD-051'].values.only_exception || '').toLowerCase();
+    var allowedBlend = rules['SD-053'].values.allowed;
+    slide.nodes.forEach(function (n) {
+      var label = '"' + n.name + '"';
+      if (n.shadows) {
+        var chain = [n].concat(ancestorsOf(n, lookup));
+        var allowed = exception && chain.some(function (a) { return a.name.toLowerCase().indexOf(exception) !== -1; });
+        if (!allowed) {
+          out.push(withFix(finding('effects', ['SD-051'], 'error', slide, n, label + ' has a shadow. Slides use no shadows (only the mentor\'s company logo tile has one).'),
+            'Remove shadow', n.id, { removeShadows: true }));
+        }
+      }
+      if (n.layerBlur && n.type !== 'ELLIPSE') {
+        out.push(finding('effects', ['SD-052'], 'warning', slide, n, label + ' is blurred (layer blur ' + Math.round(n.layerBlur) + '). Blur is only used on the glow ellipses of dark slides.'));
+      }
+      if (n.blendMode && allowedBlend.indexOf(n.blendMode) === -1) {
+        out.push(finding('effects', ['SD-053'], 'warning', slide, n, label + ' uses the blend mode ' + n.blendMode + '. Only ' + allowedBlend.join(', ') + ' are used.'));
+      }
+    });
+    return out;
+  }
+};
+
+// ---- checks/fixed-layouts.js
+// Small fixed things on named templates: house-rules disc positions (SD-089) and fixed titles (SD-094, SD-168).
+
+
+function says(slide, phrase) {
+  var want = norm(phrase);
+  return slide.nodes.some(function (n) { return hasText(n) && norm(n.characters).indexOf(want) !== -1; });
+}
+
+var fixedLayoutsCheck = {
+  id: 'fixed-layouts',
+  title: 'Fixed positions and titles',
+  rules: ['SD-089', 'SD-094', 'SD-168'],
+  run: function (slide, rules) {
+    var out = [];
+    if (slide.template === 'T03') {
+      var want = rules['SD-089'].values.disc_centres_x;
+      var discs = slide.nodes.filter(function (n) { return /^rule disc/i.test(n.name); }).sort(function (a, b) { return a.x - b.x; });
+      if (discs.length === want.length) {
+        discs.forEach(function (d, i) {
+          var centre = d.x + d.width / 2;
+          if (!near(centre, want[i], 1)) out.push(finding('fixed-layouts', ['SD-089'], 'error', slide, d, 'House rule ' + (i + 1) + ': the disc is centred on x ' + px(centre) + ', should be x ' + want[i] + '.'));
+        });
+      }
+    }
+    if (slide.template === 'T09') {
+      var t = rules['SD-094'].values;
+      if (!says(slide, t.title_first) && !says(slide, t.title_next)) {
+        out.push(finding('fixed-layouts', ['SD-094'], 'warning', slide, null, 'The title of an agenda progress slide reads "' + t.title_first + '" for the first topic, then "' + t.title_next + '". Neither was found.'));
+      }
+    }
+    if (slide.template === 'T08') {
+      var agendaTitle = rules['SD-168'].values.agenda;
+      if (!says(slide, agendaTitle)) out.push(finding('fixed-layouts', ['SD-168'], 'warning', slide, null, 'The agenda title reads "' + agendaTitle + '". It was not found on this slide.'));
+    }
+    return out;
+  }
+};
+
 // ---- checks/fixed-sizes.js
 // Check: boxes that must have one fixed size and position.
 //   SD-008  statement slides (T11, T12): text box 1400 x 980 at (260, 50), centred both ways
@@ -418,6 +561,25 @@ var fontsCheck = {
   }
 };
 
+// ---- checks/image-fill.js
+// How a picture fills its box (SD-148): FIT is only for logos.
+
+
+var imageFillCheck = {
+  id: 'image-fill',
+  title: 'Picture fill mode',
+  rules: ['SD-148'],
+  run: function (slide) {
+    var out = [];
+    slide.nodes.forEach(function (n) {
+      if (n.hasImageFill && n.imageScaleMode === 'FIT' && !/logo/i.test(n.name)) {
+        out.push(finding('image-fill', ['SD-148'], 'warning', slide, n, 'Image "' + n.name + '" is set to Fit. Use Crop (or Fill for a full-bleed picture). Fit is only for logos.'));
+      }
+    });
+    return out;
+  }
+};
+
 // ---- checks/images.js
 // Check: image and screenshot borders.
 //   SD-019  3 px Gray 300 stroke, inside, corner smoothing 100%
@@ -486,6 +648,65 @@ var imagesCheck = {
   }
 };
 
+// ---- checks/kickers.js
+// Kickers: one per slide, never on a dark slide (SD-083). Looks for layers whose name starts with "Kicker".
+
+
+var kickersCheck = {
+  id: 'kickers',
+  title: 'Kickers',
+  rules: ['SD-083', 'SD-054'],
+  run: function (slide, rules) {
+    var out = [];
+    var kickers = outermost(slide, slide.nodes.filter(function (n) { return /^kicker\b/i.test(n.name) && !/corner/i.test(n.name) && n.type !== 'TEXT'; }));
+    if (!kickers.length) return out;
+    var max = rules['SD-083'].values.max_per_slide;
+    if (kickers.length > max) out.push(finding('kickers', ['SD-083'], 'error', slide, kickers[1], 'This slide has ' + kickers.length + ' kickers. Use one kicker per slide.'));
+    if (rules['SD-054'].values.dark.indexOf(slide.template) !== -1) out.push(finding('kickers', ['SD-083'], 'error', slide, kickers[0], 'This is a dark slide (' + slide.template + ') with a kicker. Kickers are never used on dark slides.'));
+    return out;
+  }
+};
+
+// ---- checks/naming.js
+// Slide names: numbered with two digits, no gaps, no doubles (SD-171).
+// The prefix (BIMA, ACP…) is not checked: the list of prefixes is not settled yet (see the rule's notes).
+// The order on the page is not used either: decks are often laid out in rows, so only the set of numbers is compared.
+
+
+var NUMBERED = /^(.*_)(\d+)\s*$/; // BIMA_M08_LV01_07
+
+var namingCheck = {
+  id: 'naming',
+  title: 'Slide names and numbers',
+  rules: ['SD-171'],
+  run: function () { return []; },
+  runDeck: function (deck) {
+    var out = [];
+    var numbered = deck.filter(function (s) { return NUMBERED.test(s.name || ''); });
+    if (deck.length < 3 || numbered.length < deck.length / 2) return out; // not a named deck: nothing to compare
+    var seen = {}, lowest = Infinity, highest = -Infinity;
+    deck.forEach(function (slide) {
+      var m = NUMBERED.exec(slide.name || '');
+      if (!m) {
+        out.push(finding('naming', ['SD-171'], 'warning', slide, null, 'The slide name "' + slide.name + '" does not end with a number. Slides are named like ' + numbered[0].name + '.'));
+        return;
+      }
+      var n = Number(m[2]);
+      if (m[2].length < 2) out.push(finding('naming', ['SD-171'], 'warning', slide, null, 'The slide number in "' + slide.name + '" has one digit. Use two digits (' + m[1] + '0' + m[2] + ').'));
+      if (seen[n]) out.push(finding('naming', ['SD-171'], 'error', slide, null, 'Two slides are numbered ' + m[2] + ' ("' + seen[n] + '" and "' + slide.name + '"). Every slide needs its own number.'));
+      else seen[n] = slide.name;
+      lowest = Math.min(lowest, n); highest = Math.max(highest, n);
+    });
+    var missing = [];
+    for (var k = lowest + 1; k < highest; k++) { if (!seen[k]) missing.push(k); }
+    if (missing.length) {
+      out.push(finding('naming', ['SD-171'], 'warning', numbered[0], null, 'This deck is numbered ' + lowest + ' to ' + highest + ', but ' + (missing.length === 1 ? 'number ' : 'numbers ') +
+        missing.slice(0, 12).join(', ') + (missing.length > 12 ? ' and ' + (missing.length - 12) + ' more' : '') + (missing.length === 1 ? ' is' : ' are') + ' missing. Slides are numbered without gaps.'));
+    }
+    return out;
+  }
+};
+
 // ---- checks/overlap.js
 // Check: text that collides with something.
 //   SD-004  no text overlapping shapes
@@ -534,6 +755,196 @@ var overlapCheck = {
         }
       });
     });
+    return out;
+  }
+};
+
+// ---- checks/radius-scale.js
+// Corner radius of shapes comes from the scale (SD-047). Pictures are covered by the image check.
+
+
+var radiusScaleCheck = {
+  id: 'radius-scale',
+  title: 'Corner radius scale',
+  rules: ['SD-047'],
+  run: function (slide, rules) {
+    var out = [];
+    var scale = Object.keys(rules['SD-047'].values).map(Number);
+    var onSlides = scale.filter(function (r) { return r !== 32; }); // 32 is for Read assets only
+    var holdsPicture = {};
+    slide.nodes.forEach(function (n) { if (n.hasImageFill && n.parentId) holdsPicture[n.parentId] = true; });
+    slide.nodes.forEach(function (n) {
+      if (!isBoxLike(n) || n.hasImageFill || holdsPicture[n.id]) return;
+      var r = n.cornerRadius;
+      if (typeof r !== 'number' || r <= 0 || isPill(n)) return;
+      if (!(n.fills && n.fills.length) && !n.stroke) return; // nothing is drawn, so the corners cannot be seen
+      if (onSlides.some(function (ok) { return Math.abs(ok - r) <= 0.5; })) return;
+      out.push(finding('radius-scale', ['SD-047'], 'warning', slide, n, '"' + n.name + '" has corner radius ' + px(r) + '. ' +
+        (Math.abs(r - 32) <= 0.5 ? '32 is for Read assets, not slides. ' : '') + 'Slides use ' + onSlides.sort(function (a, b) { return a - b; }).join(', ') + '.'));
+    });
+    return out;
+  }
+};
+
+// ---- checks/read-assets.js
+// Checks for Read assets (long vertical reading pages), from the Read Asset Design Guidelines (rules RA-…).
+// A Read asset is handed to these checks as the same kind of snapshot as a slide: one tall frame and its layers.
+
+
+function readText(asset) { return asset.nodes.filter(hasText); }
+
+var readCanvasCheck = {
+  id: 'read-canvas',
+  title: 'Read asset: canvas',
+  rules: ['RA-002', 'RA-005', 'RA-003'],
+  run: function (asset, rules) {
+    var out = [], c = rules['RA-002'].values, h = rules['RA-005'].values, m = rules['RA-003'].values;
+    if (near(asset.width, c.legacy_width_px, 0.5)) out.push(finding('read-canvas', ['RA-002'], 'info', asset, null, 'This asset is ' + c.legacy_width_px + ' px wide (the older width). That is fine for an existing asset; new ones are ' + c.width_px + '.'));
+    else if (!near(asset.width, c.width_px, 0.5)) out.push(finding('read-canvas', ['RA-002'], 'error', asset, null, 'The asset is ' + px(asset.width) + ' px wide. Read assets are ' + c.width_px + ' px wide.'));
+    if (asset.fills && asset.fills.length && !sameHex(asset.fills[asset.fills.length - 1], '#FFFFFF')) out.push(finding('read-canvas', ['RA-002'], 'error', asset, null, 'The asset\'s background is ' + asset.fills[asset.fills.length - 1] + '. It must be white.'));
+    if (asset.layoutMode !== undefined && asset.layoutMode !== 'VERTICAL') out.push(finding('read-canvas', ['RA-002'], 'warning', asset, null, 'The asset frame is not a vertical auto-layout. Read assets are one tall frame with vertical auto-layout and hug height.'));
+    if (asset.height > h.split_above_px) out.push(finding('read-canvas', ['RA-005'], 'error', asset, null, 'The asset is ' + Math.round(asset.height) + ' px tall. Anything over ' + h.split_above_px + ' px is split into parts.'));
+    else if (asset.height > h.target_max_px) out.push(finding('read-canvas', ['RA-005'], 'warning', asset, null, 'The asset is ' + Math.round(asset.height) + ' px tall. Aim for under ' + h.target_max_px + ' px.'));
+    // Text must stay inside the side margins.
+    var left = m.content_x[0], right = m.content_x[1], outside = [];
+    readText(asset).forEach(function (n) {
+      var b = inkOf(n);
+      if (b.width > 0 && (b.x < left - 1 || b.x + b.width > right + 1)) outside.push(n);
+    });
+    if (outside.length) out.push(finding('read-canvas', ['RA-003'], 'warning', asset, outside[0], outside.length + ' text layer' + (outside.length === 1 ? '' : 's') + ' reach' + (outside.length === 1 ? 'es' : '') + ' into the ' + m.margin_px + ' px side margin (first one: "' + outside[0].name + '"). Content sits between x ' + left + ' and x ' + right + '.'));
+    return out;
+  }
+};
+
+var readTextCheck = {
+  id: 'read-text',
+  title: 'Read asset: fonts, text colours and sizes',
+  rules: ['RA-008', 'RA-009', 'RA-010', 'RA-007'],
+  run: function (asset, rules) {
+    var out = [], f = rules['RA-008'].values, c = rules['RA-009'].values, s = rules['RA-010'].values;
+    var allowed = f.fonts.map(function (x) { return x.toLowerCase(); }), unstyled = [];
+    readText(asset).forEach(function (n) {
+      var label = 'Text "' + n.name + '"';
+      var wrong = (n.fonts || []).filter(function (x, i, all) { return allowed.indexOf(x.toLowerCase()) === -1 && all.indexOf(x) === i; });
+      if (wrong.length) out.push(finding('read-text', ['RA-008'], 'error', asset, n, label + ' uses ' + wrong.join(', ') + '. Read assets use only ' + f.fonts.join(' and ') + '.'));
+      (n.textColors || []).forEach(function (hex) {
+        if (c.banned_hex.some(function (b) { return sameHex(b, hex); })) {
+          out.push(withFix(finding('read-text', ['RA-009'], 'error', asset, n, label + ' is ' + hex.toUpperCase() + ', a colour that is not allowed for text. Titles are Gray 800, body is Gray 600.'),
+            sameHex(hex, '#000000') || sameHex(hex, '#060507') ? 'Make it Gray 800' : null, n.id, { textColor: { from: ['#000000', '#060507'], to: '#1D2939' } }));
+        }
+      });
+      var small = Math.min.apply(null, n.fontSizes && n.fontSizes.length ? n.fontSizes : [999]);
+      if (small < s.min_px) out.push(finding('read-text', ['RA-010'], 'error', asset, n, label + ' is ' + small + ' px. Nothing in a Read asset is smaller than ' + s.min_px + ' px.'));
+      if (n.textStyles && n.textStyles.some(function (st) { return !/^Read\//.test(st); }) && !(n.fonts || []).some(function (x) { return /catways/i.test(x); })) unstyled.push(n);
+    });
+    out.forEach(function (o) { if (o.fix && !o.fix.label) delete o.fix; });
+    if (unstyled.length) out.push(finding('read-text', ['RA-007'], 'info', asset, unstyled[0], unstyled.length + ' text layer' + (unstyled.length === 1 ? ' has' : 's have') + ' no "Read/…" text style (first one: "' + unstyled[0].name + '").'));
+    return out;
+  }
+};
+
+var readShapesCheck = {
+  id: 'read-shapes',
+  title: 'Read asset: corners, strokes and shadows',
+  rules: ['RA-016', 'RA-017', 'RA-018'],
+  run: function (asset, rules) {
+    var out = [], r = rules['RA-016'].values, s = rules['RA-017'].values, e = rules['RA-018'].values;
+    asset.nodes.forEach(function (n) {
+      var label = '"' + n.name + '"';
+      if (n.shadows) out.push(withFix(finding('read-shapes', ['RA-018'], 'error', asset, n, label + ' has a shadow. Read assets use no shadows.'), 'Remove shadow', n.id, { removeShadows: true }));
+      if (n.blendMode && e.blend_modes.indexOf(n.blendMode) === -1) out.push(finding('read-shapes', ['RA-018'], 'warning', asset, n, label + ' uses the blend mode ' + n.blendMode + '. Only ' + e.blend_modes.join(', ') + ' is used (an accent highlight over an image).'));
+      if (!(isBoxLike(n) || n.type === 'ELLIPSE')) return;
+      var drawn = (n.fills && n.fills.length) || n.stroke || n.hasImageFill;
+      if (typeof n.cornerRadius === 'number' && n.cornerRadius > 0 && drawn && !isPill(n) && !r.scale_px.some(function (ok) { return near(ok, n.cornerRadius, 0.5); })) {
+        out.push(finding('read-shapes', ['RA-016'], 'error', asset, n, label + ' has corner radius ' + px(n.cornerRadius) + '. Read assets use ' + r.scale_px.join(', ') + '.'));
+      }
+      if (n.stroke) {
+        if (n.stroke.weight !== null && !s.allowed_px.some(function (ok) { return near(ok, n.stroke.weight, 0.1); })) {
+          out.push(finding('read-shapes', ['RA-017'], 'error', asset, n, label + ' has a ' + px(n.stroke.weight) + ' px stroke. Strokes are ' + s.allowed_px.join(' or ') + ' px.'));
+        }
+        if (n.stroke.align && n.stroke.align !== 'INSIDE') {
+          out.push(withFix(finding('read-shapes', ['RA-017'], 'error', asset, n, label + ' has its stroke set to ' + n.stroke.align.toLowerCase() + '. Strokes are always inside.'), 'Set stroke to inside', n.id, { strokeAlign: 'INSIDE' }));
+        }
+      }
+      if (typeof n.cornerRadius === 'number' && n.cornerRadius > 0 && drawn && typeof n.cornerSmoothing === 'number' && n.cornerSmoothing < 0.99 && !isPill(n)) {
+        out.push(withFix(finding('read-shapes', ['RA-018'], 'warning', asset, n, label + ' has corner smoothing ' + Math.round(n.cornerSmoothing * 100) + '%. It should be ' + e.corner_smoothing_percent + '%.'), 'Set smoothing to 100%', n.id, { cornerSmoothing: 1 }));
+      }
+    });
+    return out;
+  }
+};
+
+var readImagesCheck = {
+  id: 'read-images',
+  title: 'Read asset: framed images',
+  rules: ['RA-019'],
+  run: function (asset, rules, colours) {
+    var out = [], v = rules['RA-019'].values, lookup = byId(asset), gray300 = colours.palette.Gray['300'];
+    asset.nodes.forEach(function (n) {
+      if (!n.hasImageFill || isPill(n)) return;
+      if (n.width >= asset.width - 201) return; // full-width or edge-to-edge: unframed by design
+      if (ancestorsOf(n, lookup).some(function (a) { return a.clips && a.cornerRadius > 0; })) return;
+      var framed = !!n.stroke || (typeof n.cornerRadius === 'number' && n.cornerRadius > 0);
+      if (!framed) return; // square, no stroke: an unframed illustration or cut-out
+      var label = 'Image "' + n.name + '"', short = Math.min(n.width, n.height);
+      var want = short >= 800 ? v.short_side_800_plus : short >= 300 ? v.short_side_300_to_799 : v.short_side_under_300;
+      if (!n.stroke) out.push(withFix(finding('read-images', ['RA-019'], 'warning', asset, n, label + ' has rounded corners but no border. A framed image needs a 3 px Gray 300 border, inside.'), 'Set border', n.id, { stroke: { hex: gray300, weight: 3, align: 'INSIDE' } }));
+      else if (!near(n.stroke.weight, 3, 0.1) || !sameHex(n.stroke.hex, gray300)) out.push(withFix(finding('read-images', ['RA-019'], 'error', asset, n, label + ' has a ' + px(n.stroke.weight) + ' px ' + String(n.stroke.hex).toUpperCase() + ' border. A framed image needs a 3 px Gray 300 (' + gray300 + ') border, inside.'), 'Set border', n.id, { stroke: { hex: gray300, weight: 3, align: 'INSIDE' } }));
+      if (typeof n.cornerRadius === 'number' && !near(n.cornerRadius, want, 0.5)) out.push(withFix(finding('read-images', ['RA-019'], 'error', asset, n, label + ' has corner radius ' + px(n.cornerRadius) + '. With a shorter side of ' + px(short) + ' px it should be ' + want + '.'), 'Set radius to ' + want, n.id, { cornerRadius: want, cornerSmoothing: 1 }));
+    });
+    return out;
+  }
+};
+
+var READ_CHECKS = [readCanvasCheck, readTextCheck, readShapesCheck, readImagesCheck];
+
+// ---- checks/sequence.js
+// The order of slides in a deck: opening, closing, one break (SD-135, SD-137, SD-138).
+// Only runs on a whole deck (one that has a waiting slide and an agenda), so checking a few selected slides stays quiet.
+
+
+function firstIndex(deck, code) { for (var i = 0; i < deck.length; i++) { if (deck[i].template === code) return i; } return -1; }
+function lastIndex(deck, code) { for (var i = deck.length - 1; i >= 0; i--) { if (deck[i].template === code) return i; } return -1; }
+
+var sequenceCheck = {
+  id: 'sequence',
+  title: 'Order of slides in the deck',
+  rules: ['SD-135', 'SD-137', 'SD-138'],
+  run: function () { return []; },
+  runDeck: function (deck, rules) {
+    var out = [];
+    if (firstIndex(deck, 'T01') === -1 || firstIndex(deck, 'T08') === -1) return out;
+    var NAMES = { T01: 'Waiting', T02: 'Welcome', T03: 'House rules', T04: 'Meet your mentor', T35: 'Let\'s summarise the session', T34: 'Quiz instructions', T22: 'Feedback please', T21: 'Any questions' };
+
+    // Opening: T01, T02, T03, T04 come first and in this order.
+    var opening = ['T01', 'T02', 'T03', 'T04'], before = -1, beforeCode = null;
+    opening.forEach(function (code) {
+      var at = firstIndex(deck, code);
+      if (at === -1) return; // a missing opening slide is not reported: real decks number some templates differently
+      if (at < before) out.push(finding('sequence', ['SD-135'], 'warning', deck[at], null, code + ' (' + NAMES[code] + ') comes before ' + beforeCode + '. The opening order is T01, T02, T03, T04.'));
+      before = Math.max(before, at); beforeCode = code;
+    });
+    var agendaAt = firstIndex(deck, 'T08');
+    opening.forEach(function (code) {
+      var at = firstIndex(deck, code);
+      if (at > agendaAt) out.push(finding('sequence', ['SD-135'], 'warning', deck[at], null, code + ' (' + NAMES[code] + ') comes after the agenda. It belongs to the opening, before the agenda.'));
+    });
+
+    // Closing: those of T35, T34, T22, T21 that are present keep this order.
+    var closing = rules['SD-137'].values.order, prev = -1, prevCode = null;
+    closing.forEach(function (code) {
+      var at = lastIndex(deck, code);
+      if (at === -1) return;
+      if (at < prev) out.push(finding('sequence', ['SD-137'], 'warning', deck[at], null, code + ' (' + NAMES[code] + ') comes before ' + prevCode + '. The closing order is ' + closing.join(', ') + '.'));
+      prev = Math.max(prev, at); prevCode = code;
+    });
+
+    // Exactly one break.
+    var b = rules['SD-138'].values;
+    var breaks = deck.filter(function (s) { return s.template === b.template; });
+    if (breaks.length !== b.count) {
+      out.push(finding('sequence', ['SD-138'], 'warning', breaks[1] || deck[0], null, 'This deck has ' + breaks.length + ' break slides (' + b.template + '). A session has exactly ' + b.count + '.'));
+    }
     return out;
   }
 };
@@ -615,6 +1026,57 @@ var sessionCardsCheck = {
   }
 };
 
+// ---- checks/slide-frame.js
+// The slide frame itself: clip content on, no layout grid, a template code that exists (SD-042, SD-007).
+
+
+var slideFrameCheck = {
+  id: 'slide-frame',
+  title: 'Slide frame',
+  rules: ['SD-042', 'SD-007'],
+  run: function (slide, rules) {
+    var out = [];
+    if (slide.clips === false) {
+      out.push(withFix(finding('slide-frame', ['SD-042'], 'error', slide, null, 'The slide frame has "Clip content" turned off. It must be on.'),
+        'Turn on clip content', slide.id, { clips: true }));
+    }
+    if (slide.layoutGrids > 0) {
+      out.push(withFix(finding('slide-frame', ['SD-042'], 'warning', slide, null, 'The slide frame has a layout grid. Slides have no layout grid.'),
+        'Remove layout grid', slide.id, { removeLayoutGrids: true }));
+    }
+    var m = /^([TK])(\d{2})$/.exec(slide.template || '');
+    if (m) {
+      var v = rules['SD-007'].values, range = m[1] === 'T' ? v.session_templates : v.expressive_layouts;
+      var n = Number(m[2]), first = Number(range.first.slice(1)), last = Number(range.last.slice(1));
+      if (n < first || n > last) out.push(finding('slide-frame', ['SD-007'], 'warning', slide, null, 'This slide says it uses ' + slide.template + '. Templates run from ' + range.first + ' to ' + range.last + '.'));
+    }
+    return out;
+  }
+};
+
+// ---- checks/strokes.js
+// Strokes on shapes are always inside (SD-049). Pictures are covered by the image check.
+
+
+var strokesCheck = {
+  id: 'strokes',
+  title: 'Strokes',
+  rules: ['SD-049'],
+  run: function (slide) {
+    var out = [];
+    var holdsPicture = {};
+    slide.nodes.forEach(function (n) { if (n.hasImageFill && n.parentId) holdsPicture[n.parentId] = true; });
+    slide.nodes.forEach(function (n) {
+      if (!(isBoxLike(n) || n.type === 'ELLIPSE') || n.hasImageFill || holdsPicture[n.id]) return;
+      if (n.stroke && n.stroke.align && n.stroke.align !== 'INSIDE') {
+        out.push(withFix(finding('strokes', ['SD-049'], 'error', slide, n, '"' + n.name + '" has its stroke set to ' + n.stroke.align.toLowerCase() + '. Strokes are always inside.'),
+          'Set stroke to inside', n.id, { strokeAlign: 'INSIDE' }));
+      }
+    });
+    return out;
+  }
+};
+
 // ---- checks/template.js
 // Check: every slide holds one library template, placed at 0,0 (from the playbook's own linter list, SD-161).
 
@@ -633,6 +1095,40 @@ var templateCheck = {
       return [slide.templateNodeId ? withFix(found, 'Move to 0, 0', slide.templateNodeId, { position: { x: 0, y: 0 } }) : found];
     }
     return [];
+  }
+};
+
+// ---- checks/text-format.js
+// Text formatting: no underline or strikethrough, tracking, Catways size (SD-035, SD-037, SD-032).
+
+
+var textFormatCheck = {
+  id: 'text-format',
+  title: 'Text formatting',
+  rules: ['SD-035', 'SD-037', 'SD-032'],
+  run: function (slide, rules) {
+    var out = [];
+    var tracking = rules['SD-037'].values, catways = rules['SD-032'].values;
+    var okTracking = [tracking.headings_body_percent, tracking.labels_pills_numbers_catways_percent];
+    slide.nodes.forEach(function (n) {
+      if (!hasText(n)) return;
+      var label = 'Text "' + n.name + '"';
+      (n.decorations || []).forEach(function (d) {
+        out.push(withFix(finding('text-format', ['SD-035'], 'error', slide, n, label + ' uses ' + d.toLowerCase() + '. Show emphasis by weight or colour only.'),
+          'Remove ' + d.toLowerCase(), n.id, { textDecoration: 'NONE' }));
+      });
+      var odd = (n.tracking || []).filter(function (t) { return !okTracking.some(function (ok) { return Math.abs(t - ok) <= 0.05; }); });
+      if (odd.length) {
+        out.push(finding('text-format', ['SD-037'], 'warning', slide, n, label + ' has letter spacing ' + odd.map(function (t) { return (Math.round(t * 10) / 10) + '%'; }).join(', ') +
+          '. Use ' + tracking.headings_body_percent + '% for headings and body, ' + tracking.labels_pills_numbers_catways_percent + ' for labels, pills, numbers and Catways.'));
+      }
+      if ((n.fonts || []).some(function (f) { return /catways/i.test(f); }) && (n.fonts || []).length === 1) {
+        var sizes = n.fontSizes || [];
+        var bad = sizes.filter(function (s) { return s < catways.size_px_min || s > catways.size_px_max; });
+        if (bad.length) out.push(finding('text-format', ['SD-032'], 'error', slide, n, label + ' is set in Catways at ' + bad.join(', ') + ' px. Catways is used at ' + catways.size_px_min + ' to ' + catways.size_px_max + ' px.'));
+      }
+    });
+    return out;
   }
 };
 
@@ -794,6 +1290,27 @@ var topicPositionsCheck = {
   }
 };
 
+// ---- checks/wordmark.js
+// The NOVATR wordmark sits at x 50, y 50 (SD-022). Looks for the layer named "Logo" in one of the wordmark sizes.
+
+
+var wordmarkCheck = {
+  id: 'wordmark',
+  title: 'Wordmark position',
+  rules: ['SD-022'],
+  run: function (slide, rules) {
+    var v = rules['SD-022'].values;
+    var sizes = Object.keys(v.variants).map(function (k) { return String(v.variants[k].size).split('×').map(Number); });
+    var marks = outermost(slide, nodesNamed(slide, 'Logo')).filter(function (n) {
+      return sizes.some(function (s) { return near(n.width, s[0], 2) && near(n.height, s[1], 2); });
+    });
+    if (!marks.length) return [];
+    if (marks.some(function (n) { return near(n.x, v.x, 1) && near(n.y, v.y, 1); })) return [];
+    var n = marks[0];
+    return [finding('wordmark', ['SD-022'], 'error', slide, n, 'The NOVATR wordmark is at x ' + px(n.x) + ', y ' + px(n.y) + '. It sits at x ' + v.x + ', y ' + v.y + ' on every slide.')];
+  }
+};
+
 // ---- checks/index.js
 // The list of checks, and one function that runs them all.
 // To add a check: write a file in this folder, import it here and add it to CHECKS.
@@ -809,7 +1326,22 @@ var topicPositionsCheck = {
 
 
 
-var CHECKS = [templateCheck, fontsCheck, textCheck, overlapCheck, fixedSizesCheck, agendaArrowsCheck, topicPositionsCheck, sessionCardsCheck, imagesCheck, bannedCheck];
+
+
+
+
+
+
+
+
+
+
+
+
+
+var CHECKS = [templateCheck, slideFrameCheck, fontsCheck, textCheck, textFormatCheck, contrastCheck, overlapCheck, fixedSizesCheck, agendaArrowsCheck, topicPositionsCheck,
+  sessionCardsCheck, imagesCheck, imageFillCheck, strokesCheck, radiusScaleCheck, effectsCheck, wordmarkCheck, kickersCheck, fixedLayoutsCheck, bannedCheck, sequenceCheck, namingCheck];
+{ READ_CHECKS };
 
 // Rules the plugin cannot check, because they need the draft file or a person's judgement.
 // The window lists them once per run as "check by hand".
@@ -819,6 +1351,7 @@ var BY_HAND = ['SD-001', 'SD-003', 'SD-005', 'SD-006', 'SD-015'];
 function neededRuleIds() {
   var ids = [];
   CHECKS.forEach(function (c) { c.rules.forEach(function (id) { if (ids.indexOf(id) === -1) ids.push(id); }); });
+  READ_CHECKS.forEach(function (c) { c.rules.forEach(function (id) { if (ids.indexOf(id) === -1) ids.push(id); }); });
   BY_HAND.forEach(function (id) { if (ids.indexOf(id) === -1) ids.push(id); });
   return ids;
 }
@@ -842,6 +1375,18 @@ function runChecks(slides, rules, colours) {
   splitDecks(slides).forEach(function (deck) {
     CHECKS.forEach(function (check) {
       if (check.runDeck) safely(check, deck[0], function () { return check.runDeck(deck, rules, colours); });
+    });
+  });
+  return findings;
+}
+
+// Read assets: every asset is checked on its own.
+function runReadChecks(assets, rules, colours) {
+  var findings = [];
+  assets.forEach(function (asset) {
+    READ_CHECKS.forEach(function (check) {
+      try { findings = findings.concat(check.run(asset, rules, colours)); }
+      catch (e) { findings.push(finding(check.id, check.rules, 'warning', asset, null, 'The "' + check.title + '" check could not run on this asset (' + e.message + '). Check by hand.')); }
     });
   });
   return findings;
@@ -899,6 +1444,44 @@ var RULES = {
       "policy": "Fix every error; fix or justify every warning."
     },
     "source": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P137 · node 312:9884"
+  },
+  "SD-042": {
+    "statement": "Slides are 1920 × 1080, clip content on, no layout grid. Outer margin 50 px: content sits between x 50 and x 1870, y 50 and y 1030.",
+    "check": "automatic",
+    "values": {
+      "width_px": 1920,
+      "height_px": 1080,
+      "margin_px": 50,
+      "content_x": [
+        50,
+        1870
+      ],
+      "content_y": [
+        50,
+        1030
+      ],
+      "centre_axis_x": 960,
+      "lowest_content_edge_y": [
+        1004,
+        1030
+      ]
+    },
+    "source": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P020 · node 312:2211"
+  },
+  "SD-007": {
+    "statement": "Session templates are coded T01 to T46. Expressive layouts are coded K01 to K05.",
+    "check": "automatic",
+    "values": {
+      "session_templates": {
+        "first": "T01",
+        "last": "T46"
+      },
+      "expressive_layouts": {
+        "first": "K01",
+        "last": "K05"
+      }
+    },
+    "source": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P002 · node 312:1423"
   },
   "SD-030": {
     "statement": "Two typefaces only: Figtree for every slide text, and Catways (handwritten) for informal callouts only. Never a third typeface. Never Catways for titles or body.",
@@ -1086,6 +1669,54 @@ var RULES = {
       ]
     },
     "source": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P018 · node 312:1997"
+  },
+  "SD-035": {
+    "statement": "Emphasis only by weight (Medium → SemiBold or Bold) and colour (accent 500/600, or the kicker colour). No underline, no strikethrough, no text shadow, no outline text.",
+    "check": "automatic",
+    "values": {
+      "banned": [
+        "underline",
+        "strikethrough",
+        "text shadow",
+        "outline text"
+      ]
+    },
+    "source": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P019 · node 312:2203"
+  },
+  "SD-037": {
+    "statement": "Tracking: −1% for headings and body; 0 for labels, pills, numbers and Catways.",
+    "check": "automatic",
+    "values": {
+      "headings_body_percent": -1,
+      "labels_pills_numbers_catways_percent": 0
+    },
+    "source": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P019 · node 312:2203"
+  },
+  "SD-032": {
+    "statement": "Catways: 32–60 px, accent 500 or 400 (Gray 800 on sticky notes), line height 115%, tracking 0. Used for image captions, \"You are here!\", Food for Thought, LMS pointers and side notes. Sentence case, one short phrase.",
+    "check": "automatic",
+    "values": {
+      "size_px_min": 32,
+      "size_px_max": 60,
+      "line_height_percent": 115,
+      "tracking_percent": 0,
+      "colours": [
+        "accent 500",
+        "accent 400",
+        "Gray 800 on sticky notes"
+      ]
+    },
+    "source": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P017 · node 312:1982"
+  },
+  "SD-178": {
+    "statement": "Contrast targets (WCAG 2): 4.5:1 for body text; 3:1 for large text (≥ 24 px bold or ≥ 32 px regular: kickers, pills, titles).",
+    "check": "automatic",
+    "values": {
+      "body_min": 4.5,
+      "large_text_min": 3,
+      "large_text_definition": "≥ 24 px bold or ≥ 32 px regular"
+    },
+    "source": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P144 · node 312:10249"
   },
   "SD-004": {
     "statement": "No text overlapping shapes.",
@@ -1369,6 +2000,175 @@ var RULES = {
     },
     "source": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P099 · node 312:7955"
   },
+  "SD-148": {
+    "statement": "Image scale mode: CROP; FILL for full-bleed; FIT only for logos.",
+    "check": "automatic",
+    "values": {
+      "default": "CROP",
+      "full_bleed": "FILL",
+      "logos": "FIT"
+    },
+    "source": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P099 · node 312:7955"
+  },
+  "SD-049": {
+    "statement": "Strokes are always inside. Cards: accent 300, 3 px. Highlight boxes: accent 500, 4 px.",
+    "check": "automatic",
+    "values": {
+      "align": "inside",
+      "cards": {
+        "colour": "accent 300",
+        "px": 3
+      },
+      "highlight_boxes": {
+        "colour": "accent 500",
+        "px": 4
+      }
+    },
+    "source": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P021 · node 312:2277"
+  },
+  "SD-047": {
+    "statement": "Corner radius scale: 120 for pills, discs and badges; 24 for topic rows, step pills and connector elbows; 16 for cards, tiles and tree boxes; 12 for kicker tiles, CTA, highlight boxes and the name card; 8 for logo tiles. 32 is for Read Assets cards and banners, never on slide images.",
+    "check": "automatic",
+    "values": {
+      "8": "Images with short side < 300; logo tiles",
+      "12": "Kicker tiles, CTA, highlight boxes, name card",
+      "16": "Images with short side 300–799; cards, tiles, tree boxes",
+      "24": "Images with short side ≥ 800; topic rows, step pills, connector elbows",
+      "32": "Read Assets cards and banners; never on slide images",
+      "120": "Pills, discs, badges (full)"
+    },
+    "source": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P021 · node 312:2277"
+  },
+  "SD-051": {
+    "statement": "No shadows, except the mentor's company-logo tile (offset 0/1.8, blur 3.5, black 25%).",
+    "check": "automatic",
+    "values": {
+      "only_exception": "Company Logo Tile",
+      "exception_shadow": {
+        "x": 0,
+        "y": 1.8,
+        "blur": 3.5,
+        "colour": "black 25%"
+      }
+    },
+    "source": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P021 · node 312:2277"
+  },
+  "SD-052": {
+    "statement": "Blur is used only on the dark-slide glow ellipses (layer blur 456; 550 on Any Questions).",
+    "check": "automatic",
+    "values": {
+      "layer_blur": 456,
+      "layer_blur_any_questions": 550
+    },
+    "source": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P021 · node 312:2277"
+  },
+  "SD-053": {
+    "statement": "Blend modes in use: COLOR (accent or Gray 100 tint over images), MULTIPLY (image under a tint), OVERLAY (noise).",
+    "check": "automatic",
+    "values": {
+      "allowed": [
+        "COLOR",
+        "MULTIPLY",
+        "OVERLAY"
+      ]
+    },
+    "source": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P021 · node 312:2277"
+  },
+  "SD-022": {
+    "statement": "The NOVATR wordmark sits top-left at x 50, y 50 on every slide, including dark ones.",
+    "check": "automatic",
+    "values": {
+      "x": 50,
+      "y": 50,
+      "variants": {
+        "light": {
+          "use": "white slides",
+          "colour": "Gray 300 #D0D5DD",
+          "size": "128×22"
+        },
+        "dark": {
+          "use": "dark interstitials",
+          "colour": "white at 20% opacity",
+          "size": "128×22"
+        },
+        "opener": {
+          "use": "T01 and T02 only",
+          "colour": "track accent 500",
+          "size": "164×28",
+          "opacity_on_T02": 0.75
+        }
+      }
+    },
+    "source": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P009 · node 312:1597"
+  },
+  "SD-083": {
+    "statement": "One kicker per slide. Never stack two kickers. Never use a kicker on a dark slide.",
+    "check": "automatic",
+    "values": {
+      "max_per_slide": 1
+    },
+    "source": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P038 · node 312:2848"
+  },
+  "SD-054": {
+    "statement": "Three background types. Plain white: default for every teaching slide. Light soft: mentor (T04), light statements (T12), topic summary (T20), feedback (T22). Dark: waiting and welcome, section statements, Revit cues, break, any questions.",
+    "check": "automatic",
+    "values": {
+      "plain_white": "T03, T05–T10, T13–T19, T23–T41 (as written on P023)",
+      "light_soft": [
+        "T04",
+        "T12",
+        "T20",
+        "T22"
+      ],
+      "dark": [
+        "T01",
+        "T02",
+        "T11",
+        "T13",
+        "T14",
+        "T21"
+      ]
+    },
+    "source": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P023 · node 312:2340"
+  },
+  "SD-089": {
+    "statement": "T03 House rules: Icon disc colours are fixed (Success, Warning, Blue), never track coloured. Exactly three rules, centred on x 496 / 960 / 1424; captions max two lines. LMS reminder stays at the bottom.",
+    "check": "automatic",
+    "values": {
+      "rule_count": 3,
+      "disc_centres_x": [
+        496,
+        960,
+        1424
+      ],
+      "caption_max_lines": 2
+    },
+    "source": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P046 · node 312:3237"
+  },
+  "SD-094": {
+    "statement": "T09 Agenda progress: Repeat before every topic and update the row states each time: completed = Success green with check, current = accent, upcoming = grey. Title \"Let's start with the first topic!\" for the first topic, then \"Let's head to the next topic!\".",
+    "check": "automatic",
+    "values": {
+      "title_first": "Let’s start with the first topic!",
+      "title_next": "Let’s head to the next topic!"
+    },
+    "source": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P052 · node 312:3906"
+  },
+  "SD-168": {
+    "statement": "Fixed wording patterns for recurring moments.",
+    "check": "automatic",
+    "values": {
+      "agenda": "What we’ll learn today",
+      "progress": "Let’s start with the first topic! / Let’s head to the next topic!",
+      "section_statement": "So, let’s… / Let’s understand <topic>",
+      "revit_cue": "Let’s head to Revit to <verb> <object>",
+      "break": "Let’s take a <n>-minute break!",
+      "objective": "By the end of this session, you will…",
+      "discussion": "Open question ending in \"?\"",
+      "closing": "Any questions? · Feedback please!"
+    },
+    "source": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P123 · node 312:8958"
+  },
   "SD-018": {
     "statement": "House rules (T03) has no \"Keep your mobile handy\" rule. Exactly three rules.",
     "check": "automatic",
@@ -1400,6 +2200,295 @@ var RULES = {
       ]
     },
     "source": "Vignesh Pillai, 2026-12-23 (answers to the open questions)"
+  },
+  "SD-135": {
+    "statement": "Opening sequence, in this order: T01 Waiting → T02 Welcome → T03 House rules → T04 Meet your mentor → (T05 Mentor projects, module session 1 only) → (T06 Studio details, if needed) → T07 A All sessions → session 1: T07 C You are here; session 2 onwards: T07 B Last session, then T40 last session's concepts → T39 Session introduction → T08 Today's topics.",
+    "check": "automatic",
+    "values": {
+      "session_1": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "(T06)",
+        "T07 A",
+        "T07 C",
+        "T39",
+        "T08"
+      ],
+      "session_2_plus": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "(T06)",
+        "T07 A",
+        "T07 B",
+        "T40",
+        "T39",
+        "T08"
+      ]
+    },
+    "source": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P093 · node 312:7776"
+  },
+  "SD-137": {
+    "statement": "Closing sequence: T35 Let's summarise the session → T34 Quiz instructions → LMS quiz → T22 Feedback please! → T21 Any questions? + breakout timer. The breakout room follows the last slide.",
+    "check": "automatic",
+    "values": {
+      "order": [
+        "T35",
+        "T34",
+        "T22",
+        "T21"
+      ]
+    },
+    "source": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P095 · node 312:7851"
+  },
+  "SD-138": {
+    "statement": "Exactly one break (T14) per session, at the topic boundary nearest the halfway point.",
+    "check": "automatic",
+    "values": {
+      "template": "T14",
+      "count": 1
+    },
+    "source": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P094 · node 312:7820"
+  },
+  "SD-171": {
+    "statement": "Slide frames are named <PREFIX>_M<mm>_LV<ll>_<nn>: two digits, sequential, no gaps. Prefixes: BIMA = Architecture, BIMM = MEP, BIMC = Civil, BIM = combined programme / Kickoff. Each build step is its own frame with the next number.",
+    "check": "automatic",
+    "values": {
+      "pattern": "<PREFIX>_M<mm>_LV<ll>_<nn>",
+      "regex": "^(BIMA|BIMM|BIMC|BIM)_M\\d{2}_LV\\d{2}_\\d{2,}$",
+      "prefixes": {
+        "BIMA": "Architecture",
+        "BIMM": "MEP",
+        "BIMC": "Civil",
+        "BIM": "combined programme / Kickoff"
+      },
+      "example": "BIMA_M08_LV01_07",
+      "kickoff_pattern": "BIM_Kickoff_<n>"
+    },
+    "source": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P125 · node 312:9037"
+  },
+  "RA-002": {
+    "statement": "Canvas: 2352 px wide for every new asset (existing 2322-wide assets stay as they are). Never resize the width. One tall frame, vertical auto-layout, hug height, white fill, with the Read Track mode set on the frame.",
+    "check": "automatic",
+    "values": {
+      "width_px": 2352,
+      "legacy_width_px": 2322,
+      "fill": "White",
+      "layout": "vertical auto-layout, HUG height"
+    },
+    "source": "Read Asset Design Guidelines · 📘 Guidelines · R004 · node 3:194"
+  },
+  "RA-005": {
+    "statement": "Height is set by content. Aim for under 20,000 px; split anything over 25,000 px into parts (Part 1, Part 2…).",
+    "check": "automatic",
+    "values": {
+      "target_max_px": 20000,
+      "split_above_px": 25000
+    },
+    "source": "Read Asset Design Guidelines · 📘 Guidelines · R004 · node 3:194"
+  },
+  "RA-003": {
+    "statement": "Margins are 100 px left, right, top and bottom; content width 2152 (x 100 → 2252). 120 px between blocks; 40 px inside a block between head, definition and body.",
+    "check": "automatic",
+    "values": {
+      "margin_px": 100,
+      "content_width_px": 2152,
+      "content_x": [
+        100,
+        2252
+      ],
+      "block_gap_px": 120,
+      "inner_gap_px": 40
+    },
+    "source": "Read Asset Design Guidelines · 📘 Guidelines · R004 · node 3:194"
+  },
+  "RA-008": {
+    "statement": "Fonts: Figtree for everything; Catways only for hand notes and sticky notes (48–60). Never Sweet Biscuit, Clash Grotesk, Manrope, Inter, Poppins or General Sans.",
+    "check": "automatic",
+    "values": {
+      "fonts": [
+        "Figtree",
+        "Catways"
+      ],
+      "banned_fonts": [
+        "Sweet Biscuit",
+        "Clash Grotesk",
+        "Manrope",
+        "Inter",
+        "Poppins",
+        "General Sans"
+      ]
+    },
+    "source": "Read Asset Design Guidelines · 📘 Guidelines · R006 · node 3:308"
+  },
+  "RA-009": {
+    "statement": "Text colour: titles, questions and emphasis Gray 800; body Gray 600; definitions in the section colour (accent 600). Never pure black (#000000), near-black (#060507) or loose greys (#cccccc, #d9d9d9, #263238). Never the old purple tints (#b99ef2, #a283e9, #d8c4f7).",
+    "check": "automatic",
+    "values": {
+      "titles": "Gray 800",
+      "body": "Gray 600",
+      "definitions": "accent 600",
+      "banned_hex": [
+        "#000000",
+        "#060507",
+        "#cccccc",
+        "#d9d9d9",
+        "#263238",
+        "#b99ef2",
+        "#a283e9",
+        "#d8c4f7"
+      ]
+    },
+    "source": "Read Asset Design Guidelines · 📘 Guidelines · R006 · node 3:308"
+  },
+  "RA-010": {
+    "statement": "Text size: body 48 Regular everywhere; captions 40; nothing below 32. Short assets (Module overview, Module summary) may use 56.",
+    "check": "automatic",
+    "values": {
+      "body_px": 48,
+      "caption_px": 40,
+      "min_px": 32,
+      "short_asset_body_px": 56
+    },
+    "source": "Read Asset Design Guidelines · 📘 Guidelines · R006 · node 3:308"
+  },
+  "RA-007": {
+    "statement": "Read assets use the Read type scale (text styles named Read/…). Line height 125% (105% for the title).",
+    "check": "automatic",
+    "values": {
+      "styles": [
+        {
+          "style": "Read/Title",
+          "spec": "135 Bold",
+          "used_for": "Page title (one per asset)"
+        },
+        {
+          "style": "Read/Subtitle",
+          "spec": "64 Medium Italic",
+          "used_for": "Line under the title"
+        },
+        {
+          "style": "Read/Section label",
+          "spec": "64 SemiBold",
+          "used_for": "WHAT? WHY? HOW? labels, UPPER"
+        },
+        {
+          "style": "Read/Question",
+          "spec": "56 SemiBold",
+          "used_for": "Question or sub-head inside a section"
+        },
+        {
+          "style": "Read/Body",
+          "spec": "48 Regular",
+          "used_for": "Body text (all tracks, incl. Civil)"
+        },
+        {
+          "style": "Read/Body emphasis",
+          "spec": "48 SemiBold",
+          "used_for": "Lead-ins and key words"
+        },
+        {
+          "style": "Read/Definition",
+          "spec": "48 Medium Italic",
+          "used_for": "Definitions and asides"
+        },
+        {
+          "style": "Read/Caption",
+          "spec": "40 Regular",
+          "used_for": "Captions, table notes, diagram labels"
+        },
+        {
+          "style": "Read/Small",
+          "spec": "32 SemiBold",
+          "used_for": "Floor: nothing smaller, ever"
+        },
+        {
+          "style": "Read/Short body",
+          "spec": "56 Regular",
+          "used_for": "Module overviews and summaries only"
+        },
+        {
+          "style": "Read/AK Question",
+          "spec": "60 SemiBold",
+          "used_for": "Answer keys: the question"
+        },
+        {
+          "style": "Read/AK Answer",
+          "spec": null,
+          "used_for": "Answer keys: options and reasoning"
+        }
+      ],
+      "line_height_percent": 125,
+      "title_line_height_percent": 105,
+      "hand_notes": "Catways 48–60 (set font: Catways Regular)"
+    },
+    "source": "Read Asset Design Guidelines · 📘 Guidelines · R005 · node 3:239"
+  },
+  "RA-016": {
+    "statement": "Radius scale: 120 for pills, discs and badges; 32 for large panels, banners and Food for Thought paper; 24 for cards and images with a short side ≥ 800; 16 for images 300–799, table pills and small cards; 8 for images under 300 and logo tiles. Never radii off the scale (12, 18, 20, 36, 349…).",
+    "check": "automatic",
+    "values": {
+      "scale_px": [
+        8,
+        16,
+        24,
+        32,
+        120
+      ],
+      "banned_px": [
+        12,
+        18,
+        20,
+        36,
+        349
+      ]
+    },
+    "source": "Read Asset Design Guidelines · 📘 Guidelines · R008 · node 4:39"
+  },
+  "RA-017": {
+    "statement": "Strokes are always inside, and only 3 px or 5 px. Images and screenshots: Gray 300 3 px. Cards: accent 300 or Gray 300, 3 px. Banners: accent 400 3 px. Tips box and tint panels: 5 px (accent 200 / accent 100). Section rule: 5 px left stroke in the section colour. Never 1, 2, 4 or 10 px.",
+    "check": "automatic",
+    "values": {
+      "allowed_px": [
+        3,
+        5
+      ],
+      "banned_px": [
+        1,
+        2,
+        4,
+        10
+      ],
+      "align": "inside"
+    },
+    "source": "Read Asset Design Guidelines · 📘 Guidelines · R008 · node 4:39"
+  },
+  "RA-018": {
+    "statement": "Corner smoothing is 100% on every image, card, panel and banner. No shadows anywhere: never drop shadows on images, cards or text. Blend modes: COLOR for an accent highlighter over an image; nothing else.",
+    "check": "automatic",
+    "values": {
+      "corner_smoothing_percent": 100,
+      "shadows": false,
+      "blend_modes": [
+        "COLOR"
+      ]
+    },
+    "source": "Read Asset Design Guidelines · 📘 Guidelines · R008 · node 4:39"
+  },
+  "RA-019": {
+    "statement": "Framed images: Gray 300 3 px inside stroke, 100% smoothing, radius by the shorter side (≥ 800 → 24; 300–799 → 16; under 300 → 8). Same rule as session decks. Unframed (full-width visuals 2152 wide or bleeding to the edge, illustrations, cut-outs): square corners, no stroke.",
+    "check": "automatic",
+    "values": {
+      "short_side_800_plus": 24,
+      "short_side_300_to_799": 16,
+      "short_side_under_300": 8,
+      "stroke": "Gray 300 3 px inside"
+    },
+    "source": "Read Asset Design Guidelines · 📘 Guidelines · R009 · node 4:77"
   },
   "SD-001": {
     "statement": "No student activity slides.",
@@ -1505,18 +2594,18 @@ var COLOURS = {
   }
 };
 
-var BUILD_INFO = "Rules built in: SD-161, SD-030, SD-027, SD-177, SD-038, SD-034, SD-004, SD-008, SD-009, SD-011, SD-013, SD-181, SD-182, SD-017, SD-016, SD-093, SD-025, SD-019, SD-048, SD-018, SD-021, SD-002, SD-001, SD-003, SD-005, SD-006, SD-015";
+var BUILD_INFO = "Rules built in: SD-161, SD-042, SD-007, SD-030, SD-027, SD-177, SD-038, SD-034, SD-035, SD-037, SD-032, SD-178, SD-004, SD-008, SD-009, SD-011, SD-013, SD-181, SD-182, SD-017, SD-016, SD-093, SD-025, SD-019, SD-048, SD-148, SD-049, SD-047, SD-051, SD-052, SD-053, SD-022, SD-083, SD-054, SD-089, SD-094, SD-168, SD-018, SD-021, SD-002, SD-135, SD-137, SD-138, SD-171, RA-002, RA-005, RA-003, RA-008, RA-009, RA-010, RA-007, RA-016, RA-017, RA-018, RA-019, SD-001, SD-003, SD-005, SD-006, SD-015";
 
 // ---- plugin/main.js
 
 // Figma side of the plugin. It only does three things:
-//   1. turns the slides into plain snapshots,
+//   1. turns the slides (and Read assets) into plain snapshots,
 //   2. hands them to the checks in /linter/checks,
 //   3. sends the findings to the window (ui.html).
 // It changes the file in one case only: when the person clicks "Fix" on a finding (see applyFix below).
 // The checks and RULES are added above this code by linter/build.mjs.
 
-figma.showUI(__html__, { width: 420, height: 600, themeColors: true });
+figma.showUI(__html__, { width: 460, height: 680, themeColors: true });
 figma.skipInvisibleInstanceChildren = true;
 
 var SLIDE_W = 1920, SLIDE_H = 1080;
@@ -1606,8 +2695,16 @@ async function describe(node, parentId, origin) {
     var strokes = fillColours(node.strokes);
     if (strokes.length) d.stroke = { hex: strokes[0], weight: typeof node.strokeWeight === 'number' ? node.strokeWeight : null, align: node.strokeAlign };
   }
+  if ('effects' in node && Array.isArray(node.effects)) {
+    var effects = node.effects.filter(function (e) { return e.visible !== false; });
+    var shadows = effects.filter(function (e) { return e.type === 'DROP_SHADOW' || e.type === 'INNER_SHADOW'; }).length;
+    if (shadows) d.shadows = shadows;
+    var blur = effects.filter(function (e) { return e.type === 'LAYER_BLUR'; })[0];
+    if (blur) d.layerBlur = blur.radius;
+  }
+  if ('blendMode' in node && node.blendMode !== 'PASS_THROUGH' && node.blendMode !== 'NORMAL') d.blendMode = node.blendMode;
   if (node.type === 'TEXT') {
-    var segments = node.characters.length ? node.getStyledTextSegments(['fontName', 'fontSize', 'fills', 'textStyleId']) : [];
+    var segments = node.characters.length ? node.getStyledTextSegments(['fontName', 'fontSize', 'fills', 'textStyleId', 'textDecoration', 'letterSpacing']) : [];
     var styles = [], colours = [];
     for (var i = 0; i < segments.length; i++) {
       styles.push(await styleName(segments[i].textStyleId));
@@ -1616,6 +2713,13 @@ async function describe(node, parentId, origin) {
     d.characters = node.characters;
     d.fonts = unique(segments.map(function (s) { return s.fontName.family; }));
     d.fontSizes = unique(segments.map(function (s) { return s.fontSize; }));
+    d.fontStyles = unique(segments.map(function (s) { return s.fontName.style; }));
+    d.decorations = unique(segments.map(function (s) { return s.textDecoration; }).filter(function (t) { return t && t !== 'NONE'; }));
+    // letter spacing as a percentage of the font size, whatever unit it was typed in
+    d.tracking = unique(segments.filter(function (s) { return s.letterSpacing; }).map(function (s) {
+      var pct = s.letterSpacing.unit === 'PIXELS' ? (s.fontSize ? s.letterSpacing.value / s.fontSize * 100 : 0) : s.letterSpacing.value;
+      return Math.round(pct * 100) / 100;
+    }));
     d.textStyles = unique(styles);
     d.textColors = unique(colours);
     d.alignH = node.textAlignHorizontal;
@@ -1627,7 +2731,9 @@ async function describe(node, parentId, origin) {
     else if (r === null) d.ink = { x: d.x, y: d.y, width: 0, height: 0 };
   } else if ('fills' in node && Array.isArray(node.fills)) {
     d.fills = fillColours(node.fills);
-    d.hasImageFill = node.fills.some(function (f) { return f.type === 'IMAGE' && f.visible !== false; });
+    var pictures = node.fills.filter(function (f) { return f.type === 'IMAGE' && f.visible !== false; });
+    d.hasImageFill = pictures.length > 0;
+    if (pictures.length) d.imageScaleMode = pictures[pictures.length - 1].scaleMode;
   }
   return d;
 }
@@ -1648,6 +2754,9 @@ async function snapshot(slide) {
   await walk(slide, null);
   var template = await findTemplate(slide);
   return { id: slide.id, name: slide.name, width: slide.width, height: slide.height, fills: fillColours(slide.fills),
+    clips: 'clipsContent' in slide ? slide.clipsContent : undefined,
+    layoutGrids: 'layoutGrids' in slide && Array.isArray(slide.layoutGrids) ? slide.layoutGrids.filter(function (g) { return g.visible !== false; }).length : 0,
+    layoutMode: 'layoutMode' in slide ? slide.layoutMode : undefined,
     template: template.code, templateName: template.name, templateOffset: template.offset, templateNodeId: template.offset ? template.offset.nodeId : null, templateLinked: template.linked, nodes: nodes };
 }
 
@@ -1656,13 +2765,19 @@ function isSlide(node) {
     Math.abs(node.width - SLIDE_W) < 1 && Math.abs(node.height - SLIDE_H) < 1;
 }
 
-// Slides to check: the selected frames, or every 1920 x 1080 frame on the page (also inside sections).
-function collectSlides(scope) {
-  var slides = [], skipped = 0;
+// A Read asset: one tall frame, about 2352 wide (the older ones are 2322).
+function isReadAsset(node) {
+  return node.type === 'FRAME' && node.width >= 2300 && node.width <= 2400 && node.height > 1500;
+}
+
+// What to check: the selected frames, or every slide and Read asset on the page (also inside sections).
+function collect(scope) {
+  var slides = [], assets = [], skipped = 0;
   var start = scope === 'selection' ? figma.currentPage.selection : figma.currentPage.children;
   (function gather(list) {
     list.forEach(function (node) {
       if (isSlide(node)) slides.push(node);
+      else if (isReadAsset(node)) assets.push(node);
       else if (node.type === 'SECTION') gather(node.children);
       else if (node.type === 'FRAME' || node.type === 'COMPONENT' || node.type === 'INSTANCE') skipped++;
     });
@@ -1672,28 +2787,58 @@ function collectSlides(scope) {
     var pa = a.absoluteTransform, pb = b.absoluteTransform;
     return Math.abs(pa[1][2] - pb[1][2]) > SLIDE_H / 2 ? pa[1][2] - pb[1][2] : pa[0][2] - pb[0][2];
   });
-  return { slides: slides, skipped: skipped };
+  assets.sort(function (a, b) { return a.absoluteTransform[0][2] - b.absoluteTransform[0][2]; });
+  return { slides: slides, assets: assets, skipped: skipped };
+}
+function collectSlides(scope) { return collect(scope); }
+
+// Findings the person chose to hide. Kept on this computer only (figma.clientStorage), never written into the file.
+var IGNORE_KEY = 'novatr-linter-ignored';
+function ignoreKeyOf(f) { return f.nodeId + '|' + f.rules.join('+') + '|' + f.check; }
+async function loadIgnored() {
+  try { return (figma.clientStorage && (await figma.clientStorage.getAsync(IGNORE_KEY))) || {}; } catch (e) { return {}; }
+}
+async function saveIgnored(map) {
+  try { if (figma.clientStorage) await figma.clientStorage.setAsync(IGNORE_KEY, map); } catch (e) { /* storage is optional */ }
 }
 
+var lastSnapshots = { slides: [], assets: [] };
+
 async function run(scope) {
-  var found = collectSlides(scope);
-  var snapshots = [];
+  var found = collect(scope);
+  var total = found.slides.length + found.assets.length;
+  var snapshots = [], assets = [];
   for (var i = 0; i < found.slides.length; i++) {
     var shot = await snapshot(found.slides[i]);
     shot.index = i;
     snapshots.push(shot);
-    if (i % 10 === 0) figma.ui.postMessage({ type: 'progress', done: i + 1, total: found.slides.length });
+    if (i % 10 === 0) figma.ui.postMessage({ type: 'progress', done: i + 1, total: total });
   }
-  var findings = runChecks(snapshots, RULES, COLOURS);
+  for (var k = 0; k < found.assets.length; k++) {
+    var asset = await snapshot(found.assets[k]);
+    asset.index = k; asset.kind = 'read';
+    assets.push(asset);
+    figma.ui.postMessage({ type: 'progress', done: found.slides.length + k + 1, total: total });
+  }
+  lastSnapshots = { slides: snapshots, assets: assets };
+  var findings = runChecks(snapshots, RULES, COLOURS).concat(runReadChecks(assets, RULES, COLOURS));
+  var ignored = await loadIgnored(), hidden = 0;
+  findings.forEach(function (f) { f.key = ignoreKeyOf(f); if (ignored[f.key]) { f.ignored = true; hidden++; } });
+  var used = CHECKS.concat(assets.length ? READ_CHECKS : []);
   figma.ui.postMessage({
     type: 'result',
     scope: scope,
     page: figma.currentPage.name,
-    slides: snapshots.map(function (s) { return { id: s.id, name: s.name, template: s.template, linked: s.templateLinked }; }),
+    file: figma.root.name,
+    slides: snapshots.map(function (s) { return { id: s.id, name: s.name, template: s.template, linked: s.templateLinked, kind: 'slide' }; })
+      .concat(assets.map(function (a) { return { id: a.id, name: a.name, template: null, linked: true, kind: 'read' }; })),
+    slideCount: snapshots.length,
+    assetCount: assets.length,
     skipped: found.skipped,
     findings: findings,
-    checks: CHECKS.map(function (c) { return { id: c.id, title: c.title, rules: c.rules }; }),
-    byHand: BY_HAND,
+    hidden: hidden,
+    checks: used.map(function (c) { return { id: c.id, title: c.title, rules: c.rules }; }),
+    byHand: snapshots.length ? BY_HAND : [],
     rules: RULES,
     builtFrom: BUILD_INFO
   });
@@ -1705,7 +2850,7 @@ function toColour(hex) {
 
 // Applies one fix to one layer. This is the only place in the plugin that changes the file.
 // Each fix is its own undo step, so Cmd/Ctrl+Z takes it back.
-async function applyFix(fix) {
+async function applyFix(fix, keepOpen) {
   var node = await figma.getNodeByIdAsync(fix.nodeId);
   if (!node || node.removed) throw new Error('That layer no longer exists. Run the check again.');
   var set = fix.set, done = [];
@@ -1723,6 +2868,32 @@ async function applyFix(fix) {
   }
   if (set.cornerSmoothing !== undefined && 'cornerSmoothing' in node) { node.cornerSmoothing = set.cornerSmoothing; done.push('corner smoothing'); }
   if (set.opacity !== undefined) { node.opacity = set.opacity; done.push('opacity'); }
+  if (set.strokeAlign) {
+    if (!('strokeAlign' in node)) throw new Error('This layer has no stroke setting.');
+    node.strokeAlign = set.strokeAlign; done.push('stroke position');
+  }
+  if (set.removeShadows) {
+    if (!('effects' in node)) throw new Error('This layer has no effects.');
+    node.effects = node.effects.filter(function (e) { return e.type !== 'DROP_SHADOW' && e.type !== 'INNER_SHADOW'; });
+    done.push('shadow');
+  }
+  if (set.clips !== undefined) {
+    if (!('clipsContent' in node)) throw new Error('This layer cannot clip its content.');
+    node.clipsContent = set.clips; done.push('clip content');
+  }
+  if (set.removeLayoutGrids) {
+    if (!('layoutGrids' in node)) throw new Error('This layer has no layout grid.');
+    node.layoutGrids = []; done.push('layout grid');
+  }
+  if (set.textDecoration) {
+    if (node.type !== 'TEXT') throw new Error('This layer is not text.');
+    var decorated = node.getStyledTextSegments(['textDecoration', 'fontName']).filter(function (seg) { return seg.textDecoration && seg.textDecoration !== 'NONE'; });
+    for (var d = 0; d < decorated.length; d++) {
+      await figma.loadFontAsync(decorated[d].fontName); // Figma needs the font before it lets a plugin restyle text
+      node.setRangeTextDecoration(decorated[d].start, decorated[d].end, set.textDecoration);
+    }
+    done.push('text decoration');
+  }
   if (set.position) { node.x = set.position.x; node.y = set.position.y; done.push('position'); }
   if (set.textColor) {
     if (node.type !== 'TEXT') throw new Error('This layer is not text.');
@@ -1736,7 +2907,7 @@ async function applyFix(fix) {
     done.push('text colour');
   }
   if (!done.length) throw new Error('Nothing to change.');
-  figma.commitUndo();
+  if (!keepOpen) figma.commitUndo();
   return done;
 }
 
@@ -1746,6 +2917,26 @@ figma.ui.onmessage = async function (msg) {
     if (msg.type === 'fix') {
       await applyFix(msg.fix);
       await run(msg.scope); // check again, so the list shows what is left
+    }
+    if (msg.type === 'fixMany') {
+      // Several fixes of the same kind, asked for with a second "are you sure" click in the window. One undo step for all.
+      var fixed = 0, failed = [];
+      for (var f = 0; f < msg.fixes.length; f++) {
+        try { await applyFix(msg.fixes[f], true); fixed++; } catch (e) { failed.push(String(e && e.message ? e.message : e)); }
+      }
+      if (fixed) figma.commitUndo();
+      await run(msg.scope);
+      figma.ui.postMessage({ type: 'fixedMany', fixed: fixed, failed: failed.length, firstProblem: failed[0] || null });
+    }
+    if (msg.type === 'ignore' || msg.type === 'unignore') {
+      var map = await loadIgnored();
+      msg.keys.forEach(function (key) { if (msg.type === 'ignore') map[key] = 1; else delete map[key]; });
+      await saveIgnored(map);
+      await run(msg.scope);
+    }
+    if (msg.type === 'clearIgnored') { await saveIgnored({}); await run(msg.scope); }
+    if (msg.type === 'snapshot') {
+      figma.ui.postMessage({ type: 'snapshot', file: figma.root.name, page: figma.currentPage.name, data: { format: 'novatr-linter-snapshot-1', page: figma.currentPage.name, slides: lastSnapshots.slides, assets: lastSnapshots.assets } });
     }
     if (msg.type === 'focus') {
       var node = await figma.getNodeByIdAsync(msg.nodeId);

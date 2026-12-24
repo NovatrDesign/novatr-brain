@@ -171,7 +171,8 @@ const badSlide = frame('BIMA_M01_LV01_08', OX + 2000, OY, (x, y) => [
 const section = mk('SECTION', 'Session 1', 0, 0, 9000, 2000, { children: [badSlide, goodSlide] }); // layer order is not deck order
 const notASlide = mk('FRAME', 'Notes', 0, 3000, 800, 600, { children: [] });
 const messages = [];
-const figma = { mixed, showUI() {}, ui: { postMessage: (m) => messages.push(m), onmessage: null }, currentPage: { name: 'Test page', selection: [], children: [section, notASlide] },
+const stored = {};
+const figma = { mixed, showUI() {}, root: { name: 'Test file' }, clientStorage: { getAsync: async (k) => stored[k], setAsync: async (k, v) => { stored[k] = v; } }, ui: { postMessage: (m) => messages.push(m), onmessage: null }, currentPage: { name: 'Test page', selection: [], children: [section, notASlide] },
   viewport: { scrollAndZoomIntoView() {} }, getNodeByIdAsync: async () => null, getStyleByIdAsync: async (id) => (id === 'S:1' ? { name: 'Slide/Display 96 Bold' } : null), closePlugin() {} };
 vm.runInNewContext(readFileSync(new URL('../plugin/code.js', import.meta.url), 'utf8'), { figma, __html__: '', console });
 await figma.ui.onmessage({ type: 'run', scope: 'page' });
