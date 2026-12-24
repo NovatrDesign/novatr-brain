@@ -288,6 +288,13 @@ The biggest groups, across all pages:
 - **Pictures set to Fit** (SD-148): about 60.
 - **Retired lines** (SD-002, SD-018): "Let's summarise what we learned" between topics and "Keep your mobile handy", in the BIMC decks.
 
+**The statement text box group, looked at on 2026-12-24.** It is not a false alarm, but most of it cannot be seen on the slide:
+
+- 46 statement slides (copies in the ACP decks) have the box exactly as the rule says: 1400 × 980 at x 260, y 50, centred both ways. They pass.
+- Every statement slide still linked to the older library has a text box that shrinks to fit its text (for example 341 × 120 for "Recap"). So the older library's own T11 and T12 do not follow SD-008. The text still sits in the middle of the slide, so it looks right.
+- About 25 slides have a box wider than the 1400 px maximum (1458 to 1848 px wide). On those the text can run wider than the rule allows.
+- 7 slides have the text visibly off the middle (its middle is at y 593 or y 643 instead of 540). Six of them are the retired "Put all your questions in the chat box" slide.
+
 Not looked at one by one: these are counts by kind. Only a person opening the plugin on a page sees each finding.
 
 ## Known limits
