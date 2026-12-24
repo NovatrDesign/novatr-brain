@@ -14,7 +14,7 @@ Format:
 - Decided by: Vignesh, in chat
 - Decision: The approved kicker labels in SD-085 ("Let's recall!", "Let's think", "Let's discuss!", "Do you remember?", "Note down", "Remember") are the complete list. The Playbook Linter reports any other kicker label as "check".
 - Why: Asked because the template library in the ETABS and STAAD.Pro file also has kickers that read "Recap", "Quiz instructions" and "Meet your mentor!". Vignesh answered that the list is complete.
-- Affects: `linter/checks/kickers.js`. Not yet settled: what the mentor slide (T04), whose kicker reads "Meet your mentor!" in that library, should show instead.
+- Affects: `linter/checks/kickers.js`. The mentor slide (T04), whose kicker reads "Meet your mentor!" in that library, stays flagged (Vignesh, 2026-12-24: leave it flagged).
 
 ## 2026-12-24: A statement text box of the wrong size that still looks centred is "check", not "must fix"
 - Status: active
