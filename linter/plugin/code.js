@@ -835,7 +835,7 @@ var readTextCheck = {
       });
       var small = Math.min.apply(null, n.fontSizes && n.fontSizes.length ? n.fontSizes : [999]);
       if (small < s.min_px) out.push(finding('read-text', ['RA-010'], 'error', asset, n, label + ' is ' + small + ' px. Nothing in a Read asset is smaller than ' + s.min_px + ' px.'));
-      if (n.textStyles && n.textStyles.some(function (st) { return !/^Read\//.test(st); }) && !(n.fonts || []).some(function (x) { return /catways/i.test(x); })) unstyled.push(n);
+      if (n.textStyles && n.textStyles.some(function (st) { return !/^Read\//.test(st); }) && !(n.fonts || []).some(function (x) { return /catways/i.test(x); }) && !/hand note|catways/i.test(n.name)) unstyled.push(n);
     });
     out.forEach(function (o) { if (o.fix && !o.fix.label) delete o.fix; });
     if (unstyled.length) out.push(finding('read-text', ['RA-007'], 'info', asset, unstyled[0], unstyled.length + ' text layer' + (unstyled.length === 1 ? ' has' : 's have') + ' no "Read/…" text style (first one: "' + unstyled[0].name + '").'));
@@ -2767,7 +2767,8 @@ function isSlide(node) {
 
 // A Read asset: one tall frame, about 2352 wide (the older ones are 2322).
 function isReadAsset(node) {
-  return node.type === 'FRAME' && node.width >= 2300 && node.width <= 2400 && node.height > 1500;
+  // Page templates are components, and an asset started from one can be an instance.
+  return (node.type === 'FRAME' || node.type === 'COMPONENT' || node.type === 'INSTANCE') && node.width >= 2300 && node.width <= 2400 && node.height > 1500;
 }
 
 // What to check: the selected frames, or every slide and Read asset on the page (also inside sections).

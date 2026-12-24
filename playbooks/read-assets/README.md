@@ -69,3 +69,7 @@ Rules for Read assets: the long vertical reading pages learners scroll through (
 | RA-040 | Existing assets (2322-wide Civil assets and other legacy assets) are not reworked; apply the guidelines when an asset is next edited. | needs a person | R025 |
 
 The rules themselves live in `rules.json` in this folder. After editing, run `npm run build:rules`.
+
+## Seen by the Playbook Linter (2026-12-24)
+
+In the guidelines' own worked example ("Quick Notes - Colour Theory", page ⭐ Worked example), four shapes named "Back paper" and "Front paper" have corner smoothing 0%. RA-018 says 100% on every card, panel and banner. Vignesh to say whether the paper shapes are an exception or should be changed in Figma.

@@ -4,7 +4,7 @@ A Figma plugin that checks a session deck against the Novatr Brain rules and lis
 
 **Status (2026-12-24): Part B milestones 1 to 4 done, plus a second round of additions built while Vignesh was away.** 22 session deck checks, 4 Read asset checks, one-click fixes, "fix all of this kind", hiding, report download and a command-line checker. 140 automatic tests pass.
 
-**Not yet done by a person:** the plugin window and the Fix buttons have never been used inside Figma. Try them on a copy of a deck first. The Read asset checks have only run on test data, never on a real Read asset.
+**Not yet done by a person:** the plugin window and the Fix buttons have never been used inside Figma. Try them on a copy of a deck first. The Read asset checks have run on one real asset only (the worked example in the Read Asset Design Guidelines).
 
 ## What it checks
 
@@ -243,7 +243,7 @@ Not sure yet: on each page 5 to 10 slides warn that the text "Value" partly over
 ## Known limits
 
 - The checks have run on real slides, but the plugin window has not been opened in Figma by a person yet.
-- The Read asset checks have never run on a real Read asset. Expect false alarms on the first try; report them and they can be fixed the same way as for decks.
+- The Read asset checks ran read-only on one real asset on 2026-12-24: the worked example "Quick Notes - Colour Theory" in the Read Asset Design Guidelines. It came back clean except for four shapes ("Back paper", "Front paper") with corner smoothing 0% where RA-018 says 100%. They have not run on the Learning Design Repo's older assets; expect more findings and some false alarms there.
 - The kicker check and the wordmark check go by layer names ("Kicker…", "Logo"). On the two real pages tried, neither reported anything, so it is not yet known whether real decks use those names.
 - "Fix all like this" has only run in tests.
 - Template numbers: the real decks use some numbers differently from the playbook (their T40 is a slide with a large image, their T42 is the last session pointer). Until the numbering is confirmed, checks tied to T35, T39 and T40 only run when the slide has the matching layout.

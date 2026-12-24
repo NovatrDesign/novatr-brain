@@ -46,7 +46,7 @@ var readTextCheck = {
       });
       var small = Math.min.apply(null, n.fontSizes && n.fontSizes.length ? n.fontSizes : [999]);
       if (small < s.min_px) out.push(finding('read-text', ['RA-010'], 'error', asset, n, label + ' is ' + small + ' px. Nothing in a Read asset is smaller than ' + s.min_px + ' px.'));
-      if (n.textStyles && n.textStyles.some(function (st) { return !/^Read\//.test(st); }) && !(n.fonts || []).some(function (x) { return /catways/i.test(x); })) unstyled.push(n);
+      if (n.textStyles && n.textStyles.some(function (st) { return !/^Read\//.test(st); }) && !(n.fonts || []).some(function (x) { return /catways/i.test(x); }) && !/hand note|catways/i.test(n.name)) unstyled.push(n);
     });
     out.forEach(function (o) { if (o.fix && !o.fix.label) delete o.fix; });
     if (unstyled.length) out.push(finding('read-text', ['RA-007'], 'info', asset, unstyled[0], unstyled.length + ' text layer' + (unstyled.length === 1 ? ' has' : 's have') + ' no "Read/…" text style (first one: "' + unstyled[0].name + '").'));

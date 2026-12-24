@@ -167,7 +167,8 @@ function isSlide(node) {
 
 // A Read asset: one tall frame, about 2352 wide (the older ones are 2322).
 function isReadAsset(node) {
-  return node.type === 'FRAME' && node.width >= 2300 && node.width <= 2400 && node.height > 1500;
+  // Page templates are components, and an asset started from one can be an instance.
+  return (node.type === 'FRAME' || node.type === 'COMPONENT' || node.type === 'INSTANCE') && node.width >= 2300 && node.width <= 2400 && node.height > 1500;
 }
 
 // What to check: the selected frames, or every slide and Read asset on the page (also inside sections).
