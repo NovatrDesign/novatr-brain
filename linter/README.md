@@ -265,14 +265,14 @@ Run read-only with every check as shipped (22 deck checks, templates matched by 
 | Page | Slides | Must fix | Check | Notes | One-click fixes | Template "cannot tell" |
 | --- | --- | --- | --- | --- | --- | --- |
 | M01_LV01 | 58 | 14 | 50 | 86 | 28 | 16 |
-| M01_LV02 | 187 | 233 | 63 | 288 | 77 | 49 |
-| M01_LV03 | 134 | 99 | 40 | 202 | 51 | 44 |
-| M01_LV04 | 160 | 164 | 60 | 257 | 100 | 63 |
-| M02_LV01 | 202 | 142 | 90 | 313 | 134 | 71 |
-| M02_LV02 | 235 | 214 | 221 | 391 | 235 | 72 |
-| M02_LV03 | 157 | 180 | 117 | 260 | 189 | 44 |
-| M02_LV04 | 179 | 256 | 173 | 299 | 251 | 64 |
-| **All** | **1,312** | **1,302** | **814** | **2,096** | **1,065** | **423** |
+| M01_LV02 | 187 | 223 | 73 | 288 | 77 | 49 |
+| M01_LV03 | 134 | 94 | 45 | 202 | 51 | 44 |
+| M01_LV04 | 160 | 154 | 70 | 257 | 100 | 63 |
+| M02_LV01 | 202 | 136 | 96 | 313 | 134 | 71 |
+| M02_LV02 | 235 | 210 | 225 | 391 | 235 | 72 |
+| M02_LV03 | 157 | 172 | 125 | 260 | 189 | 44 |
+| M02_LV04 | 179 | 246 | 183 | 299 | 251 | 64 |
+| **All** | **1,312** | **1,249** | **867** | **2,096** | **1,065** | **423** |
 
 333 slides were checked under the playbook's template number instead of the older number in their name.
 
@@ -282,7 +282,7 @@ The biggest groups, across all pages:
 - **Images with no border** (SD-019): about 320 images. "Check", because a white-background cut-out needs none. Has a Fix button.
 - **Strokes set to outside or centre** (SD-049): about 120 shapes, mostly "Step box" rows on a few slides. Has a Fix button.
 - **Corner radius off the scale** (SD-047): about 150 shapes on about 20 slides (values such as 4, 13.2 and 20).
-- **Statement text box** (SD-008): about 110 statement slides where the text box is 1338 × 318 instead of 1400 wide and centred.
+- **Statement text box** (SD-008): 107 statement slides where the text box is not the fixed 1400 × 980 box. See the note below the list.
 - **Agenda arrows and topic rows** (SD-011, SD-013, SD-017, SD-182): mostly in the BIMC decks, which are old decks (decision of 2026-12-23).
 - **"Value" over "Rectangle 5"** (SD-004): on the last session pointer cards on every page. Still not settled whether this is the template's own design.
 - **Pictures set to Fit** (SD-148): about 60.
@@ -295,7 +295,9 @@ The biggest groups, across all pages:
 - About 25 slides have a box wider than the 1400 px maximum (1458 to 1848 px wide). On those the text can run wider than the rule allows.
 - 7 slides have the text visibly off the middle (its middle is at y 593 or y 643 instead of 540). Six of them are the retired "Put all your questions in the chat box" slide.
 
-Decided 2026-12-24 (Vignesh): a box of the wrong size whose text still looks centred and is no wider than 1400 px is now "check". Too wide or off the middle stays "must fix". This change is covered by tests; the eight pages were not run again after it, so the table above still counts all of these as "must fix".
+Decided 2026-12-24 (Vignesh): a box of the wrong size whose text still looks centred and is no wider than 1400 px is now "check". Too wide or off the middle stays "must fix".
+
+The changed check was then run again, read-only, on all eight pages: of 107 statement findings, 53 are now "check" and 54 stay "must fix". The 54 are boxes wider than 1400 px (up to 2107 px, wider than the slide), two-line statements whose text sits about 70 px below the middle, and the retired "Put all your questions in the chat box" slide. Nearly all are in the BIMC decks. The table above has been adjusted for this (53 moved from "must fix" to "check"); the other checks were not run again for it.
 
 Not looked at one by one: these are counts by kind. Only a person opening the plugin on a page sees each finding.
 
