@@ -2,7 +2,7 @@
 
 A Figma plugin that checks a session deck against the Novatr Brain rules and lists what is wrong, slide by slide. It only reads the file, unless you click a **Fix** button on a finding. A fix changes one layer, and Ctrl/Cmd + Z takes it back.
 
-**Status (2026-12-24): Part B milestones 1 to 4 done, plus a second round of additions built while Vignesh was away.** 23 session deck checks, 4 Read asset checks, one-click fixes, "fix all of this kind", hiding, report download and a command-line checker. 163 automatic tests pass.
+**Status (2026-12-24): Part B milestones 1 to 4 done, plus a second round of additions built while Vignesh was away.** 23 session deck checks, 4 Read asset checks, one-click fixes, "fix all of this kind", hiding, report download and a command-line checker. 166 automatic tests pass.
 
 **Not yet done by a person:** the plugin window and the Fix buttons have never been used inside Figma. Try them on a copy of a deck first. The Read asset checks have run on one real asset only (the worked example in the Read Asset Design Guidelines).
 
@@ -33,7 +33,7 @@ A Figma plugin that checks a session deck against the Novatr Brain rules and lis
 | Text contrast | Text below 4.5:1 (body) or 3:1 (large text) against what is behind it. One note per slide. | SD-178 |
 | Corner radius scale | A shape whose radius is not 8, 12, 16, 24 or 120 (32 is for Read assets). | SD-047 |
 | Wordmark position | The NOVATR wordmark (layer "Logo") not at x 50, y 50. | SD-022 |
-| Kickers | More than one kicker on a slide; a kicker on a dark slide. Looks for layers whose name starts with "Kicker". | SD-083 |
+| Kickers | More than one kicker on a slide; a kicker on a dark slide; a kicker label that is not one of the six approved wordings. Looks for layers whose name starts with "Kicker". | SD-083, SD-085 |
 | Library parts | House-rule discs not 232 × 232, LMS disc not 128 × 128, first disc not Success 500. On "Let's head to…" slides (T13): no timer chip, a chip that does not read "10 mins", a chip off the centre of the slide, a task line over 30 characters. A kicker that does not start at x 50. More than two hand-drawn marks, or any on a dark slide. | SD-066, SD-096, SD-082, SD-059 |
 | Fixed positions and titles | House-rules discs off x 496 / 960 / 1424. Progress slide without one of its two fixed titles. Agenda without "What we'll learn today". | SD-089, SD-094, SD-168 |
 | Picture fill mode | A picture set to Fit that is not a logo. | SD-148 |
@@ -320,5 +320,5 @@ Added after the full re-run, and run read-only on all eight pages (1,312 slides,
 - Text overlap looks at where the letters really are, not at the text box, and ignores overlaps under 8 px.
 - Not checked yet: raw colours versus colour variables. See `linter/COVERAGE.md` for every rule without a check.
 - House-rule disc colours: only the first disc (Success 500) is checked. The Brain has no hex for Warning 500, Blue 500 or Error 500 (they are `null` in `brand/learning-content/tokens.json` because the playbook page read does not give them), so discs 2 and 3 and the LMS disc colour are not checked.
-- Kicker wording (SD-085) is not checked: the rule lists six approved labels, but the library's kicker also has types that read "Recap", "Quiz instructions" and "Meet your mentor!". Vignesh to say whether the list in the rule is complete.
+- Kicker wording (SD-085): any kicker label other than the six approved ones is reported as "check" (Vignesh, 2026-12-24: the list is complete). In decks built on the older library this flags kickers that read "Recap", "Quiz instructions" and "Meet your mentor!". Covered by tests; not run on the real decks.
 - Frame-name prefixes are not checked: the naming is not established yet (decision of 2026-12-23).

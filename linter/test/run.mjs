@@ -199,6 +199,10 @@ expect('house rule disc of the wrong size', change(houseRules(), (s) => Object.a
 expect('first house rule disc in the track colour', change(houseRules(), (s) => { find(s, 'Rule disc 1').fills = [C.purple500]; }), [{ rule: 'SD-066', says: 'fixed' }], true);
 expect('kicker not at x 50', change(screenshotSlide(), (s) => { s.nodes.push(node('Kicker', 'INSTANCE', 80, 212, 660, 190)); }), [{ rule: 'SD-082', says: 'x 80' }], true);
 expect('kicker at x 50', change(screenshotSlide(), (s) => { s.nodes.push(node('Kicker', 'INSTANCE', 50, 212, 660, 190)); }), []);
+const withKicker = (words) => change(screenshotSlide(), (s) => { const k = node('Kicker', 'INSTANCE', 50, 212, 660, 190); s.nodes.push(k, { ...text('Label', 50, 312, 300, 40, { characters: words, fontSizes: [32] }), parentId: k.id }); });
+expect('kicker with an approved label', withKicker('Let\u2019s discuss!'), []);
+expect('kicker with a straight apostrophe is still approved', withKicker("Let's recall!"), []);
+expect('kicker with a label that is not on the list', withKicker('Recap'), [{ rule: 'SD-085', level: 'warning', says: 'Recap' }], true);
 expect('three hand-drawn marks', change(screenshotSlide(), (s) => { for (let i = 0; i < 3; i++) s.nodes.push(node('Underline Hand-drawn', 'INSTANCE', 100 + i * 300, 900, 200, 30)); }), [{ rule: 'SD-059', says: '3 hand-drawn' }], true);
 expect('a hand-drawn mark on a dark slide', change(headTo(), (s) => { s.nodes.push(node('Underline Hand-drawn', 'INSTANCE', 600, 700, 648, 37)); }), [{ rule: 'SD-059', says: 'dark slide' }], true);
 

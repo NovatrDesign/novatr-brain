@@ -753,9 +753,18 @@ var imagesCheck = {
 var kickersCheck = {
   id: 'kickers',
   title: 'Kickers',
-  rules: ['SD-083', 'SD-054'],
+  rules: ['SD-083', 'SD-054', 'SD-085'],
   run: function (slide, rules) {
     var out = [];
+    // SD-085: the label of a kicker is one of the approved wordings (Vignesh, 2026-12-24: the list of six is complete).
+    var approved = rules['SD-085'].values.approved_wording;
+    outermost(slide, slide.nodes.filter(function (n) { return /^kicker\b/i.test(n.name) && n.type !== 'TEXT'; })).forEach(function (k) {
+      descendantsOf(slide, k).filter(function (n) { return n.type === 'TEXT' && n.characters && String(n.characters).trim(); }).forEach(function (label) {
+        if (!approved.some(function (a) { return norm(a) === norm(label.characters); })) {
+          out.push(finding('kickers', ['SD-085'], 'warning', slide, label, 'The kicker reads "' + String(label.characters).trim() + '". The approved kicker labels are: ' + approved.join(', ') + '.'));
+        }
+      });
+    });
     var kickers = outermost(slide, slide.nodes.filter(function (n) { return /^kicker\b/i.test(n.name) && !/corner/i.test(n.name) && n.type !== 'TEXT'; }));
     if (!kickers.length) return out;
     var max = rules['SD-083'].values.max_per_slide;
@@ -2308,6 +2317,21 @@ var RULES = {
     },
     "source": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P023 · node 312:2340"
   },
+  "SD-085": {
+    "statement": "Kicker label text is fixed per type; do not edit it. Approved wording: \"Let's recall!\", \"Let's think\", \"Let's discuss!\", \"Do you remember?\", \"Note down\", \"Remember\". No other phrasings. Type in sentence case; the component renders UPPER.",
+    "check": "automatic",
+    "values": {
+      "approved_wording": [
+        "Let’s recall!",
+        "Let’s think",
+        "Let’s discuss!",
+        "Do you remember?",
+        "Note down",
+        "Remember"
+      ]
+    },
+    "source": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P040 · node 312:9225"
+  },
   "SD-066": {
     "statement": "Icon Disc: House-rules disc 232×232 (padding 56, icon 120 white). Fills in order: Success 500, Warning 500, Blue 500, Purple 500; fixed, not track colours. LMS disc 128×128, padding 32, Error 500, log-in-02 icon 64.",
     "check": "automatic",
@@ -2849,7 +2873,7 @@ var TEMPLATE_COPIES = {"T20":"T19","T27":"T26","T36":"T35","T40":"T39"};
 
 var TEMPLATES_OLDER_FROM = 19;
 
-var BUILD_INFO = "Rules built in: SD-161, SD-042, SD-007, SD-030, SD-027, SD-177, SD-038, SD-034, SD-035, SD-037, SD-032, SD-178, SD-004, SD-008, SD-009, SD-011, SD-013, SD-181, SD-182, SD-017, SD-016, SD-093, SD-025, SD-019, SD-048, SD-067, SD-148, SD-049, SD-047, SD-051, SD-052, SD-053, SD-022, SD-083, SD-054, SD-066, SD-096, SD-082, SD-059, SD-089, SD-094, SD-168, SD-018, SD-021, SD-002, SD-135, SD-137, SD-138, SD-171, RA-002, RA-005, RA-003, RA-008, RA-009, RA-010, RA-007, RA-016, RA-017, RA-018, RA-019, SD-001, SD-003, SD-005, SD-006, SD-015";
+var BUILD_INFO = "Rules built in: SD-161, SD-042, SD-007, SD-030, SD-027, SD-177, SD-038, SD-034, SD-035, SD-037, SD-032, SD-178, SD-004, SD-008, SD-009, SD-011, SD-013, SD-181, SD-182, SD-017, SD-016, SD-093, SD-025, SD-019, SD-048, SD-067, SD-148, SD-049, SD-047, SD-051, SD-052, SD-053, SD-022, SD-083, SD-054, SD-085, SD-066, SD-096, SD-082, SD-059, SD-089, SD-094, SD-168, SD-018, SD-021, SD-002, SD-135, SD-137, SD-138, SD-171, RA-002, RA-005, RA-003, RA-008, RA-009, RA-010, RA-007, RA-016, RA-017, RA-018, RA-019, SD-001, SD-003, SD-005, SD-006, SD-015";
 
 // ---- plugin/main.js
 

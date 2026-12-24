@@ -7,7 +7,7 @@ A rule can be listed as checked when the linter covers only part of it; `linter/
 
 | Area | Automatic rules | With a check | Not yet |
 | --- | --- | --- | --- |
-| Session decks | 95 | 49 | 46 |
+| Session decks | 95 | 50 | 45 |
 | Read assets | 18 | 11 | 7 |
 | Imagery | 5 | 0 | 5 |
 | Video | 7 | 0 | 7 |
@@ -16,7 +16,7 @@ A rule can be listed as checked when the linter covers only part of it; `linter/
 
 ## Session decks
 
-49 of 95 automatic rules have a check.
+50 of 95 automatic rules have a check.
 
 | Rule | Checked by | What the rule says |
 | --- | --- | --- |
@@ -86,7 +86,7 @@ A rule can be listed as checked when the linter covers only part of it; `linter/
 | SD-082 | Library parts (discs, timer chip, kicker, hand-drawn marks) | Kicker placement: at x 50, first thing below the wordmark. Tile 80×80 (radius 12, icon 56) at y 212; label 32 SemiBold UPPER at y 312; divider 4 px… |
 | SD-083 | Kickers | One kicker per slide. Never stack two kickers. Never use a kicker on a dark slide. |
 | SD-084 | not yet | Twelve kicker types, each with a fixed colour family. |
-| SD-085 | not yet | Kicker label text is fixed per type; do not edit it. Approved wording: "Let's recall!", "Let's think", "Let's discuss!", "Do you remember?", "Note … |
+| SD-085 | Kickers | Kicker label text is fixed per type; do not edit it. Approved wording: "Let's recall!", "Let's think", "Let's discuss!", "Do you remember?", "Note … |
 | SD-086 | not yet | Corner kickers sit top-right: tile at (1790,136), label right-aligned ending at x 1870, y 236, no divider. Note down (Blue 700) = learners should c… |
 | SD-089 | Fixed positions and titles | T03 House rules: Icon disc colours are fixed (Success, Warning, Blue), never track coloured. Exactly three rules, centred on x 496 / 960 / 1424; ca… |
 | SD-093 | Session card colours | T07 Module sessions (A · B · C): Three versions. A · All sessions: every session card in the current (purple) state, no pointer. B · Last session: … |
