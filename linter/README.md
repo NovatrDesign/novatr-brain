@@ -204,7 +204,7 @@ npm run test:linter
 - A check may attach a fix to a finding with `withFix(...)` (see `checks/helpers.js`). The fix is plain data; `applyFix` in `plugin/main.js` is the only code that changes the file.
 - To add a check: add a file in `checks/`, list it in `checks/index.js`, add tests. A check has `run(slide, rules, colours)` and, if it needs the whole deck, `runDeck(slides, rules, colours)`.
 
-## What the run on the real decks showed (2026-12-23)
+## What the run on the real decks showed (2026-12-23, older; see the 2026-12-24 re-run below)
 
 Run read-only on "M01_LV01 · ETABS" (58 slides) and "M02_LV01 · STAAD Pro" (202 slides, two decks on one page) in the file "Structural Analysis with ETABS & STAAD.Pro".
 
@@ -257,6 +257,38 @@ The same patterns repeat on every page:
 - Gray 700 (#344054) text on 5 slides, which SD-027 lists as not allowed.
 
 Not sure yet: on each page 5 to 10 slides warn that the text "Value" partly overlaps "Rectangle 5". This is the title on the small session cards of the last session pointer slide, which crosses a tinted corner shape. It may be the template's own design.
+
+## Full re-run on all eight session pages (2026-12-24)
+
+Run read-only with every check as shipped (22 deck checks, templates matched by name). Nothing in Figma was changed. No check crashed. The numbers are higher than on 2026-12-23 mainly because twelve checks were added since.
+
+| Page | Slides | Must fix | Check | Notes | One-click fixes | Template "cannot tell" |
+| --- | --- | --- | --- | --- | --- | --- |
+| M01_LV01 | 58 | 14 | 50 | 86 | 28 | 16 |
+| M01_LV02 | 187 | 233 | 63 | 288 | 77 | 49 |
+| M01_LV03 | 134 | 99 | 40 | 202 | 51 | 44 |
+| M01_LV04 | 160 | 164 | 60 | 257 | 100 | 63 |
+| M02_LV01 | 202 | 142 | 90 | 313 | 134 | 71 |
+| M02_LV02 | 235 | 214 | 221 | 391 | 235 | 72 |
+| M02_LV03 | 157 | 180 | 117 | 260 | 189 | 44 |
+| M02_LV04 | 179 | 256 | 173 | 299 | 251 | 64 |
+| **All** | **1,312** | **1,302** | **814** | **2,096** | **1,065** | **423** |
+
+333 slides were checked under the playbook's template number instead of the older number in their name.
+
+The biggest groups, across all pages:
+
+- **Image corner radius 32** (SD-048): about 600 images on about 415 slides. 32 was retired; the radius now follows the image size. Has a Fix button.
+- **Images with no border** (SD-019): about 320 images. "Check", because a white-background cut-out needs none. Has a Fix button.
+- **Strokes set to outside or centre** (SD-049): about 120 shapes, mostly "Step box" rows on a few slides. Has a Fix button.
+- **Corner radius off the scale** (SD-047): about 150 shapes on about 20 slides (values such as 4, 13.2 and 20).
+- **Statement text box** (SD-008): about 110 statement slides where the text box is 1338 × 318 instead of 1400 wide and centred.
+- **Agenda arrows and topic rows** (SD-011, SD-013, SD-017, SD-182): mostly in the BIMC decks, which are old decks (decision of 2026-12-23).
+- **"Value" over "Rectangle 5"** (SD-004): on the last session pointer cards on every page. Still not settled whether this is the template's own design.
+- **Pictures set to Fit** (SD-148): about 60.
+- **Retired lines** (SD-002, SD-018): "Let's summarise what we learned" between topics and "Keep your mobile handy", in the BIMC decks.
+
+Not looked at one by one: these are counts by kind. Only a person opening the plugin on a page sees each finding.
 
 ## Known limits
 
