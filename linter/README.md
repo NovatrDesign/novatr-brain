@@ -156,7 +156,13 @@ Found on 2026-12-24: the ETABS and STAAD.Pro decks link to a template library th
 - The first slide gets one "check by hand" item that lists every difference found, so the question reaches Learning Design.
 - A copy that carries only a number ("Template · T36") cannot be told apart in such a file. From the first differing number on, its template-specific checks are skipped and a note says why. All other checks still run.
 
-This logic is covered by automatic tests. It has not been run on the real decks yet.
+This logic is covered by automatic tests and was tried read-only on three real pages on 2026-12-24 (M01_LV01, M02_LV01, M02_LV02; 495 slides):
+
+- 33 linked slides were recognised by name and checked as the playbook's template (for example the library's T36 as T35).
+- 252 copies named only by number (mostly "Template · T27", "T28", "T39") were marked "cannot tell". Before this change they were checked against the playbook template with the same number, which may be the wrong one.
+- The other slides were unaffected.
+
+The point where "cannot tell" starts is worked out per page from the linked slides on it, so it can differ a little between pages (T19 on one page, T22 on another).
 
 ## Updating the plugin after a change
 

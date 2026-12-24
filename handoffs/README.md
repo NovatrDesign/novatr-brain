@@ -34,3 +34,9 @@ Part B: Playbook Linter (starts only after Part A milestone 2)
 | LUE - Content Assets | https://www.figma.com/design/CeJMtTHanlAAUXYAWhaTWo/LUE---Content-Assets | Sample and test decks |
 
 SuperNova (the design system library) link: still needed.
+
+### Added 2026-12-24 (later)
+
+- Read asset checks tried on the real worked example (clean except corner smoothing on the "paper" shapes).
+- Templates are now recognised by name: the ETABS/STAAD.Pro library is numbered one ahead of the playbook from T19 on. See `linter/README.md` and open question 11 in `playbooks/session-decks/README.md`. Needs Vignesh: which numbering is current.
+- `npm run coverage` writes `linter/COVERAGE.md` (which automatic rules have a check: 44 of 95 for session decks, 11 of 18 for Read assets).
