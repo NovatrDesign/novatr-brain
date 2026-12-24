@@ -15,7 +15,8 @@ Part B: Playbook Linter (starts only after Part A milestone 2)
 1. Plugin skeleton and three checks, with install steps. Done 2026-12-23.
 2. All version 1 checks. Done 2026-12-23.
 3. Run on the ETABS and STAAD.Pro decks; fix false alarms. Done 2026-12-23 on two pages (260 slides). Results in `linter/README.md`.
-4. One-click fixes. **Done 2026-12-23, waiting for check-in. Six kinds of fix; not yet clicked inside Figma.**
+4. One-click fixes. Done 2026-12-23. Not yet clicked inside Figma by a person.
+5. Additions built on 2026-12-24 while Vignesh was away (not in the PRD's list; all described in `linter/README.md`): twelve more session deck checks, Read asset checks, "fix all of this kind", hiding findings, report download, a command-line checker with a documented snapshot format, and automatic checks on GitHub (`.github/workflows/checks.yml`). Waiting for check-in.
 
 ## Figma files (links given by Vignesh on 2026-12-23)
 

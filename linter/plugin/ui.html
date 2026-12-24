@@ -21,93 +21,192 @@
   .finding { border: 1px solid var(--figma-color-border, #e5e7eb); border-radius: 8px; padding: 8px 10px; margin-bottom: 6px; cursor: pointer; }
   .finding.plain { cursor: default; }
   .finding[data-node]:hover { border-color: var(--figma-color-border-brand, #7a5af8); }
-  .finding .fix { margin-top: 8px; padding: 4px 10px; font-size: 11px; font-weight: 600; }
+  .finding .fix { font-weight: 600; }
   .finding .top { display: flex; gap: 6px; align-items: center; margin-bottom: 4px; flex-wrap: wrap; }
   .rule { font-size: 11px; color: var(--figma-color-text-secondary, #6b7280); }
   details { margin-top: 14px; color: var(--figma-color-text-secondary, #6b7280); }
   details p { margin: 6px 0; }
   .muted { color: var(--figma-color-text-secondary, #6b7280); }
+  .tools { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; align-items: center; }
+  .tools input[type=search] { flex: 1; min-width: 120px; font: inherit; padding: 5px 8px; border-radius: 6px; border: 1px solid var(--figma-color-border, #d1d5db); background: var(--figma-color-bg, #fff); color: inherit; }
+  .tools select { font: inherit; padding: 5px 6px; border-radius: 6px; border: 1px solid var(--figma-color-border, #d1d5db); background: var(--figma-color-bg, #fff); color: inherit; }
+  .chip { padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; opacity: .45; }
+  .chip.on { opacity: 1; }
+  button.small { padding: 3px 9px; font-size: 11px; }
+  .finding .actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+  .finding.hidden-one { opacity: .55; }
+  .banner { border-radius: 8px; padding: 8px 10px; margin: 8px 0; background: #d1fadf; color: #027a48; }
+  .banner.bad { background: #fee4e2; color: #b42318; }
 </style>
 
 <header>
   <h1>Novatr Playbook Linter</h1>
   <div class="row">
     <button class="primary" id="page">Check this page</button>
-    <button id="selection">Check selected slides</button>
+    <button id="selection">Check selection</button>
+  </div>
+  <div class="tools" id="tools" style="display:none">
+    <button class="chip pill error on" data-level="error">Must fix</button>
+    <button class="chip pill warning on" data-level="warning">Check</button>
+    <button class="chip pill info" data-level="info">Notes</button>
+    <input type="search" id="search" placeholder="Search slide, rule or words">
+    <select id="group" title="How the list is grouped"><option value="slide">By slide</option><option value="problem">By problem</option></select>
   </div>
 </header>
 <main id="out">
-  <p class="muted">Checks session deck slides (1920 × 1080 frames) against the Novatr Brain rules. It only reads the file. It changes something only when you click a Fix button, one finding at a time, and Ctrl/Cmd + Z takes it back.</p>
+  <p class="muted">Checks session deck slides (1920 × 1080 frames) and Read assets (2352 wide frames) against the Novatr Brain rules. It only reads the file. It changes something only when you click a Fix button, and Ctrl/Cmd + Z takes it back.</p>
 </main>
 
 <script>
   var out = document.getElementById('out');
-  var lastScope = 'page', fixes = [];
+  var lastScope = 'page', last = null, note = '';
+  var show = { error: true, warning: true, info: false }, query = '', groupBy = 'slide', showHidden = false, armed = null;
   var LABEL = { error: 'Must fix', warning: 'Check by hand', info: 'Note' };
+  var ORDER = ['error', 'warning', 'info'];
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function send(msg) { parent.postMessage({ pluginMessage: msg }, '*'); }
   function busy(on) { document.getElementById('page').disabled = on; document.getElementById('selection').disabled = on; }
+  function start(scope) { lastScope = scope; note = ''; busy(true); out.innerHTML = '<p class="muted">Checking…</p>'; send({ type: 'run', scope: scope }); }
+  document.getElementById('page').onclick = function () { start('page'); };
+  document.getElementById('selection').onclick = function () { start('selection'); };
+  Array.prototype.forEach.call(document.querySelectorAll('.chip'), function (el) {
+    el.onclick = function () { var l = el.getAttribute('data-level'); show[l] = !show[l]; el.className = el.className.replace(/ on$/, '') + (show[l] ? ' on' : ''); draw(); };
+  });
+  document.getElementById('search').oninput = function (e) { query = e.target.value.toLowerCase(); draw(); };
+  document.getElementById('group').onchange = function (e) { groupBy = e.target.value; draw(); };
 
-  document.getElementById('page').onclick = function () { lastScope = 'page'; busy(true); out.innerHTML = '<p class="muted">Checking…</p>'; send({ type: 'run', scope: 'page' }); };
-  document.getElementById('selection').onclick = function () { lastScope = 'selection'; busy(true); out.innerHTML = '<p class="muted">Checking…</p>'; send({ type: 'run', scope: 'selection' }); };
+  // Findings of the same kind share a "kind" key: same rule, same sort of message (numbers and names left out).
+  function kindOf(f) { return f.rules.join('+') + '|' + f.level + '|' + f.message.replace(/"[^"]*"/g, '"…"').replace(/#[0-9A-Fa-f]{6}/g, '#…').replace(/[\d.]+/g, 'n').slice(0, 70); }
+  function fixKindOf(f) { return f.rules.join('+') + '|' + Object.keys(f.fix.set).join('+'); }
+  function visible(f) {
+    if (!show[f.level]) return false;
+    if (f.ignored && !showHidden) return false;
+    if (query && (f.slideName + ' ' + f.rules.join(' ') + ' ' + f.message).toLowerCase().indexOf(query) === -1) return false;
+    return true;
+  }
+  function download(name, text, type) {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: type }));
+    a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  }
+  function csvCell(v) { return '"' + String(v).replace(/"/g, '""') + '"'; }
+  function reportCsv(r) {
+    var rows = [['Slide or asset', 'Template', 'Level', 'Rules', 'What was found', 'Fix button', 'Hidden']];
+    var tpl = {}; r.slides.forEach(function (s) { tpl[s.id] = s.kind === 'read' ? 'Read asset' : (s.template || ''); });
+    r.findings.forEach(function (f) { rows.push([f.slideName, tpl[f.slideId] || '', LABEL[f.level], f.rules.join(' '), f.message, f.fix ? f.fix.label : '', f.ignored ? 'yes' : '']); });
+    return rows.map(function (row) { return row.map(csvCell).join(','); }).join('\r\n');
+  }
 
-  function render(r) {
-    var counts = { error: 0, warning: 0, info: 0 };
-    r.findings.forEach(function (f) { counts[f.level]++; });
-    var html = '<div class="summary"><b>' + r.slides.length + ' slide' + (r.slides.length === 1 ? '' : 's') + ' checked</b> on “' + esc(r.page) + '”' +
-      (r.scope === 'selection' ? ' (selection)' : '') + '.';
-    if (!r.slides.length) html += '<p>No 1920 × 1080 frames found' + (r.scope === 'selection' ? ' in the selection. Select one or more slide frames first.' : ' on this page.') + '</p>';
+  function card(f, index) {
+    var html = '<div class="finding' + (f.ignored ? ' hidden-one' : '') + '" data-node="' + esc(f.nodeId) + '" title="Click to show this layer"><div class="top"><span class="pill ' + f.level + '">' + LABEL[f.level] + '</span>' +
+      '<span class="rule">' + esc(f.rules.join(', ')) + (groupBy === 'problem' ? ' · ' + esc(f.slideName) : '') + '</span></div>' + esc(f.message) + '<div class="actions">';
+    if (f.fix) html += '<button class="small fix" data-i="' + index + '" title="Changes this one layer. Ctrl/Cmd + Z undoes it.">Fix: ' + esc(f.fix.label) + '</button>';
+    html += '<button class="small hide" data-i="' + index + '" title="Hidden findings stay hidden on this computer only. The file is not changed.">' + (f.ignored ? 'Show again' : 'Hide') + '</button></div></div>';
+    return html;
+  }
+
+  function draw() {
+    var r = last; if (!r) return;
+    document.getElementById('tools').style.display = r.findings.length ? 'flex' : 'none';
+    var counts = { error: 0, warning: 0, info: 0 }, fixable = 0;
+    r.findings.forEach(function (f) { if (!f.ignored) { counts[f.level]++; if (f.fix) fixable++; } });
+    var what = [];
+    if (r.slideCount) what.push(r.slideCount + ' slide' + (r.slideCount === 1 ? '' : 's'));
+    if (r.assetCount) what.push(r.assetCount + ' Read asset' + (r.assetCount === 1 ? '' : 's'));
+    var html = note;
+    html += '<div class="summary"><b>' + (what.join(' and ') || 'Nothing') + ' checked</b> on “' + esc(r.page) + '”' + (r.scope === 'selection' ? ' (selection)' : '') + '.';
+    if (!r.slides.length) html += '<p>No slides (1920 × 1080) or Read assets (2352 wide) found' + (r.scope === 'selection' ? ' in the selection. Select one or more frames first.' : ' on this page.') + '</p>';
     html += '<div class="counts">';
     if (r.slides.length && !r.findings.length) html += '<span class="pill ok">Nothing found by these checks</span>';
-    ['error', 'warning', 'info'].forEach(function (l) { if (counts[l]) html += '<span class="pill ' + l + '">' + counts[l] + ' ' + LABEL[l].toLowerCase() + '</span>'; });
-    html += '</div></div>';
+    ORDER.forEach(function (l) { if (counts[l]) html += '<span class="pill ' + l + '">' + counts[l] + ' ' + LABEL[l].toLowerCase() + '</span>'; });
+    html += '</div>';
+    if (fixable) html += '<p class="muted">' + fixable + ' finding' + (fixable === 1 ? ' has' : 's have') + ' a Fix button.</p>';
+    if (r.hidden) html += '<p class="muted">' + r.hidden + ' hidden. <button class="small" id="toggleHidden">' + (showHidden ? 'Do not show hidden' : 'Show hidden') + '</button> <button class="small" id="clearHidden">Un-hide all</button></p>';
+    if (r.findings.length) html += '<p><button class="small" id="csv">Download report (CSV)</button> <button class="small" id="snap" title="A file with what the plugin read from the slides. It can be checked again outside Figma with: npm run lint:snapshot">Download snapshot</button></p>';
+    html += '</div>';
 
-    fixes = [];
-    var fixable = r.findings.filter(function (f) { return f.fix; }).length;
-    if (fixable) html += '<p class="muted">' + fixable + ' finding' + (fixable === 1 ? ' has' : 's have') + ' a Fix button. Each click changes one layer.</p>';
-    var bySlide = {};
-    r.findings.forEach(function (f) { (bySlide[f.slideId] = bySlide[f.slideId] || []).push(f); });
-    r.slides.forEach(function (s) {
-      var list = bySlide[s.id]; if (!list) return;
-      html += '<h2>' + esc(s.name) + '<span>' + (s.template ? esc(s.template) : 'template not recognised') + '</span></h2>';
-      list.sort(function (a, b) { return ['error', 'warning', 'info'].indexOf(a.level) - ['error', 'warning', 'info'].indexOf(b.level); });
-      list.forEach(function (f) {
-        html += '<div class="finding" data-node="' + esc(f.nodeId) + '" title="Click to show this layer"><div class="top"><span class="pill ' + f.level + '">' + LABEL[f.level] + '</span>' +
-          '<span class="rule">' + esc(f.rules.join(', ')) + '</span></div>' + esc(f.message) +
-          (f.fix ? '<br><button class="fix" data-fix="' + (fixes.push(f.fix) - 1) + '" title="Changes this one layer. Ctrl/Cmd + Z undoes it.">Fix: ' + esc(f.fix.label) + '</button>' : '') + '</div>';
+    var list = r.findings.map(function (f, i) { return { f: f, i: i }; }).filter(function (x) { return visible(x.f); });
+    if (r.findings.length && !list.length) html += '<p class="muted">Nothing matches the filters above.</p>';
+
+    if (groupBy === 'slide') {
+      var bySlide = {};
+      list.forEach(function (x) { (bySlide[x.f.slideId] = bySlide[x.f.slideId] || []).push(x); });
+      r.slides.forEach(function (s) {
+        var items = bySlide[s.id]; if (!items) return;
+        html += '<h2>' + esc(s.name) + '<span>' + (s.kind === 'read' ? 'Read asset' : s.template ? esc(s.template) : 'template not recognised') + '</span></h2>';
+        items.sort(function (a, b) { return ORDER.indexOf(a.f.level) - ORDER.indexOf(b.f.level); });
+        items.forEach(function (x) { html += card(x.f, x.i); });
       });
-    });
+    } else {
+      var kinds = {}, order = [];
+      list.forEach(function (x) { var k = kindOf(x.f); if (!kinds[k]) { kinds[k] = []; order.push(k); } kinds[k].push(x); });
+      order.sort(function (a, b) { return ORDER.indexOf(kinds[a][0].f.level) - ORDER.indexOf(kinds[b][0].f.level) || kinds[b].length - kinds[a].length; });
+      order.forEach(function (k) {
+        var items = kinds[k], first = items[0].f;
+        var withFix = items.filter(function (x) { return x.f.fix && !x.f.ignored; });
+        var sameFix = withFix.length > 1 && withFix.every(function (x) { return fixKindOf(x.f) === fixKindOf(withFix[0].f); });
+        html += '<h2>' + esc(first.rules.join(', ')) + ' · ' + items.length + ' time' + (items.length === 1 ? '' : 's') + '<span>' + LABEL[first.level] + '</span></h2>';
+        html += '<p class="muted">' + esc(first.message.length > 150 ? first.message.slice(0, 150) + '…' : first.message) + '</p>';
+        if (sameFix) html += '<p><button class="small fixall" data-kind="' + esc(k) + '">' + (armed === k ? 'Click again to change ' + withFix.length + ' layers' : 'Fix all ' + withFix.length + ' like this') + '</button> <button class="small hideall" data-kind="' + esc(k) + '">Hide all ' + items.length + '</button></p>';
+        else html += '<p><button class="small hideall" data-kind="' + esc(k) + '">Hide all ' + items.length + '</button></p>';
+        items.slice(0, 30).forEach(function (x) { html += card(x.f, x.i); });
+        if (items.length > 30) html += '<p class="muted">…and ' + (items.length - 30) + ' more. Use the search box, or group by slide, to see them.</p>';
+      });
+    }
 
-    if (r.slides.length) {
+    if (r.byHand.length) {
       html += '<h2>Still to check by hand<span>the plugin cannot see the draft</span></h2>';
       r.byHand.forEach(function (id) {
         html += '<div class="finding plain"><div class="top"><span class="pill warning">Check by hand</span><span class="rule">' + esc(id) + '</span></div>' + esc(r.rules[id].statement) + '</div>';
       });
     }
     html += '<details><summary>What was checked</summary>';
-    var copies = r.slides.filter(function (s) { return s.template && !s.linked; }).length;
-    if (copies) html += '<p>' + copies + ' of ' + r.slides.length + ' slides use a copy of a template that is no longer linked to the library. They were still checked, by the name of the copy (for example “Template · T08”).</p>';
+    var copies = r.slides.filter(function (s) { return s.kind === 'slide' && s.template && !s.linked; }).length;
+    if (copies) html += '<p>' + copies + ' of ' + r.slideCount + ' slides use a copy of a template that is no longer linked to the library. They were still checked, by the name of the copy (for example “Template · T08”).</p>';
     r.checks.forEach(function (c) {
       html += '<p><b>' + esc(c.title) + '</b> (' + esc(c.rules.join(', ')) + ')</p>';
       c.rules.forEach(function (id) { html += '<p>' + esc(id) + ': ' + esc(r.rules[id].statement) + '<br><span class="rule">Source: ' + esc(r.rules[id].source) + '</span></p>'; });
     });
-    if (r.skipped) html += '<p>' + r.skipped + ' frame' + (r.skipped === 1 ? ' was' : 's were') + ' skipped because ' + (r.skipped === 1 ? 'it is' : 'they are') + ' not 1920 × 1080.</p>';
+    if (r.skipped) html += '<p>' + r.skipped + ' frame' + (r.skipped === 1 ? ' was' : 's were') + ' skipped because ' + (r.skipped === 1 ? 'it is' : 'they are') + ' neither a slide nor a Read asset.</p>';
     html += '<p>Anything not listed here still needs a person.</p><p class="rule">' + esc(r.builtFrom) + '</p></details>';
     out.innerHTML = html;
-    Array.prototype.forEach.call(out.querySelectorAll('.finding[data-node]'), function (el) { el.onclick = function () { send({ type: 'focus', nodeId: el.getAttribute('data-node') }); }; });
-    Array.prototype.forEach.call(out.querySelectorAll('button.fix'), function (el) {
-      el.onclick = function (e) {
-        e.stopPropagation();
-        busy(true); el.disabled = true; el.textContent = 'Fixing…';
-        send({ type: 'fix', fix: fixes[Number(el.getAttribute('data-fix'))], scope: lastScope });
+
+    function each(sel, fn) { Array.prototype.forEach.call(out.querySelectorAll(sel), fn); }
+    function itemsOfKind(k) { return r.findings.filter(function (f) { return visible(f) && kindOf(f) === k; }); }
+    each('.finding[data-node]', function (el) { el.onclick = function () { send({ type: 'focus', nodeId: el.getAttribute('data-node') }); }; });
+    each('button.fix', function (el) {
+      el.onclick = function (e) { e.stopPropagation(); busy(true); el.disabled = true; el.textContent = 'Fixing…'; note = ''; send({ type: 'fix', fix: r.findings[Number(el.getAttribute('data-i'))].fix, scope: lastScope }); };
+    });
+    each('button.hide', function (el) {
+      el.onclick = function (e) { e.stopPropagation(); var f = r.findings[Number(el.getAttribute('data-i'))]; busy(true); send({ type: f.ignored ? 'unignore' : 'ignore', keys: [f.key], scope: lastScope }); };
+    });
+    each('button.hideall', function (el) {
+      el.onclick = function () { busy(true); send({ type: 'ignore', keys: itemsOfKind(el.getAttribute('data-kind')).map(function (f) { return f.key; }), scope: lastScope }); };
+    });
+    each('button.fixall', function (el) {
+      el.onclick = function () {
+        var k = el.getAttribute('data-kind');
+        if (armed !== k) { armed = k; draw(); return; } // first click only arms the button; the second click does it
+        armed = null; busy(true); el.disabled = true; el.textContent = 'Fixing…';
+        send({ type: 'fixMany', fixes: itemsOfKind(k).filter(function (f) { return f.fix && !f.ignored; }).map(function (f) { return f.fix; }), scope: lastScope });
       };
     });
+    var t = document.getElementById('toggleHidden'); if (t) t.onclick = function () { showHidden = !showHidden; draw(); };
+    var c = document.getElementById('clearHidden'); if (c) c.onclick = function () { busy(true); send({ type: 'clearIgnored', scope: lastScope }); };
+    var csv = document.getElementById('csv'); if (csv) csv.onclick = function () { download('linter-report-' + r.page.replace(/[^A-Za-z0-9]+/g, '-').slice(0, 40) + '.csv', '\uFEFF' + reportCsv(r), 'text/csv'); };
+    var snap = document.getElementById('snap'); if (snap) snap.onclick = function () { send({ type: 'snapshot' }); };
   }
 
   onmessage = function (e) {
     var m = e.data.pluginMessage; if (!m) return;
-    if (m.type === 'progress') out.innerHTML = '<p class="muted">Reading slide ' + m.done + ' of ' + m.total + '…</p>';
-    if (m.type === 'result') { busy(false); render(m); }
+    if (m.type === 'progress') out.innerHTML = '<p class="muted">Reading ' + m.done + ' of ' + m.total + '…</p>';
+    if (m.type === 'result') { busy(false); last = m; draw(); }
+    if (m.type === 'fixedMany') {
+      note = '<div class="banner' + (m.failed ? ' bad' : '') + '">' + m.fixed + ' layer' + (m.fixed === 1 ? '' : 's') + ' changed in one step (Ctrl/Cmd + Z undoes all of them).' +
+        (m.failed ? ' ' + m.failed + ' could not be changed: ' + esc(m.firstProblem) : '') + '</div>';
+      draw();
+    }
+    if (m.type === 'snapshot') download('linter-snapshot-' + m.page.replace(/[^A-Za-z0-9]+/g, '-').slice(0, 40) + '.json', JSON.stringify(m.data), 'application/json');
     if (m.type === 'error') { busy(false); out.innerHTML = '<p><span class="pill error">Problem</span> ' + esc(m.message) + '</p><p class="muted">Nothing was changed by this click. Run the check again.</p>'; }
   };
 </script>

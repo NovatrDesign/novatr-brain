@@ -25,5 +25,6 @@ This repo holds every rule, design token and decision of the Novatr Learning Des
 ## Finding things
 - Which files to load for a task: the skills in `skills/` (start with `skills/README.md`).
 - Rules for a task: `npm run find -- --tag agenda` (or `--template T08`, `--playbook read-assets`, `--text "words"`). It reads `rules/rules.json`.
+- Checking a built deck or Read asset: the Playbook Linter in `linter/` (`linter/README.md`). All checks: `npm test`.
 - Team words: `glossary/glossary.md`.
 - Why something is the way it is: `decisions/log.md`.

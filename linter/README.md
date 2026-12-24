@@ -2,7 +2,9 @@
 
 A Figma plugin that checks a session deck against the Novatr Brain rules and lists what is wrong, slide by slide. It only reads the file, unless you click a **Fix** button on a finding. A fix changes one layer, and Ctrl/Cmd + Z takes it back.
 
-**Status: Part B milestone 4.** All version 1 checks, run on all eight session pages of the real ETABS and STAAD.Pro file (1,312 slides), plus one-click fixes for six kinds of finding. 97 automatic tests pass. **The plugin window and the Fix buttons have not been used inside Figma by a person yet**: try them on a copy of a deck first.
+**Status (2026-12-24): Part B milestones 1 to 4 done, plus a second round of additions built while Vignesh was away.** 22 session deck checks, 4 Read asset checks, one-click fixes, "fix all of this kind", hiding, report download and a command-line checker. 140 automatic tests pass.
+
+**Not yet done by a person:** the plugin window and the Fix buttons have never been used inside Figma. Try them on a copy of a deck first. The Read asset checks have only run on test data, never on a real Read asset.
 
 ## What it checks
 
@@ -18,6 +20,36 @@ A Figma plugin that checks a session deck against the Novatr Brain rules and lis
 | Session card colours | Each card is one of three states: current (accent pill and disc), completed (green), other (grey, card at 40%). On T07: version A all current; B one green, rest grey; C one current, rest grey. No mixing of two tracks' accents. | SD-016, SD-093, SD-025 |
 | Image and screenshot borders | 3 px Gray 300 border, inside, corner smoothing 100%. Corner radius by the shorter side (24 / 16 / 8). Empty image placeholders. | SD-019, SD-048, SD-161 |
 | Banned slides and lines | "Keep your mobile handy" and "Put all your questions in the chat box". House rules with more or fewer than three rules. A "Let's summarise what we learned" slide between topics. | SD-018, SD-021, SD-002 |
+
+### Added on 2026-12-24
+
+| Check | What it looks for | Rules |
+| --- | --- | --- |
+| Slide frame | "Clip content" turned off. A layout grid on the slide. A template code outside T01 to T46 / K01 to K05. | SD-042, SD-007 |
+| Slide names and numbers | Two slides with the same number, missing numbers, one-digit numbers. The prefix (BIMA, ACP…) is not checked. | SD-171 |
+| Shadows, blur and blend modes | Any shadow (except the company logo tile). Blur on anything but a glow ellipse. Blend modes other than COLOR, MULTIPLY, OVERLAY. | SD-051, SD-052, SD-053 |
+| Strokes | A stroke on a shape that is not set to inside. | SD-049 |
+| Text formatting | Underline or strikethrough. Letter spacing other than −1% or 0. Catways outside 32 to 60 px. | SD-035, SD-037, SD-032 |
+| Text contrast | Text below 4.5:1 (body) or 3:1 (large text) against what is behind it. One note per slide. | SD-178 |
+| Corner radius scale | A shape whose radius is not 8, 12, 16, 24 or 120 (32 is for Read assets). | SD-047 |
+| Wordmark position | The NOVATR wordmark (layer "Logo") not at x 50, y 50. | SD-022 |
+| Kickers | More than one kicker on a slide; a kicker on a dark slide. Looks for layers whose name starts with "Kicker". | SD-083 |
+| Fixed positions and titles | House-rules discs off x 496 / 960 / 1424. Progress slide without one of its two fixed titles. Agenda without "What we'll learn today". | SD-089, SD-094, SD-168 |
+| Picture fill mode | A picture set to Fit that is not a logo. | SD-148 |
+| Order of slides in the deck | T01 to T04 out of order or after the agenda. T35, T34, T22, T21 out of order. Not exactly one break (T14). Only on a whole deck. | SD-135, SD-137, SD-138 |
+
+These twelve ran once, read-only, on two real pages (192 slides) on 2026-12-24. They were quiet apart from three that were then toned down: contrast (the templates' own Gray 400 and kicker label colours sit below the target, so it is now one note per slide), "no T02 / T04 slide" (no longer reported) and number order (page order is no longer used, only the set of numbers). The toned-down versions are checked by automatic tests only.
+
+### Read assets
+
+Any frame about 2352 px wide and taller than 1500 px is checked as a Read asset.
+
+| Check | What it looks for | Rules |
+| --- | --- | --- |
+| Canvas | Width other than 2352 (2322 is a note). Background not white. Not a vertical auto-layout. Taller than 20,000 px (check) or 25,000 px (must fix). Text inside the 100 px side margins. | RA-002, RA-005, RA-003 |
+| Fonts, text colours and sizes | Fonts other than Figtree and Catways. Text colours that are not allowed. Text under 32 px. Text without a "Read/…" style (note). | RA-008, RA-009, RA-010, RA-007 |
+| Corners, strokes and shadows | Radius off the scale (8, 16, 24, 32, 120). Strokes other than 3 or 5 px, or not inside. Shadows. Corner smoothing under 100%. | RA-016, RA-017, RA-018 |
+| Framed images | A picture with a border or rounded corners that does not have the 3 px Gray 300 border and the radius for its size. Square pictures with no border are left alone (unframed by design). | RA-019 |
 
 ### Listed as "check by hand" on every run
 
@@ -48,9 +80,22 @@ Some findings show a **Fix** button. One click changes one layer, then the plugi
 | Black text | Makes the black part Gray 800 |
 | Template nudged off 0, 0 | Moves it back to 0, 0 |
 
+| A shape with a shadow | Removes the shadow |
+| A shape whose stroke is not inside | Sets the stroke to inside |
+| Underlined or struck-through text | Removes the underline or strikethrough |
+| Slide frame with clip content off, or with a layout grid | Turns clip content on; removes the grid |
+
+### Fix all of one kind
+
+Choose **By problem** in the window. Each kind of problem then has a **Fix all N like this** button. The first click only arms it ("Click again to change N layers"); the second click does it. All the changes are one undo step.
+
+### Hide a finding
+
+**Hide** puts a finding out of sight when you have decided it is fine (for example a cut-out picture that needs no border). Hidden findings are remembered on your computer only. Nothing is written into the Figma file, and other people still see them. "Show hidden" and "Un-hide all" bring them back.
+
 Good to know:
 
-- Nothing is fixed without a click, and there is no "fix all" button.
+- Nothing is fixed without a click. "Fix all like this" needs two clicks.
 - Every fix is one undo step: Ctrl/Cmd + Z takes it back.
 - You need edit rights on the file. In a view-only file the fix fails and says so.
 - The fix writes the colour value itself (for example `#D0D5DD`). It does not link the colour to the Gray 300 colour variable. If your decks must use variables everywhere, re-link after fixing, or tell us and the fix can be changed.
@@ -76,6 +121,26 @@ That is all. Nothing else needs installing.
 
 Open **What was checked** at the bottom of the window to see the exact rules and their sources.
 
+## The window
+
+- **Must fix / Check / Notes** chips turn each level on and off. Notes are off at first.
+- **Search** filters by slide name, rule number or words.
+- **By slide / By problem** changes the grouping. "By problem" is the quick way through a big deck.
+- **Download report (CSV)** saves every finding as a spreadsheet file.
+- **Download snapshot** saves what the plugin read, so the same checks can run outside Figma (see below).
+
+## Checking outside Figma
+
+```bash
+npm run lint:snapshot -- linter-snapshot.json
+```
+
+```bash
+npm run lint:snapshot -- linter-snapshot.json --md report.md --csv report.csv
+```
+
+This runs the same checks on a snapshot file and prints a summary. `--strict` makes it fail when anything is "must fix". The file format is described in `linter/SNAPSHOT.md`, so another tool (for example the Learning Units Engine) can write a snapshot of a deck it has built and have it checked without opening Figma. Nothing in the LUE was changed for this.
+
 ## How it recognises slides and templates
 
 - A slide is any frame of 1920 × 1080 on the page (also inside sections). Other frames are skipped and counted.
@@ -98,7 +163,7 @@ linter/
     index.js       list of checks + runChecks(slides, rules, colours)
   plugin/        The Figma plugin.
     manifest.json
-    main.js        Figma side: turns slides into snapshots, runs the checks, applies a fix when asked, talks to the window
+    main.js        Figma side: turns slides and Read assets into snapshots, runs the checks, applies fixes when asked, talks to the window
     ui.html        the plugin window
     code.js        GENERATED: checks + needed rules + main.js in one file. This is what Figma runs.
   test/          Tests that run without Figma.
@@ -178,6 +243,9 @@ Not sure yet: on each page 5 to 10 slides warn that the text "Value" partly over
 ## Known limits
 
 - The checks have run on real slides, but the plugin window has not been opened in Figma by a person yet.
+- The Read asset checks have never run on a real Read asset. Expect false alarms on the first try; report them and they can be fixed the same way as for decks.
+- The kicker check and the wordmark check go by layer names ("Kicker…", "Logo"). On the two real pages tried, neither reported anything, so it is not yet known whether real decks use those names.
+- "Fix all like this" has only run in tests.
 - Template numbers: the real decks use some numbers differently from the playbook (their T40 is a slide with a large image, their T42 is the last session pointer). Until the numbering is confirmed, checks tied to T35, T39 and T40 only run when the slide has the matching layout.
 - The checks find things by layer name, as in the Figma templates: "Session Topics", "Bracket…", "Session Card", "Label Pill", "Play Disc", "Statement", "Image Placeholder", "Rule disc…". Where a layer was renamed, the plugin says "check by hand" rather than guessing.
 - Slide order is read from the canvas: top row first, left to right. This matters only for the "summary between topics" check.

@@ -9,6 +9,7 @@ Skill files tell an AI session which parts of the Brain to load for which task, 
 | `image-rules` | Any image: route, slots, prompts, QC | `playbooks/imagery/` |
 | `video-rules` | Videos and motion: specs, lower thirds, subtitles, audio | `playbooks/video/`, `playbooks/motion/`, `brand/youtube/` |
 | `novatr-for-work-rules` | Novatr for Work design (all rules still unverified) | `playbooks/novatr-for-work/`, `brand/novatr-for-work/` |
+| `deck-qa` | Checking a built deck or Read asset with the Playbook Linter, and reading its findings | `linter/README.md`, `linter/SNAPSHOT.md` |
 | `brain-upkeep` | Adding or changing rules, decisions, handoffs | `README.md`, `CLAUDE.md`, the playbook and `brand/` files being changed, `decisions/`, `handoffs/` |
 
 ## How they are picked up

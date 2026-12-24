@@ -1,0 +1,269 @@
+{
+ "format": "novatr-linter-snapshot-1",
+ "page": "Test page",
+ "slides": [
+  {
+   "id": "ffbykg0",
+   "name": "BIMA_M01_LV01_07",
+   "width": 1920,
+   "height": 1080,
+   "fills": [
+    "#FFFFFF"
+   ],
+   "clips": true,
+   "layoutGrids": 0,
+   "template": "T12",
+   "templateName": "T12 · Statement (light)",
+   "templateOffset": {
+    "x": 0,
+    "y": 0,
+    "nodeId": "f0vb2sm"
+   },
+   "templateNodeId": "f0vb2sm",
+   "templateLinked": true,
+   "nodes": [
+    {
+     "id": "f0vb2sm",
+     "parentId": null,
+     "name": "T12 · Statement (light)",
+     "type": "INSTANCE",
+     "x": 0,
+     "y": 0,
+     "width": 1920,
+     "height": 1080,
+     "opacity": 1,
+     "fills": [],
+     "hasImageFill": false
+    },
+    {
+     "id": "fwhvd3f",
+     "parentId": "f0vb2sm",
+     "name": "Background",
+     "type": "RECTANGLE",
+     "x": 0,
+     "y": 0,
+     "width": 1920,
+     "height": 1080,
+     "opacity": 1,
+     "fills": [
+      "#F5F7F9"
+     ],
+     "hasImageFill": false
+    },
+    {
+     "id": "fdm0196",
+     "parentId": "f0vb2sm",
+     "name": "Statement",
+     "type": "TEXT",
+     "x": 260,
+     "y": 50,
+     "width": 1400,
+     "height": 980,
+     "opacity": 1,
+     "characters": "Hello",
+     "fonts": [
+      "Figtree"
+     ],
+     "fontSizes": [
+      96
+     ],
+     "fontStyles": [
+      "Bold"
+     ],
+     "decorations": [],
+     "tracking": [],
+     "textStyles": [
+      "Slide/Display 96 Bold"
+     ],
+     "textColors": [
+      "#1D2939"
+     ],
+     "alignH": "CENTER",
+     "alignV": "CENTER",
+     "ink": {
+      "x": 360,
+      "y": 450,
+      "width": 1200,
+      "height": 180
+     }
+    },
+    {
+     "id": "faz473z",
+     "parentId": "f0vb2sm",
+     "name": "Cut off",
+     "type": "TEXT",
+     "x": 2100,
+     "y": 50,
+     "width": 400,
+     "height": 200,
+     "opacity": 1,
+     "characters": "Hello",
+     "fonts": [
+      "Figtree"
+     ],
+     "fontSizes": [
+      96
+     ],
+     "fontStyles": [
+      "Bold"
+     ],
+     "decorations": [],
+     "tracking": [],
+     "textStyles": [
+      "Slide/Display 96 Bold"
+     ],
+     "textColors": [
+      "#1D2939"
+     ],
+     "alignH": "CENTER",
+     "alignV": "CENTER",
+     "ink": {
+      "x": 2100,
+      "y": 50,
+      "width": 0,
+      "height": 0
+     }
+    }
+   ],
+   "index": 0
+  },
+  {
+   "id": "f10m7l2",
+   "name": "BIMA_M01_LV01_08",
+   "width": 1920,
+   "height": 1080,
+   "fills": [
+    "#FFFFFF"
+   ],
+   "clips": true,
+   "layoutGrids": 0,
+   "template": "T12",
+   "templateName": "T12 · Statement (light)",
+   "templateOffset": {
+    "x": 0,
+    "y": 0,
+    "nodeId": "fx68t0t"
+   },
+   "templateNodeId": "fx68t0t",
+   "templateLinked": true,
+   "nodes": [
+    {
+     "id": "fx68t0t",
+     "parentId": null,
+     "name": "T12 · Statement (light)",
+     "type": "INSTANCE",
+     "x": 0,
+     "y": 0,
+     "width": 1920,
+     "height": 1080,
+     "opacity": 1,
+     "fills": [],
+     "hasImageFill": false
+    },
+    {
+     "id": "f5a8ej4",
+     "parentId": "fx68t0t",
+     "name": "Statement",
+     "type": "TEXT",
+     "x": 300,
+     "y": 50,
+     "width": 1320,
+     "height": 980,
+     "opacity": 1,
+     "characters": "Hello",
+     "fonts": [
+      "Inter"
+     ],
+     "fontSizes": [
+      96
+     ],
+     "fontStyles": [
+      "Bold"
+     ],
+     "decorations": [],
+     "tracking": [],
+     "textStyles": [
+      ""
+     ],
+     "textColors": [
+      "#000000"
+     ],
+     "alignH": "CENTER",
+     "alignV": "CENTER",
+     "ink": {
+      "x": 400,
+      "y": 450,
+      "width": 1120,
+      "height": 180
+     }
+    },
+    {
+     "id": "fiwvo80",
+     "parentId": "fx68t0t",
+     "name": "shot",
+     "type": "RECTANGLE",
+     "x": 60,
+     "y": 700,
+     "width": 400,
+     "height": 300,
+     "opacity": 1,
+     "cornerRadius": 16,
+     "cornerSmoothing": 1,
+     "stroke": {
+      "hex": "#D0D5DD",
+      "weight": 3,
+      "align": "INSIDE"
+     },
+     "fills": [],
+     "hasImageFill": true
+    }
+   ],
+   "index": 1
+  }
+ ],
+ "assets": [
+  {
+   "id": "f986ikc",
+   "name": "BIMA_M01_T01_PSC1_Walls",
+   "width": 2352,
+   "height": 6000,
+   "fills": [
+    "#FFFFFF"
+   ],
+   "clips": true,
+   "layoutGrids": 0,
+   "layoutMode": "VERTICAL",
+   "template": null,
+   "templateName": null,
+   "templateOffset": null,
+   "templateNodeId": null,
+   "templateLinked": false,
+   "nodes": [
+    {
+     "id": "fzpsvim",
+     "parentId": null,
+     "name": "Card",
+     "type": "FRAME",
+     "x": 100,
+     "y": 1000,
+     "width": 800,
+     "height": 300,
+     "opacity": 1,
+     "cornerRadius": 24,
+     "cornerSmoothing": 1,
+     "stroke": {
+      "hex": "#BDB4FE",
+      "weight": 3,
+      "align": "INSIDE"
+     },
+     "fills": [
+      "#FFFFFF"
+     ],
+     "hasImageFill": false
+    }
+   ],
+   "index": 0,
+   "kind": "read"
+  }
+ ]
+}

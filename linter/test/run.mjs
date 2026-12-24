@@ -2,8 +2,9 @@
 // Tests for the checks. Free, no installs. Run: npm run test:linter
 // Part 1 runs the checks on template slides (must be clean) and on deliberately broken copies (must be caught).
 // Part 2 runs the built plugin file against a pretend Figma, to catch crashes in the Figma code.
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import vm from 'node:vm';
+import { runReadChecks } from '../checks/index.js';
 import { runChecks } from '../checks/index.js';
 import { loadForChecks } from '../rules-for-checks.mjs';
 import { C, node, text, slide, agenda, progress, statement, sessionIntro, moduleSessions, houseRules, screenshotSlide, find } from './fixtures.mjs';
@@ -146,6 +147,73 @@ fixOf('template off 0,0 → move back', change(statement(), (s) => { s.templateO
   else { failed++; console.log('  FAIL  unexpected fixes: ' + JSON.stringify(offered.map((f) => f.message))); }
 }
 
+const check = (label, ok, detail) => { if (ok) { passed++; console.log('  ok    ' + label); } else { failed++; console.log('  FAIL  ' + label + (detail ? '\n        ' + detail : '')); } };
+console.log('Second set of checks');
+const named = (list, stem = 'BIMA_M01_LV01_') => list.map((s, i) => Object.assign(s, { name: stem + String(i + 1).padStart(2, '0') }));
+expect('clip content off', change(statement(), (s) => { s.clips = false; }), [{ rule: 'SD-042', says: 'Clip content' }], true);
+expect('a layout grid on the slide', change(statement(), (s) => { s.layoutGrids = 1; }), [{ rule: 'SD-042', level: 'warning', says: 'layout grid' }], true);
+expect('a template code that does not exist (T52)', change(statement(), (s) => { s.template = 'T52'; }), [{ rule: 'SD-007', level: 'warning', says: 'T01 to T46' }]);
+expect('a shadow on a shape', change(agenda(5), (s) => { rows(s)[0].shadows = 1; }), [{ rule: 'SD-051', says: 'has a shadow' }], true);
+expect('the company logo tile may keep its shadow', change(agenda(5), (s) => { rows(s)[0].shadows = 1; rows(s)[0].name = 'Company Logo Tile'; }).nodes.length ? change(statement(), (s) => { s.nodes.push({ id: 'clt', parentId: null, name: 'Company Logo Tile', type: 'FRAME', x: 60, y: 900, width: 80, height: 80, shadows: 1 }); }) : [], []);
+expect('a blend mode that is not used', change(statement(), (s) => { s.nodes.push({ id: 'bl', parentId: null, name: 'Tint', type: 'RECTANGLE', x: 0, y: 0, width: 10, height: 10, blendMode: 'SCREEN' }); }), [{ rule: 'SD-053', level: 'warning', says: 'SCREEN' }], true);
+expect('blur on something that is not a glow ellipse', change(statement(), (s) => { s.nodes.push({ id: 'bu', parentId: null, name: 'Soft box', type: 'RECTANGLE', x: 0, y: 0, width: 10, height: 10, layerBlur: 20 }); }), [{ rule: 'SD-052', level: 'warning', says: 'blurred' }], true);
+expect('a stroke set to centre on a card', change(statement(), (s) => { s.nodes.push({ id: 'st', parentId: null, name: 'Card', type: 'FRAME', x: 100, y: 900, width: 200, height: 100, cornerRadius: 16, fills: ['#F9FAFB'], stroke: { hex: '#BDB4FE', weight: 3, align: 'CENTER' } }); }), [{ rule: 'SD-049', says: 'set to center' }], true);
+expect('underlined text', change(statement(), (s) => { find(s, 'Statement').decorations = ['UNDERLINE']; }), [{ rule: 'SD-035', says: 'underline' }], true);
+expect('letter spacing 5%', change(statement(), (s) => { find(s, 'Statement').tracking = [5]; }), [{ rule: 'SD-037', level: 'warning', says: '5%' }], true);
+expect('letter spacing -1% and 0 are fine', change(statement(), (s) => { find(s, 'Statement').tracking = [-1, 0]; }), []);
+expect('Catways at 80 px', change(statement(), (s) => { s.nodes.push({ id: 'cw', parentId: null, name: 'Hand note', type: 'TEXT', x: 100, y: 950, width: 300, height: 60, characters: 'Look here', fonts: ['Catways'], fontSizes: [80], textColors: ['#7A5AF8'], textStyles: [''] }); }), [{ rule: 'SD-032', says: '80 px' }]);
+expect('wordmark moved', change(agenda(5), (s) => { find(s, 'Logo').x = 80; }), [{ rule: 'SD-022', says: 'x 80' }], true);
+expect('house rule disc off its centre', change(houseRules(), (s) => { s.nodes.filter((n) => /^rule disc/i.test(n.name))[1].x += 20; }), [{ rule: 'SD-089', says: 'House rule 2' }]);
+expect('progress slide with another title', change(progress(5), (s) => { find(s, 'Title').characters = 'Next up'; }), [{ rule: 'SD-094', level: 'warning', says: 'Neither was found' }], true);
+expect('agenda with another title', change(agenda(5), (s) => { find(s, 'Title').characters = 'Agenda'; }), [{ rule: 'SD-168', level: 'warning', says: 'What we’ll learn today' }], true);
+expect('a card with radius 20', change(statement(), (s) => { s.nodes.push({ id: 'rd', parentId: null, name: 'Card', type: 'FRAME', x: 100, y: 900, width: 400, height: 120, cornerRadius: 20, fills: ['#F9FAFB'] }); }), [{ rule: 'SD-047', level: 'warning', says: 'radius 20' }], true);
+expect('a pill and an invisible frame are not measured against the radius scale', change(statement(), (s) => { s.nodes.push({ id: 'pl', parentId: null, name: 'Pill', type: 'FRAME', x: 100, y: 900, width: 200, height: 44, cornerRadius: 22, fills: ['#7A5AF8'] }, { id: 'iv', parentId: null, name: 'Holder', type: 'FRAME', x: 100, y: 950, width: 200, height: 60, cornerRadius: 20 }); }), []);
+expect('two kickers on one slide', change(agenda(5), (s) => { s.nodes.push({ id: 'k1', parentId: null, name: 'Kicker / Recall', type: 'INSTANCE', x: 50, y: 212, width: 400, height: 190 }, { id: 'k2', parentId: null, name: 'Kicker / Think', type: 'INSTANCE', x: 50, y: 420, width: 400, height: 190 }); }), [{ rule: 'SD-083', says: '2 kickers' }]);
+expect('a kicker on a dark slide', change(statement('T11'), (s) => { s.nodes.push({ id: 'k3', parentId: null, name: 'Kicker / Recall', type: 'INSTANCE', x: 50, y: 212, width: 400, height: 20 }); }), [{ rule: 'SD-083', says: 'dark slide' }]);
+expect('a picture set to Fit', screenshotSlide({ imageScaleMode: 'FIT' }), [{ rule: 'SD-148', level: 'warning', says: 'set to Fit' }], true);
+expect('a deck numbered 01 to 05 is fine', named([agenda(5), progress(5), statement(), progress(5), progress(5)]), []);
+expect('a missing number', change(named([agenda(5), progress(5), statement(), progress(5), progress(5)]), (d) => { d[4].name = 'BIMA_M01_LV01_07'; }), [{ rule: 'SD-171', level: 'warning', says: 'numbers 5, 6 are missing' }], true);
+expect('two slides with the same number', change(named([agenda(5), progress(5), statement(), progress(5)]), (d) => { d[3].name = 'BIMA_M01_LV01_03'; }), [{ rule: 'SD-171', says: 'Two slides are numbered 03' }], true);
+{
+  const T = (code) => change(statement(), (s) => { s.template = code; s.nodes = []; });
+  expect('opening and closing in order, one break', named([T('T01'), T('T02'), T('T03'), T('T04'), agenda(5), T('T14'), T('T35'), T('T34'), T('T22'), T('T21')]), []);
+  expect('house rules before welcome', named([T('T01'), T('T03'), T('T02'), T('T04'), agenda(5), T('T14')]), [{ rule: 'SD-135', level: 'warning', says: 'T03 (House rules) comes before T02' }], true);
+  expect('feedback after any questions', named([T('T01'), agenda(5), T('T14'), T('T21'), T('T22')]), [{ rule: 'SD-137', level: 'warning', says: 'T21 (Any questions) comes before T22' }], true);
+  expect('two breaks', named([T('T01'), agenda(5), T('T14'), T('T14')]), [{ rule: 'SD-138', level: 'warning', says: '2 break slides' }], true);
+}
+{
+  const notes = runChecks([change(statement(), (s) => { find(s, 'Statement').textColors = ['#98A2B3']; })], RULES, COLOURS).filter((f) => f.rules.includes('SD-178'));
+  check('low contrast is one note per slide, not a warning', notes.length === 1 && notes[0].level === 'info' && /2\.[0-9]:1/.test(notes[0].message), JSON.stringify(notes));
+}
+
+console.log('Read assets');
+{
+  const asset = (extra = {}, nodes = []) => ({ id: 'ra' + Math.random(), name: 'BIMA_M01_T01_PSC1_Walls', kind: 'read', width: 2352, height: 9000, fills: ['#FFFFFF'], layoutMode: 'VERTICAL', nodes: [
+    { id: 't1', parentId: null, name: 'Title', type: 'TEXT', x: 300, y: 100, width: 1700, height: 140, characters: 'Walls', fonts: ['Figtree'], fontSizes: [135], textColors: ['#1D2939'], textStyles: ['Read/Title'] },
+    { id: 'b1', parentId: null, name: 'Body', type: 'TEXT', x: 100, y: 500, width: 2152, height: 300, characters: 'Body', fonts: ['Figtree'], fontSizes: [48], textColors: ['#475467'], textStyles: ['Read/Body'] },
+    { id: 'c1', parentId: null, name: 'Card', type: 'FRAME', x: 100, y: 900, width: 1000, height: 400, cornerRadius: 24, cornerSmoothing: 1, fills: ['#FFFFFF'], stroke: { hex: '#BDB4FE', weight: 3, align: 'INSIDE' } },
+    { id: 'i1', parentId: null, name: 'Screenshot', type: 'RECTANGLE', x: 100, y: 1400, width: 1200, height: 700, hasImageFill: true, fills: [], cornerRadius: 16, cornerSmoothing: 1, stroke: { hex: '#D0D5DD', weight: 3, align: 'INSIDE' } },
+    { id: 'i2', parentId: null, name: 'Cut-out', type: 'RECTANGLE', x: 100, y: 2200, width: 900, height: 700, hasImageFill: true, fills: [], cornerRadius: 0 },
+    ...nodes], ...extra });
+  const node = (a, id) => a.nodes.find((n) => n.id === id);
+  const expectRead = (label, a, wanted) => {
+    const got = runReadChecks([a], RULES, COLOURS).filter((f) => f.level !== 'info');
+    const ok = wanted.length === 0 ? got.length === 0 : wanted.every((w) => got.some((f) => f.rules.includes(w.rule) && f.message.includes(w.says))) && got.length === wanted.length;
+    if (ok) { passed++; console.log('  ok    ' + label); } else { failed++; console.log('  FAIL  ' + label + '\n        got: ' + JSON.stringify(got.map((f) => [f.rules[0], f.level, f.message]))); }
+  };
+  expectRead('a clean Read asset: nothing to report', asset(), []);
+  expectRead('wrong width', asset({ width: 2400 }), [{ rule: 'RA-002', says: '2400 px wide' }]);
+  check('the older 2322 width is only a note', runReadChecks([asset({ width: 2322 })], RULES, COLOURS).every((f) => f.level === 'info'), '');
+  expectRead('taller than 25,000 px', asset({ height: 26000 }), [{ rule: 'RA-005', says: 'split into parts' }]);
+  expectRead('Inter and black text', change(asset(), (a) => { node(a, 'b1').fonts = ['Inter']; node(a, 'b1').textColors = ['#000000']; }), [{ rule: 'RA-008', says: 'Inter' }, { rule: 'RA-009', says: '#000000' }]);
+  expectRead('text smaller than 32', change(asset(), (a) => { node(a, 'b1').fontSizes = [28]; }), [{ rule: 'RA-010', says: '28 px' }]);
+  expectRead('text in the side margin', change(asset(), (a) => { node(a, 'b1').x = 40; }), [{ rule: 'RA-003', says: 'side margin' }]);
+  expectRead('a card with radius 20, a 2 px centred stroke and a shadow', change(asset(), (a) => { Object.assign(node(a, 'c1'), { cornerRadius: 20, shadows: 1, stroke: { hex: '#BDB4FE', weight: 2, align: 'CENTER' } }); }),
+    [{ rule: 'RA-016', says: 'radius 20' }, { rule: 'RA-017', says: '2 px stroke' }, { rule: 'RA-017', says: 'set to center' }, { rule: 'RA-018', says: 'shadow' }]);
+  expectRead('a framed image with the wrong radius and border', change(asset(), (a) => { Object.assign(node(a, 'i1'), { cornerRadius: 32, stroke: { hex: '#98A2B3', weight: 3, align: 'INSIDE' } }); }),
+    [{ rule: 'RA-019', says: 'radius 32' }, { rule: 'RA-019', says: '#98A2B3' }]);
+}
+
 // ---- Part 2: the built plugin file in a pretend Figma
 console.log('Built plugin (linter/plugin/code.js) in a pretend Figma');
 const mixed = Symbol('mixed');
@@ -184,7 +252,6 @@ figma.currentPage.selection = [copySlide];
 messages.length = 0;
 await figma.ui.onmessage({ type: 'run', scope: 'selection' });
 const copyResult = messages.find((m) => m.type === 'result');
-const check = (label, ok, detail) => { if (ok) { passed++; console.log('  ok    ' + label); } else { failed++; console.log('  FAIL  ' + label + (detail ? '\n        ' + detail : '')); } };
 check('runs without an error', !err && !!result, err && err.message);
 if (result) {
   check('finds the 2 slides inside a section and skips the small frame', result.slides.length === 2 && result.skipped === 1, JSON.stringify([result.slides.length, result.skipped]));
@@ -224,6 +291,31 @@ if (result) {
   messages.length = 0;
   await figma.ui.onmessage({ type: 'fix', fix: { label: 'x', nodeId: 'gone', set: { opacity: 1 } }, scope: 'page' });
   check('a fix for a layer that no longer exists changes nothing and says so', messages.some((m) => m.type === 'error' && /no longer exists/.test(m.message)) && figma.undoSteps === 3, JSON.stringify(messages));
+}
+
+// Read asset, several fixes at once, and hiding, in the pretend Figma.
+{
+  const shadowBox = mk('FRAME', 'Card', 100, 9000, 800, 300, { effects: [{ type: 'DROP_SHADOW', visible: true }], cornerRadius: 24, cornerSmoothing: 1, fills: [solid('#FFFFFF')], strokes: [solid('#BDB4FE')], strokeWeight: 3, strokeAlign: 'CENTER' });
+  const readFrame = mk('FRAME', 'BIMA_M01_T01_PSC1_Walls', 0, 8000, 2352, 6000, { fills: [solid('#FFFFFF')], layoutMode: 'VERTICAL', clipsContent: true, children: [shadowBox] });
+  figma.currentPage.children.push(readFrame);
+  figma.getNodeByIdAsync = async (id) => (id === shadowBox.id ? shadowBox : null);
+  const ask = async (msg) => { messages.length = 0; await figma.ui.onmessage(msg); return messages.find((m) => m.type === 'result'); };
+  let res = await ask({ type: 'run', scope: 'page' });
+  const mine = res.findings.filter((f) => f.slideId === readFrame.id);
+  check('a 2352-wide frame is checked as a Read asset', res.assetCount === 1 && mine.some((f) => f.rules.includes('RA-018')) && mine.some((f) => f.rules.includes('RA-017')), JSON.stringify(mine.map((f) => f.message)));
+  const undoBefore = figma.undoSteps;
+  res = await ask({ type: 'fixMany', fixes: mine.filter((f) => f.fix).map((f) => f.fix), scope: 'page' });
+  check('several fixes at once: shadow gone, stroke inside, one undo step', shadowBox.effects.length === 0 && shadowBox.strokeAlign === 'INSIDE' && figma.undoSteps === undoBefore + 1, JSON.stringify([shadowBox.effects, shadowBox.strokeAlign, figma.undoSteps - undoBefore]));
+  const some = res.findings[0];
+  res = await ask({ type: 'ignore', keys: [some.key], scope: 'page' });
+  check('a hidden finding comes back marked as hidden, and the file is not touched', res.hidden === 1 && res.findings.find((f) => f.key === some.key).ignored === true && figma.undoSteps === undoBefore + 1, JSON.stringify(res.hidden));
+  res = await ask({ type: 'clearIgnored', scope: 'page' });
+  check('un-hide all', res.hidden === 0, String(res.hidden));
+  messages.length = 0; await figma.ui.onmessage({ type: 'snapshot' });
+  const snap = messages.find((m) => m.type === 'snapshot');
+  check('snapshot download holds the slides and Read assets that were read', !!snap && snap.data.format === 'novatr-linter-snapshot-1' && snap.data.slides.length >= 2 && snap.data.assets.length === 1, snap && JSON.stringify(Object.keys(snap.data)));
+  // Keep one worked example of the snapshot format in the repo (written once; delete the file to refresh it).
+  if (!existsSync(new URL('./sample-snapshot.json', import.meta.url))) writeFileSync(new URL('./sample-snapshot.json', import.meta.url), JSON.stringify(snap.data, null, 1) + '\n');
 }
 
 console.log(`\n${passed} passed, ${failed} failed.`);

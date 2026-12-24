@@ -8,6 +8,8 @@
     "check:rules": "node scripts/build-rules.mjs --check",
     "find": "node scripts/find-rules.mjs",
     "build:linter": "node linter/build.mjs",
-    "test:linter": "node linter/test/run.mjs"
+    "test:linter": "node linter/test/run.mjs",
+    "lint:snapshot": "node linter/cli.mjs",
+    "test": "npm run check:rules && npm run build:linter -- --check && npm run test:linter"
   }
 }
