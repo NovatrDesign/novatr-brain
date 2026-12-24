@@ -360,6 +360,87 @@ var bannedCheck = {
   }
 };
 
+// ---- checks/components.js
+// Checks on a few library parts, by layer name (names confirmed on real decks, 2026-12-24):
+//   SD-066  house-rule discs ("Rule disc 1…", "LMS disc"): 232 × 232 and 128 × 128; first disc Success 500.
+//           The other disc colours (Warning 500, Blue 500, Error 500) have no hex in the Brain yet, so they are not checked.
+//   SD-096  "Let's head to …" slide (T13): a "Timer Chip" that reads "10 mins", centred; task line within the length limit
+//   SD-082  kicker (not a corner kicker) starts at x 50
+//   SD-059  hand-drawn marks: never more than two per slide, never on a dark slide
+
+
+var DISC_TOL = 0.5;
+var CHIP_CENTRE_TOL = 2;
+
+var componentsCheck = {
+  id: 'components',
+  title: 'Library parts (discs, timer chip, kicker, hand-drawn marks)',
+  rules: ['SD-066', 'SD-096', 'SD-082', 'SD-059', 'SD-054'],
+  run: function (slide, rules, colours) {
+    var out = [];
+
+    var disc = rules['SD-066'].values;
+    var ruleDiscs = slide.nodes.filter(function (n) { return /^rule disc/i.test(n.name); }).sort(function (a, b) { return a.x - b.x; });
+    ruleDiscs.forEach(function (d, i) {
+      if (!near(d.width, disc.size_px, DISC_TOL) || !near(d.height, disc.size_px, DISC_TOL)) {
+        out.push(finding('components', ['SD-066'], 'error', slide, d, 'House rule disc ' + (i + 1) + ' is ' + px(d.width) + ' × ' + px(d.height) + '. It should be ' + disc.size_px + ' × ' + disc.size_px + '.'));
+      }
+    });
+    var success = colours.palette.Success && colours.palette.Success[500];
+    if (ruleDiscs.length && success && disc.fills_in_order[0] === 'Success 500' && ruleDiscs[0].fills && ruleDiscs[0].fills.length &&
+        !sameHex(ruleDiscs[0].fills[ruleDiscs[0].fills.length - 1], success)) {
+      out.push(finding('components', ['SD-066'], 'error', slide, ruleDiscs[0], 'The first house rule disc is ' + ruleDiscs[0].fills[ruleDiscs[0].fills.length - 1].toUpperCase() +
+        '. The disc colours are fixed, in this order: ' + disc.fills_in_order.join(', ') + '. They do not follow the track colour.'));
+    }
+    slide.nodes.filter(function (n) { return /^lms disc/i.test(n.name); }).forEach(function (d) {
+      if (!near(d.width, disc.lms_disc.size_px, DISC_TOL) || !near(d.height, disc.lms_disc.size_px, DISC_TOL)) {
+        out.push(finding('components', ['SD-066'], 'error', slide, d, 'The LMS disc is ' + px(d.width) + ' × ' + px(d.height) + '. It should be ' + disc.lms_disc.size_px + ' × ' + disc.lms_disc.size_px + '.'));
+      }
+    });
+
+    if (slide.template === 'T13') {
+      var timer = rules['SD-096'].values;
+      var chips = outermost(slide, slide.nodes.filter(function (n) { return /^timer chip/i.test(n.name) && n.type !== 'TEXT'; }));
+      if (!chips.length) {
+        out.push(finding('components', ['SD-096'], 'warning', slide, null, 'No timer chip found (a layer named "Timer Chip"). On this slide the timer chip is always on.'));
+      }
+      chips.forEach(function (chip) {
+        var words = descendantsOf(slide, chip).filter(function (n) { return n.type === 'TEXT' && n.characters; }).map(function (n) { return n.characters; });
+        if (words.length && !words.some(function (w) { return norm(w) === norm(timer.timer_text); })) {
+          out.push(finding('components', ['SD-096'], 'warning', slide, chip, 'The timer chip reads "' + words.join(' ') + '". It reads "' + timer.timer_text + '".'));
+        }
+        var middle = chip.x + chip.width / 2;
+        if (!near(middle, slide.width / 2, CHIP_CENTRE_TOL)) {
+          out.push(finding('components', ['SD-096'], 'warning', slide, chip, 'The timer chip is centred on x ' + px(middle) + '. It should be centred on the slide (x ' + slide.width / 2 + ').'));
+        }
+      });
+      slide.nodes.filter(function (n) { return n.type === 'TEXT' && /^task\b/i.test(n.name) && n.characters; }).forEach(function (t) {
+        var length = String(t.characters).trim().length;
+        if (length > timer.task_max_chars) {
+          out.push(finding('components', ['SD-096'], 'warning', slide, t, 'The task line is ' + length + ' characters long. Keep it to ' + timer.task_max_chars + ' or fewer ("To" + verb + object, five words at most).'));
+        }
+      });
+    }
+
+    var kicker = rules['SD-082'].values;
+    outermost(slide, slide.nodes.filter(function (n) { return /^kicker\b/i.test(n.name) && !/corner/i.test(n.name) && n.type !== 'TEXT'; })).forEach(function (k) {
+      if (!near(k.x, kicker.x, 1)) {
+        out.push(finding('components', ['SD-082'], 'error', slide, k, 'The kicker starts at x ' + px(k.x) + '. Kickers start at x ' + kicker.x + ', below the wordmark.'));
+      }
+    });
+
+    var marks = outermost(slide, slide.nodes.filter(function (n) { return /hand-drawn/i.test(n.name) && n.type !== 'TEXT'; }));
+    var hand = rules['SD-059'].values;
+    if (marks.length > hand.max_per_slide) {
+      out.push(finding('components', ['SD-059'], 'error', slide, marks[hand.max_per_slide], 'This slide has ' + marks.length + ' hand-drawn marks. Use at most ' + hand.max_per_slide + ' per slide.'));
+    }
+    if (marks.length && rules['SD-054'].values.dark.indexOf(slide.template) !== -1) {
+      out.push(finding('components', ['SD-059'], 'error', slide, marks[0], 'This is a dark slide (' + slide.template + ') with a hand-drawn mark. Hand-drawn marks are never used on dark slides.'));
+    }
+    return out;
+  }
+};
+
 // ---- checks/contrast.js
 // Text contrast against what is right behind it (SD-178). White on light is already reported by the text check (SD-177).
 
@@ -609,7 +690,7 @@ var imageFillCheck = {
 var imagesCheck = {
   id: 'images',
   title: 'Image and screenshot borders',
-  rules: ['SD-019', 'SD-048', 'SD-161'],
+  rules: ['SD-019', 'SD-048', 'SD-161', 'SD-067'],
   run: function (slide, rules) {
     var out = [], map = byId(slide);
     var border = rules['SD-019'].values, radius = rules['SD-048'].values;
@@ -659,7 +740,7 @@ var imagesCheck = {
 
     nodesNamed(slide, 'Image Placeholder').forEach(function (ph) {
       var filled = ph.hasImageFill || descendantsOf(slide, ph).some(function (d) { return d.hasImageFill; });
-      if (!filled) out.push(finding('images', ['SD-161'], 'warning', slide, ph, 'The image placeholder is still empty.'));
+      if (!filled) out.push(finding('images', ['SD-067', 'SD-161'], 'warning', slide, ph, 'The image placeholder is still empty. Fill it with the real image; never ship a slide with a placeholder showing.'));
     });
     return out;
   }
@@ -1428,8 +1509,9 @@ var wordmarkCheck = {
 
 
 
+
 var CHECKS = [templateCheck, slideFrameCheck, fontsCheck, textCheck, textFormatCheck, contrastCheck, overlapCheck, fixedSizesCheck, agendaArrowsCheck, topicPositionsCheck,
-  sessionCardsCheck, imagesCheck, imageFillCheck, strokesCheck, radiusScaleCheck, effectsCheck, wordmarkCheck, kickersCheck, fixedLayoutsCheck, bannedCheck, sequenceCheck, namingCheck];
+  sessionCardsCheck, imagesCheck, imageFillCheck, strokesCheck, radiusScaleCheck, effectsCheck, wordmarkCheck, kickersCheck, componentsCheck, fixedLayoutsCheck, bannedCheck, sequenceCheck, namingCheck];
 
 
 // Rules the plugin cannot check, because they need the draft file or a person's judgement.
@@ -2089,6 +2171,12 @@ var RULES = {
     },
     "source": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P099 · node 312:7955"
   },
+  "SD-067": {
+    "statement": "Image Placeholder: Stand-in for any raster. Fill it with the real image (CROP or FILL) and remove the dashed stroke. Never ship a slide with a placeholder visible.",
+    "check": "automatic",
+    "values": {},
+    "source": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P032 · node 312:2711"
+  },
   "SD-148": {
     "statement": "Image scale mode: CROP; FILL for full-bleed; FIT only for logos.",
     "check": "automatic",
@@ -2219,6 +2307,76 @@ var RULES = {
       ]
     },
     "source": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P023 · node 312:2340"
+  },
+  "SD-066": {
+    "statement": "Icon Disc: House-rules disc 232×232 (padding 56, icon 120 white). Fills in order: Success 500, Warning 500, Blue 500, Purple 500; fixed, not track colours. LMS disc 128×128, padding 32, Error 500, log-in-02 icon 64.",
+    "check": "automatic",
+    "values": {
+      "size_px": 232,
+      "fills_in_order": [
+        "Success 500",
+        "Warning 500",
+        "Blue 500",
+        "Purple 500"
+      ],
+      "lms_disc": {
+        "size_px": 128,
+        "fill": "Error 500",
+        "icon": "log-in-02"
+      }
+    },
+    "source": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P031 · node 312:2692"
+  },
+  "SD-096": {
+    "statement": "T13 Let’s head to Revit: Timer chip always on, reads \"10 mins\", centred above the title. \"Let's head to Revit\" (or the course software) 64 Bold, centred; task line 96 Bold, 14 px below it. Task wording: \"To\" + verb + object, Title Case, ≤ 5 words.",
+    "check": "automatic",
+    "values": {
+      "timer_text": "10 mins",
+      "task_max_chars": 30
+    },
+    "source": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P056 · node 312:4160"
+  },
+  "SD-082": {
+    "statement": "Kicker placement: at x 50, first thing below the wordmark. Tile 80×80 (radius 12, icon 56) at y 212; label 32 SemiBold UPPER at y 312; divider 4 px, 660–909 wide, at y 398; content starts at y 446. Compact placement: tile at y 129–149 when the slide needs the height.",
+    "check": "automatic",
+    "values": {
+      "x": 50,
+      "tile": {
+        "y": 212,
+        "size_px": 80,
+        "radius_px": 12,
+        "icon_px": 56
+      },
+      "label": {
+        "y": 312,
+        "text": "32 SemiBold UPPER"
+      },
+      "divider": {
+        "y": 398,
+        "px": 4,
+        "width_px": [
+          660,
+          909
+        ]
+      },
+      "content_y": 446,
+      "compact_tile_y": [
+        129,
+        149
+      ]
+    },
+    "source": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P038 · node 312:2848"
+  },
+  "SD-059": {
+    "statement": "Hand-drawn marks are accents, not structure: never more than two per slide, never on dark slides.",
+    "check": "automatic",
+    "values": {
+      "max_per_slide": 2,
+      "underline": "accent 400, under the last line of the mentor bio only",
+      "curved_arrow": "accent 300, links a Catways caption to the thing it describes",
+      "pointer_arrow": "accent 300 for \"You are here\"; Success 500 for \"Last Session\""
+    },
+    "source": "Learning Design Playbook · 📘 Playbook · Draft 2 (26 Nov) · P027 · node 312:2436"
   },
   "SD-089": {
     "statement": "T03 House rules: Icon disc colours are fixed (Success, Warning, Blue), never track coloured. Exactly three rules, centred on x 496 / 960 / 1424; captions max two lines. LMS reminder stays at the bottom.",
@@ -2691,7 +2849,7 @@ var TEMPLATE_COPIES = {"T20":"T19","T27":"T26","T36":"T35","T40":"T39"};
 
 var TEMPLATES_OLDER_FROM = 19;
 
-var BUILD_INFO = "Rules built in: SD-161, SD-042, SD-007, SD-030, SD-027, SD-177, SD-038, SD-034, SD-035, SD-037, SD-032, SD-178, SD-004, SD-008, SD-009, SD-011, SD-013, SD-181, SD-182, SD-017, SD-016, SD-093, SD-025, SD-019, SD-048, SD-148, SD-049, SD-047, SD-051, SD-052, SD-053, SD-022, SD-083, SD-054, SD-089, SD-094, SD-168, SD-018, SD-021, SD-002, SD-135, SD-137, SD-138, SD-171, RA-002, RA-005, RA-003, RA-008, RA-009, RA-010, RA-007, RA-016, RA-017, RA-018, RA-019, SD-001, SD-003, SD-005, SD-006, SD-015";
+var BUILD_INFO = "Rules built in: SD-161, SD-042, SD-007, SD-030, SD-027, SD-177, SD-038, SD-034, SD-035, SD-037, SD-032, SD-178, SD-004, SD-008, SD-009, SD-011, SD-013, SD-181, SD-182, SD-017, SD-016, SD-093, SD-025, SD-019, SD-048, SD-067, SD-148, SD-049, SD-047, SD-051, SD-052, SD-053, SD-022, SD-083, SD-054, SD-066, SD-096, SD-082, SD-059, SD-089, SD-094, SD-168, SD-018, SD-021, SD-002, SD-135, SD-137, SD-138, SD-171, RA-002, RA-005, RA-003, RA-008, RA-009, RA-010, RA-007, RA-016, RA-017, RA-018, RA-019, SD-001, SD-003, SD-005, SD-006, SD-015";
 
 // ---- plugin/main.js
 

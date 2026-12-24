@@ -7,7 +7,7 @@ import vm from 'node:vm';
 import { runReadChecks, resolveTemplates } from '../checks/index.js';
 import { runChecks } from '../checks/index.js';
 import { loadForChecks } from '../rules-for-checks.mjs';
-import { C, node, text, slide, agenda, progress, statement, sessionIntro, moduleSessions, houseRules, screenshotSlide, find } from './fixtures.mjs';
+import { C, node, text, slide, agenda, progress, statement, sessionIntro, moduleSessions, houseRules, headTo, screenshotSlide, find } from './fixtures.mjs';
 
 const { rules: RULES, colours: COLOURS, templates: TEMPLATES, copies: COPIES, olderFrom: OLDER_FROM } = loadForChecks();
 
@@ -188,6 +188,19 @@ expect('two slides with the same number', change(named([agenda(5), progress(5), 
   const notes = runChecks([change(statement(), (s) => { find(s, 'Statement').textColors = ['#98A2B3']; })], RULES, COLOURS).filter((f) => f.rules.includes('SD-178'));
   check('low contrast is one note per slide, not a warning', notes.length === 1 && notes[0].level === 'info' && /2\.[0-9]:1/.test(notes[0].message), JSON.stringify(notes));
 }
+
+console.log('Library parts');
+expect('T13 with a "10 mins" timer chip and a short task line', headTo(), []);
+expect('timer chip reads 20 mins', change(headTo(), (s) => { find(s, 'Label').characters = '20 mins'; }), [{ rule: 'SD-096', level: 'warning', says: '20 mins' }], true);
+expect('timer chip off centre', change(headTo(), (s) => { find(s, 'Timer Chip').x = 846; }), [{ rule: 'SD-096', level: 'warning', says: 'centred on x 973' }], true);
+expect('T13 with no timer chip', change(headTo(), (s) => { s.nodes = s.nodes.filter((n) => n.name !== 'Timer Chip' && n.name !== 'Label'); }), [{ rule: 'SD-096', level: 'warning', says: 'No timer chip' }], true);
+expect('task line too long', change(headTo(), (s) => { find(s, 'Task (Title Case)').characters = 'To Model and Analyse a Continuous Beam in ETABS'; }), [{ rule: 'SD-096', level: 'warning', says: '47 characters' }], true);
+expect('house rule disc of the wrong size', change(houseRules(), (s) => Object.assign(find(s, 'Rule disc 2'), { x: 860, width: 200, height: 200 })), [{ rule: 'SD-066', says: '200 × 200' }], true);
+expect('first house rule disc in the track colour', change(houseRules(), (s) => { find(s, 'Rule disc 1').fills = [C.purple500]; }), [{ rule: 'SD-066', says: 'fixed' }], true);
+expect('kicker not at x 50', change(screenshotSlide(), (s) => { s.nodes.push(node('Kicker', 'INSTANCE', 80, 212, 660, 190)); }), [{ rule: 'SD-082', says: 'x 80' }], true);
+expect('kicker at x 50', change(screenshotSlide(), (s) => { s.nodes.push(node('Kicker', 'INSTANCE', 50, 212, 660, 190)); }), []);
+expect('three hand-drawn marks', change(screenshotSlide(), (s) => { for (let i = 0; i < 3; i++) s.nodes.push(node('Underline Hand-drawn', 'INSTANCE', 100 + i * 300, 900, 200, 30)); }), [{ rule: 'SD-059', says: '3 hand-drawn' }], true);
+expect('a hand-drawn mark on a dark slide', change(headTo(), (s) => { s.nodes.push(node('Underline Hand-drawn', 'INSTANCE', 600, 700, 648, 37)); }), [{ rule: 'SD-059', says: 'dark slide' }], true);
 
 console.log('Templates recognised by name (a library numbered differently from the playbook)');
 {

@@ -40,3 +40,6 @@ SuperNova (the design system library) link: still needed.
 - Read asset checks tried on the real worked example (clean except corner smoothing on the "paper" shapes).
 - Templates are now recognised by name: the ETABS/STAAD.Pro library is numbered one ahead of the playbook from T19 on. See `linter/README.md` and open question 11 in `playbooks/session-decks/README.md`. Needs Vignesh: which numbering is current.
 - `npm run coverage` writes `linter/COVERAGE.md` (which automatic rules have a check: 44 of 95 for session decks, 11 of 18 for Read assets).
+- Decisions of 2026-12-24 recorded: playbook template numbering is current; statement box that looks centred is "check"; copies T24, T28, T39 stay unmatched.
+- New "library parts" check (SD-066, SD-096, SD-082, SD-059) and SD-067 on empty image placeholders. 163 tests.
+- Open for Vignesh: hex values for Warning 500, Blue 500 and Error 500; whether the kicker wording list in SD-085 is complete.

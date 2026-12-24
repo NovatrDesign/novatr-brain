@@ -23,11 +23,12 @@ import { sequenceCheck } from './sequence.js';
 import { contrastCheck } from './contrast.js';
 import { radiusScaleCheck } from './radius-scale.js';
 import { kickersCheck } from './kickers.js';
+import { componentsCheck } from './components.js';
 import { imageFillCheck } from './image-fill.js';
 import { READ_CHECKS } from './read-assets.js';
 
 export var CHECKS = [templateCheck, slideFrameCheck, fontsCheck, textCheck, textFormatCheck, contrastCheck, overlapCheck, fixedSizesCheck, agendaArrowsCheck, topicPositionsCheck,
-  sessionCardsCheck, imagesCheck, imageFillCheck, strokesCheck, radiusScaleCheck, effectsCheck, wordmarkCheck, kickersCheck, fixedLayoutsCheck, bannedCheck, sequenceCheck, namingCheck];
+  sessionCardsCheck, imagesCheck, imageFillCheck, strokesCheck, radiusScaleCheck, effectsCheck, wordmarkCheck, kickersCheck, componentsCheck, fixedLayoutsCheck, bannedCheck, sequenceCheck, namingCheck];
 export { READ_CHECKS, resolveTemplates };
 
 // Rules the plugin cannot check, because they need the draft file or a person's judgement.

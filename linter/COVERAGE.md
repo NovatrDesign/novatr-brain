@@ -7,7 +7,7 @@ A rule can be listed as checked when the linter covers only part of it; `linter/
 
 | Area | Automatic rules | With a check | Not yet |
 | --- | --- | --- | --- |
-| Session decks | 95 | 44 | 51 |
+| Session decks | 95 | 49 | 46 |
 | Read assets | 18 | 11 | 7 |
 | Imagery | 5 | 0 | 5 |
 | Video | 7 | 0 | 7 |
@@ -16,7 +16,7 @@ A rule can be listed as checked when the linter covers only part of it; `linter/
 
 ## Session decks
 
-44 of 95 automatic rules have a check.
+49 of 95 automatic rules have a check.
 
 | Rule | Checked by | What the rule says |
 | --- | --- | --- |
@@ -58,17 +58,17 @@ A rule can be listed as checked when the linter covers only part of it; `linter/
 | SD-051 | Shadows, blur and blend modes | No shadows, except the mentor's company-logo tile (offset 0/1.8, blur 3.5, black 25%). |
 | SD-052 | Shadows, blur and blend modes | Blur is used only on the dark-slide glow ellipses (layer blur 456; 550 on Any Questions). |
 | SD-053 | Shadows, blur and blend modes | Blend modes in use: COLOR (accent or Gray 100 tint over images), MULTIPLY (image under a tint), OVERLAY (noise). |
-| SD-054 | Kickers | Three background types. Plain white: default for every teaching slide. Light soft: mentor (T04), light statements (T12), topic summary (T20), feedb… |
+| SD-054 | Kickers, Library parts (discs, timer chip, kicker, hand-drawn marks) | Three background types. Plain white: default for every teaching slide. Light soft: mentor (T04), light statements (T12), topic summary (T20), feedb… |
 | SD-055 | not yet | Dark slides mark transitions (a new part, a change of activity). Teaching always happens on white. Never put body copy, screenshots, diagrams or bu… |
-| SD-059 | not yet | Hand-drawn marks are accents, not structure: never more than two per slide, never on dark slides. |
+| SD-059 | Library parts (discs, timer chip, kicker, hand-drawn marks) | Hand-drawn marks are accents, not structure: never more than two per slide, never on dark slides. |
 | SD-060 | not yet | Always insert an instance of a library component; never redraw one by hand. Never detach instances: override text, fills and visibility only. |
 | SD-061 | not yet | Label Pill: Studio = Success 500; current session = accent 500; other sessions = Gray 400. Height 44, padding 12/24, gap 12, radius 120; marker 20×… |
 | SD-062 | not yet | Number Badge: accent 100 fill, accent 300 inside stroke (2 px S/M, 3 px L), number SemiBold accent 500. Diameters 38 / 50 / 66 for S / M / L. Leade… |
 | SD-063 | not yet | Step Pill: Active = accent 100 fill + accent 600 text. Not yet reached = Gray 100 + Gray 400 text. Fixed width (223 in a left rail, or the width of… |
 | SD-064 | not yet | Timer Chip: accent 950 fill, radius 16, padding 20/36, gap 12; stopwatch 32 + 40 SemiBold accent 300. Centred above the Revit title. |
 | SD-065 | not yet | CTA Button: Welcome-slide button: accent 700, radius 12, padding 20/32, gap 10; play 32 + 40 SemiBold accent 100. |
-| SD-066 | not yet | Icon Disc: House-rules disc 232×232 (padding 56, icon 120 white). Fills in order: Success 500, Warning 500, Blue 500, Purple 500; fixed, not track … |
-| SD-067 | not yet | Image Placeholder: Stand-in for any raster. Fill it with the real image (CROP or FILL) and remove the dashed stroke. Never ship a slide with a plac… |
+| SD-066 | Library parts (discs, timer chip, kicker, hand-drawn marks) | Icon Disc: House-rules disc 232×232 (padding 56, icon 120 white). Fills in order: Success 500, Warning 500, Blue 500, Purple 500; fixed, not track … |
+| SD-067 | Image and screenshot borders | Image Placeholder: Stand-in for any raster. Fill it with the real image (CROP or FILL) and remove the dashed stroke. Never ship a slide with a plac… |
 | SD-068 | not yet | Screenshot Frame: IMAGE fill (CROP), Gray 300 3 px inside stroke, corner smoothing 100%, radius by the shorter side (24 / 16 / 8). |
 | SD-069 | not yet | Highlight Box: Place exactly over the UI element on a screenshot. Two layers: accent 500 fill with blend COLOR + accent 500 4 px inside stroke. Rad… |
 | SD-070 | not yet | Callout Label: accent 200, radius 16, padding 20/32, 36 Medium Gray 800. Connector: elbow, accent 400, 4 px, dash 8-4, radius 16. MEP variant uses … |
@@ -83,7 +83,7 @@ A rule can be listed as checked when the linter covers only part of it; `linter/
 | SD-079 | not yet | Phase Pill: 250×134, radius 120, 26 SemiBold white, centred; 270 pitch. Past phases warm tints (Warning 200→400), current = accent 500, future = Gr… |
 | SD-080 | not yet | Side Tab: Tabs 453×150 at x 50, y 249 + 187·n, radius 16. Active: accent 500 + accent 400 stroke 3 + white text. Inactive: Gray 50 + Gray 100 strok… |
 | SD-081 | not yet | Mentor set: Speech Bubble 332×217 at (761,245): accent 200 fill, accent 400 stroke 2, radius 16, 45 SemiBold accent 700. Name Card 485×119 at (1358… |
-| SD-082 | not yet | Kicker placement: at x 50, first thing below the wordmark. Tile 80×80 (radius 12, icon 56) at y 212; label 32 SemiBold UPPER at y 312; divider 4 px… |
+| SD-082 | Library parts (discs, timer chip, kicker, hand-drawn marks) | Kicker placement: at x 50, first thing below the wordmark. Tile 80×80 (radius 12, icon 56) at y 212; label 32 SemiBold UPPER at y 312; divider 4 px… |
 | SD-083 | Kickers | One kicker per slide. Never stack two kickers. Never use a kicker on a dark slide. |
 | SD-084 | not yet | Twelve kicker types, each with a fixed colour family. |
 | SD-085 | not yet | Kicker label text is fixed per type; do not edit it. Approved wording: "Let's recall!", "Let's think", "Let's discuss!", "Do you remember?", "Note … |
@@ -91,7 +91,7 @@ A rule can be listed as checked when the linter covers only part of it; `linter/
 | SD-089 | Fixed positions and titles | T03 House rules: Icon disc colours are fixed (Success, Warning, Blue), never track coloured. Exactly three rules, centred on x 496 / 960 / 1424; ca… |
 | SD-093 | Session card colours | T07 Module sessions (A · B · C): Three versions. A · All sessions: every session card in the current (purple) state, no pointer. B · Last session: … |
 | SD-094 | Fixed positions and titles | T09 Agenda progress: Repeat before every topic and update the row states each time: completed = Success green with check, current = accent, upcomin… |
-| SD-096 | not yet | T13 Let’s head to Revit: Timer chip always on, reads "10 mins", centred above the title. "Let's head to Revit" (or the course software) 64 Bold, ce… |
+| SD-096 | Library parts (discs, timer chip, kicker, hand-drawn marks) | T13 Let’s head to Revit: Timer chip always on, reads "10 mins", centred above the title. "Let's head to Revit" (or the course software) 64 Bold, ce… |
 | SD-123 | not yet | T40 What we learned in the last session: Sessions 2+ only. Same grid as the agenda; session card and topic rows green (completed). Dashed brackets … |
 | SD-135 | Order of slides in the deck | Opening sequence, in this order: T01 Waiting → T02 Welcome → T03 House rules → T04 Meet your mentor → (T05 Mentor projects, module session 1 only) … |
 | SD-136 | not yet | Teaching loop, repeated for each topic: T09 agenda progress → T11 section statement → teaching slides (T15–T19, T23–T38) with kicker moments betwee… |

@@ -9,7 +9,7 @@ import { finding, near, sameHex, px, byId, ancestorsOf, descendantsOf, nodesName
 export var imagesCheck = {
   id: 'images',
   title: 'Image and screenshot borders',
-  rules: ['SD-019', 'SD-048', 'SD-161'],
+  rules: ['SD-019', 'SD-048', 'SD-161', 'SD-067'],
   run: function (slide, rules) {
     var out = [], map = byId(slide);
     var border = rules['SD-019'].values, radius = rules['SD-048'].values;
@@ -59,7 +59,7 @@ export var imagesCheck = {
 
     nodesNamed(slide, 'Image Placeholder').forEach(function (ph) {
       var filled = ph.hasImageFill || descendantsOf(slide, ph).some(function (d) { return d.hasImageFill; });
-      if (!filled) out.push(finding('images', ['SD-161'], 'warning', slide, ph, 'The image placeholder is still empty.'));
+      if (!filled) out.push(finding('images', ['SD-067', 'SD-161'], 'warning', slide, ph, 'The image placeholder is still empty. Fill it with the real image; never ship a slide with a placeholder showing.'));
     });
     return out;
   }

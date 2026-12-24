@@ -69,7 +69,12 @@ export const moduleSessions = (version) => slide(`T07 · Module sessions (${vers
 export const houseRules = () => slide('T03 · House rules', 'T03', [
   node('Logo', 'INSTANCE', 50, 50, 128, 22),
   ...[286, 750, 1214].map((x, i) => text('Caption ' + (i + 1), x, 540, 420, 106, { characters: ['Keep your video on', 'Join the breakout rooms', 'Keep your files ready'][i] })),
-  ...[380, 844, 1308].map((x, i) => node('Rule disc ' + (i + 1), 'FRAME', x, 284, 232, 232, { fills: [C.purple100], cornerRadius: 120 }))]);
+  ...[380, 844, 1308].map((x, i) => node('Rule disc ' + (i + 1), 'FRAME', x, 284, 232, 232, { fills: [['#12B76A', '#F79009', '#2E90FA'][i]], cornerRadius: 120 }))]);
+
+// T13 Let's head to …: dark slide with a timer chip and a task line.
+export const headTo = () => { const chip = node('Timer Chip', 'INSTANCE', 833, 50, 254, 80, { fills: ['#1F1147'], cornerRadius: 16 });
+  return slide('T13 · Let’s head to Revit', 'T13', [chip, { ...text('Label', 900, 66, 150, 48, { characters: '10 mins', fontSizes: [40], textColors: ['#BDB4FE'] }), parentId: chip.id },
+    text('Task (Title Case)', 220, 520, 1480, 106, { characters: 'To Model a Continuous Beam', fontSizes: [96], textColors: [C.white] })], { fills: ['#0C111D'] }); };
 
 export const screenshotSlide = (extra = {}) => slide('T23 · Screenshot', 'T23', [
   node('Logo', 'INSTANCE', 50, 50, 128, 22), text('Title', 460, 82, 1000, 67, { fontSizes: [56], textStyles: ['Slide/Title 56 SemiBold'] }),
