@@ -6,6 +6,14 @@ Newest first. Never delete an entry. When a decision is replaced, change its sta
 Format:
 
 ```
+
+## 2026-12-24: The playbook's template numbering is the current one
+- Status: active
+- Decided by: Vignesh, in chat
+- Decision: Where a deck's template library and the Learning Design Playbook number templates differently, the playbook's numbers are current. The library linked in the ETABS and STAAD.Pro file is one number ahead of the playbook from T19 on (its "T36 · Let's summarise the session" is the playbook's T35); those are older numbers.
+- Why: Asked after the Playbook Linter found seven template names with different numbers in that file. Vignesh answered "Playbook numbering".
+- Affects: `playbooks/session-decks/other-numbering.json` (the older numbers that were seen), the Playbook Linter's template recognition, open question 11 in `playbooks/session-decks/README.md`. Still open: which playbook templates the copies "Template · T24", "T28" and "T39" are, and whether the older decks get renumbered.
+
 ## 2026-12-23: The image border applies to photos too, with one exception
 - Status: active
 - Decided by: Vignesh Pillai (in chat)

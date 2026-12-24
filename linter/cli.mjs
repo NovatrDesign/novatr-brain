@@ -22,8 +22,8 @@ if (!data || !Array.isArray(data.slides)) { console.error('This is not a linter 
 const slides = data.slides.map((s, i) => ({ index: i, ...s }));
 const assets = (data.assets || []).map((a, i) => ({ index: i, kind: 'read', ...a }));
 
-const { rules, colours, templates } = loadForChecks();
-resolveTemplates(slides, templates);
+const { rules, colours, templates, copies, olderFrom } = loadForChecks();
+resolveTemplates(slides, templates, copies, olderFrom);
 const findings = [...runChecks(slides, rules, colours), ...runReadChecks(assets, rules, colours)];
 const LABEL = { error: 'Must fix', warning: 'Check by hand', info: 'Note' };
 const count = (level) => findings.filter((f) => f.level === level).length;

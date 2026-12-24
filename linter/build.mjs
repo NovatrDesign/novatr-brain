@@ -9,7 +9,7 @@ import { loadForChecks } from './rules-for-checks.mjs';
 
 const here = new URL('.', import.meta.url);
 const read = (p) => readFileSync(new URL(p, here), 'utf8');
-const { rules, colours, templates } = loadForChecks();
+const { rules, colours, templates, copies, olderFrom } = loadForChecks();
 
 // The checks are written as small modules. Figma wants one plain file, so drop the import lines and the word "export".
 const strip = (src) => src.replace(/^import .*$/gm, '').replace(/^export \{.*$/gm, '').replace(/^export /gm, '');
@@ -34,6 +34,8 @@ const code = [
   'var COLOURS = ' + JSON.stringify(colours, null, 2) + ';',
   '// ---- template codes and names, copied from playbooks/session-decks/templates.json',
   'var TEMPLATES = ' + JSON.stringify(templates) + ';',
+  'var TEMPLATE_COPIES = ' + JSON.stringify(copies) + ';',
+  'var TEMPLATES_OLDER_FROM = ' + olderFrom + ';',
   'var BUILD_INFO = ' + JSON.stringify(`Rules built in: ${Object.keys(rules).join(', ')}`) + ';',
   '// ---- plugin/main.js',
   read('plugin/main.js').trim(),

@@ -9,7 +9,7 @@ import { runChecks } from '../checks/index.js';
 import { loadForChecks } from '../rules-for-checks.mjs';
 import { C, node, text, slide, agenda, progress, statement, sessionIntro, moduleSessions, houseRules, screenshotSlide, find } from './fixtures.mjs';
 
-const { rules: RULES, colours: COLOURS, templates: TEMPLATES } = loadForChecks();
+const { rules: RULES, colours: COLOURS, templates: TEMPLATES, copies: COPIES, olderFrom: OLDER_FROM } = loadForChecks();
 
 let failed = 0, passed = 0;
 // wanted: [] means "nothing to report". Otherwise every wanted finding must be there.
@@ -197,8 +197,12 @@ console.log('Templates recognised by name (a library numbered differently from t
   check('a template name the playbook does not have is left alone, not guessed', deck[2].template === null && deck[2].templateUncertain === true, JSON.stringify(deck[2].template));
   check('a copy with only a number, past the first difference, is "cannot tell"', deck[3].template === null && deck[3].templateUncertain === true && /cannot tell/.test(deck[3].templateNote), JSON.stringify(deck[3].templateNote));
   check('a copy with only a number below the first difference keeps its number', deck[4].template === 'T11' && !deck[4].templateUncertain, JSON.stringify(deck[4].template));
+  const older = [as(agenda(5), 'T08 · Today’s agenda (5 topics)'), as(progress(5, 'T36'), 'T36 · Let’s summarise the session'), as(sessionIntro(), 'Template · T40'), as(statement(), 'Template · T28')];
+  resolveTemplates(older, TEMPLATES, COPIES, OLDER_FROM);
+  check('a number-only copy that was matched in a real file ("Template · T40") is checked as the playbook\'s T39', older[2].template === 'T39' && !older[2].templateUncertain, JSON.stringify(older[2].template));
+  check('a number-only copy that was not matched ("Template · T28") stays "cannot tell"', older[3].template === null && older[3].templateUncertain === true, JSON.stringify(older[3].template));
   const fs = runChecks(deck, RULES, COLOURS);
-  check('the difference is reported once, as something to ask about', diff.length === 2 && fs.filter((f) => /numbers 2 templates differently/.test(f.message)).length === 1, JSON.stringify(diff));
+  check('the difference is reported once, as something to ask about', diff.length === 2 && fs.filter((f) => /it numbers 2 templates differently/.test(f.message)).length === 1, JSON.stringify(diff));
   check('"cannot tell" slides get a note, not a "no template" warning', !fs.some((f) => f.slideId === deck[3].id && /No library template recognised/.test(f.message)) && fs.some((f) => f.slideId === deck[3].id && f.level === 'info'), '');
 }
 

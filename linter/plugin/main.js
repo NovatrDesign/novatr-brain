@@ -222,7 +222,7 @@ async function run(scope) {
     figma.ui.postMessage({ type: 'progress', done: found.slides.length + k + 1, total: total });
   }
   lastSnapshots = { slides: snapshots, assets: assets };
-  resolveTemplates(snapshots, TEMPLATES); // recognise templates by name where the file's library is numbered differently
+  resolveTemplates(snapshots, TEMPLATES, TEMPLATE_COPIES, TEMPLATES_OLDER_FROM); // recognise templates by name where the file's library is numbered differently
   var findings = runChecks(snapshots, RULES, COLOURS).concat(runReadChecks(assets, RULES, COLOURS));
   var ignored = await loadIgnored(), hidden = 0;
   findings.forEach(function (f) { f.key = ignoreKeyOf(f); if (ignored[f.key]) { f.ignored = true; hidden++; } });

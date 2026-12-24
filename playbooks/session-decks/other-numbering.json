@@ -1,0 +1,25 @@
+{
+  "_note": "Template numbers used by a template library that is NOT the current one. The playbook's numbering is current (decision of 2026-12-24 in decisions/log.md). This file lets the Playbook Linter read decks built on the older library. Only numbers that were actually seen in a file are listed. Nothing here is guessed: a number that is not listed stays 'cannot tell'.",
+  "seen_in": "https://www.figma.com/design/yYCUw5mjikOyAj9cm2RFzj/Structural-Analysis-with-ETABS---STAAD.Pro",
+  "read_on": "2026-12-24",
+  "by_name": [
+    { "other_code": "T19", "other_name": "Summary cards (3×2)", "playbook_code": null, "note": "No template with this name in the playbook." },
+    { "other_code": "T22", "other_name": "Any questions? + breakout timer", "playbook_code": "T21" },
+    { "other_code": "T23", "other_name": "Feedback please!", "playbook_code": "T22" },
+    { "other_code": "T35", "other_name": "Quiz instructions", "playbook_code": "T34" },
+    { "other_code": "T36", "other_name": "Let’s summarise the session", "playbook_code": "T35" },
+    { "other_code": "T41", "other_name": "What we learned in the last session", "playbook_code": "T40" },
+    { "other_code": "T42", "other_name": "Last session pointer", "playbook_code": "T41" }
+  ],
+  "number_only_copies": [
+    { "copy_name": "Template · T20", "playbook_code": "T19", "evidence": "Layers: Title, Bullets, Image Placeholder (ACP_M01_LV01_45). Playbook T19 is Bullets + screenshot." },
+    { "copy_name": "Template · T27", "playbook_code": "T26", "evidence": "Layers: Statement, one wide Image Placeholder 1190 px (ACP_M01_LV01_52). Playbook T26 is Statement + wide image." },
+    { "copy_name": "Template · T36", "playbook_code": "T35", "evidence": "Title \"Let’s summarise the session now!\" with the session card and topic rows (ACP_M01_LV01_55)." },
+    { "copy_name": "Template · T40", "playbook_code": "T39", "evidence": "Layers: Module Card, Connector, Session Card, Learning objective, Image Placeholder 861 × 980 (ACP_M01_LV01_10). Playbook T39 is Session introduction." }
+  ],
+  "not_settled": [
+    { "copy_name": "Template · T24", "seen": "Title 80 px, Body, one large Image Placeholder. Could be the playbook's T23 Concept split; not certain." },
+    { "copy_name": "Template · T28", "seen": "Title 56 px and two to five Image Placeholders. Could be the playbook's T27 Comparison grid with reveal; not certain." },
+    { "copy_name": "Template · T39", "seen": "Used for many different free layouts (title plus a diagram, or only the wordmark). Not clear which template it is." }
+  ]
+}

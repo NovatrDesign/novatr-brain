@@ -1097,7 +1097,11 @@ function splitTemplateName(name) {
 }
 
 // Changes the slides in place: sets template (the playbook's code), templateAsNamed, templateUncertain, templateNote.
-function resolveTemplates(slides, templates) {
+// copies: { "T36": "T35", … } number-only copies whose real template was read from a file (other-numbering.json).
+// olderFrom: the lowest number at which the recorded older library differs (19), so that a page which happens to
+// show only late differences still treats earlier number-only copies with care.
+function resolveTemplates(slides, templates, copies, olderFrom) {
+  copies = copies || {};
   var byTitle = {};
   templates.forEach(function (t) { byTitle[plainTitle(t.name)] = t.code; });
   var differences = [], seen = {}, lowestOdd = Infinity;
@@ -1119,12 +1123,19 @@ function resolveTemplates(slides, templates) {
     if (!seen[key]) { seen[key] = true; differences.push(parts.code + ' · ' + parts.title + (playbookCode ? ' is ' + playbookCode + ' in the playbook' : ' is not in the playbook')); }
   });
   if (!differences.length) return differences;
+  if (olderFrom) lowestOdd = Math.min(lowestOdd, olderFrom);
   // Copies that carry only a number, from the first differently numbered template onwards, cannot be told apart.
   slides.forEach(function (slide) {
     var parts = splitTemplateName(slide.templateName);
     if (!parts || parts.title || !/^T/.test(parts.code) || Number(parts.code.slice(1)) < lowestOdd) return;
-    slide.templateAsNamed = parts.code; slide.template = null; slide.templateUncertain = true;
-    slide.templateNote = 'This copy is only named "' + slide.templateName + '". The library in this file numbers templates differently from the playbook from T' + lowestOdd + ' on, so the plugin cannot tell which template it is. The checks tied to a template were skipped.';
+    slide.templateAsNamed = parts.code;
+    if (copies[parts.code]) {
+      slide.template = copies[parts.code];
+      slide.templateNote = 'This copy is named "' + slide.templateName + '" after an older template library. In the playbook it is ' + copies[parts.code] + ', and it was checked as ' + copies[parts.code] + '.';
+      return;
+    }
+    slide.template = null; slide.templateUncertain = true;
+    slide.templateNote = 'This copy is only named "' + slide.templateName + '". The library in this file uses older template numbers from T' + lowestOdd + ' on, and this number has not been matched to a playbook template yet, so the plugin cannot tell which template it is. The checks tied to a template were skipped.';
   });
   if (slides.length) slides[0].templateDifferences = differences;
   return differences;
@@ -1141,8 +1152,8 @@ var templateCheck = {
   run: function (slide) {
     var out = [];
     if (slide.templateDifferences && slide.templateDifferences.length) {
-      out.push(finding('template', ['SD-161'], 'warning', slide, null, 'The template library used in this file numbers ' + slide.templateDifferences.length + ' template' + (slide.templateDifferences.length === 1 ? '' : 's') +
-        ' differently from the playbook: ' + slide.templateDifferences.slice(0, 12).join('; ') + '. Slides were checked by the template\'s name. Ask Learning Design which numbering is current.'));
+      out.push(finding('template', ['SD-161'], 'warning', slide, null, 'The template library used in this file is an older one: it numbers ' + slide.templateDifferences.length + ' template' + (slide.templateDifferences.length === 1 ? '' : 's') +
+        ' differently from the playbook: ' + slide.templateDifferences.slice(0, 12).join('; ') + '. The playbook\'s numbers are the current ones (decided 2026-12-24). Slides were checked by the template\'s name.'));
     }
     if (slide.templateNote) out.push(finding('template', ['SD-161'], 'info', slide, null, slide.templateNote));
     if (slide.templateUncertain) return out;
@@ -2659,6 +2670,10 @@ var COLOURS = {
 
 var TEMPLATES = [{"code":"T01","name":"Waiting & readability check"},{"code":"T02","name":"Welcome to today’s session"},{"code":"T03","name":"House rules"},{"code":"T04","name":"Meet your mentor"},{"code":"T05","name":"Mentor projects"},{"code":"T06","name":"Studio & module map"},{"code":"T07","name":"Module sessions (A · B · C)"},{"code":"T08","name":"Today’s agenda (5, 4 or 3 topics)"},{"code":"T09","name":"Agenda progress"},{"code":"T10","name":"Let’s discuss"},{"code":"T11","name":"Section statement (dark)"},{"code":"T12","name":"Statement (light)"},{"code":"T13","name":"Let’s head to Revit"},{"code":"T14","name":"Break"},{"code":"T15","name":"Screenshot walkthrough (step rail)"},{"code":"T16","name":"Numbered callouts"},{"code":"T17","name":"Concept grid (3×3)"},{"code":"T18","name":"Hierarchy tree"},{"code":"T19","name":"Bullets + screenshot"},{"code":"T20","name":"Topic summary"},{"code":"T21","name":"Any questions? + breakout timer"},{"code":"T22","name":"Feedback please!"},{"code":"T23","name":"Concept split"},{"code":"T24","name":"Definition card"},{"code":"T25","name":"Recall + diagram"},{"code":"T26","name":"Statement + wide image"},{"code":"T27","name":"Comparison grid with reveal"},{"code":"T28","name":"Statement + side screenshot"},{"code":"T29","name":"Horizontal steps + screenshots"},{"code":"T30","name":"Note down walkthrough"},{"code":"T31","name":"Vertical progress rail walkthrough"},{"code":"T32","name":"Where we are in the program"},{"code":"T33","name":"Match the following"},{"code":"T34","name":"Quiz instructions"},{"code":"T35","name":"Let’s summarise the session"},{"code":"T36","name":"Milestone timeline"},{"code":"T37","name":"Side-tab list"},{"code":"T38","name":"Definition list"},{"code":"T39","name":"Session introduction"},{"code":"T40","name":"What we learned in the last session"},{"code":"T41","name":"Last session pointer"},{"code":"T42","name":"Concept split + kicker"},{"code":"T43","name":"Definition card + kicker"},{"code":"T44","name":"Definition list + kicker"},{"code":"T45","name":"Process flow"},{"code":"T46","name":"Comparison table"},{"code":"K01","name":"Vision split (photo + accent panel)"},{"code":"K02","name":"Stat statement (dark)"},{"code":"K03","name":"Bar chart"},{"code":"K04","name":"Week planner"},{"code":"K05","name":"Phase cards (indigo)"}];
 
+var TEMPLATE_COPIES = {"T20":"T19","T27":"T26","T36":"T35","T40":"T39"};
+
+var TEMPLATES_OLDER_FROM = 19;
+
 var BUILD_INFO = "Rules built in: SD-161, SD-042, SD-007, SD-030, SD-027, SD-177, SD-038, SD-034, SD-035, SD-037, SD-032, SD-178, SD-004, SD-008, SD-009, SD-011, SD-013, SD-181, SD-182, SD-017, SD-016, SD-093, SD-025, SD-019, SD-048, SD-148, SD-049, SD-047, SD-051, SD-052, SD-053, SD-022, SD-083, SD-054, SD-089, SD-094, SD-168, SD-018, SD-021, SD-002, SD-135, SD-137, SD-138, SD-171, RA-002, RA-005, RA-003, RA-008, RA-009, RA-010, RA-007, RA-016, RA-017, RA-018, RA-019, SD-001, SD-003, SD-005, SD-006, SD-015";
 
 // ---- plugin/main.js
@@ -2887,7 +2902,7 @@ async function run(scope) {
     figma.ui.postMessage({ type: 'progress', done: found.slides.length + k + 1, total: total });
   }
   lastSnapshots = { slides: snapshots, assets: assets };
-  resolveTemplates(snapshots, TEMPLATES); // recognise templates by name where the file's library is numbered differently
+  resolveTemplates(snapshots, TEMPLATES, TEMPLATE_COPIES, TEMPLATES_OLDER_FROM); // recognise templates by name where the file's library is numbered differently
   var findings = runChecks(snapshots, RULES, COLOURS).concat(runReadChecks(assets, RULES, COLOURS));
   var ignored = await loadIgnored(), hidden = 0;
   findings.forEach(function (f) { f.key = ignoreKeyOf(f); if (ignored[f.key]) { f.ignored = true; hidden++; } });

@@ -8,8 +8,8 @@ export var templateCheck = {
   run: function (slide) {
     var out = [];
     if (slide.templateDifferences && slide.templateDifferences.length) {
-      out.push(finding('template', ['SD-161'], 'warning', slide, null, 'The template library used in this file numbers ' + slide.templateDifferences.length + ' template' + (slide.templateDifferences.length === 1 ? '' : 's') +
-        ' differently from the playbook: ' + slide.templateDifferences.slice(0, 12).join('; ') + '. Slides were checked by the template\'s name. Ask Learning Design which numbering is current.'));
+      out.push(finding('template', ['SD-161'], 'warning', slide, null, 'The template library used in this file is an older one: it numbers ' + slide.templateDifferences.length + ' template' + (slide.templateDifferences.length === 1 ? '' : 's') +
+        ' differently from the playbook: ' + slide.templateDifferences.slice(0, 12).join('; ') + '. The playbook\'s numbers are the current ones (decided 2026-12-24). Slides were checked by the template\'s name.'));
     }
     if (slide.templateNote) out.push(finding('template', ['SD-161'], 'info', slide, null, slide.templateNote));
     if (slide.templateUncertain) return out;

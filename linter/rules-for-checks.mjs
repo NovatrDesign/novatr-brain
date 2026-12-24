@@ -26,5 +26,9 @@ export function loadForChecks() {
   }
   // Template codes and names, so a slide can be recognised by the name of its template (see checks/template-names.js).
   const templates = read('../playbooks/session-decks/templates.json').templates.map((t) => ({ code: t.code, name: t.name }));
-  return { rules, colours: { palette, tracks }, templates };
+  // Number-only copies from an older library whose real template was read from a file. Never guessed.
+  const copies = {};
+  for (const c of read('../playbooks/session-decks/other-numbering.json').number_only_copies) copies[/T\d{2}/.exec(c.copy_name)[0]] = c.playbook_code;
+  const olderFrom = Math.min(...read('../playbooks/session-decks/other-numbering.json').by_name.map((n) => Number(n.other_code.slice(1))));
+  return { rules, colours: { palette, tracks }, templates, copies, olderFrom };
 }
