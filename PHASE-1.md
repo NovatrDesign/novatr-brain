@@ -32,8 +32,8 @@ Details: `linter/README.md`.
 
 ## Coverage
 
-297 rules from 6 playbooks: 295 active, 2 superseded. 10 are not yet verified against Figma (Novatr for Work and motion).
-133 rules are ones a tool could check; 160 need a person; 4 need the draft file.
+297 rules from 6 playbooks: 295 active, 2 superseded. 10 are not yet verified against Figma (6 Novatr for Work, 3 motion, 1 session decks).
+Of the active rules, 131 are ones a tool could check; the rest need a person or the draft file.
 
 | Area | Rules a tool could check | With a check in the linter | Not yet |
 | --- | --- | --- | --- |
