@@ -56,15 +56,18 @@ expect('agenda has 4 topics, a progress slide has 5', [agenda(4), progress(4), p
 expect('T40 topic boxes at x 947', change(agenda(5, 'T40'), (s) => rows(s).forEach((r) => { r.x = 947; })), [{ rule: 'SD-182', says: 'should start at x 1025' }]);
 
 console.log('Fixed sizes');
-expect('statement box 1200 wide', change(statement('T12'), (s) => Object.assign(find(s, 'Statement'), { x: 360, width: 1200 })), [{ rule: 'SD-008', says: '1200 × 980' }], true);
-expect('statement not vertically centred', change(statement('T11'), (s) => { find(s, 'Statement').alignV = 'TOP'; }), [{ rule: 'SD-008', says: 'middle' }], true);
+expect('statement box 1200 wide, text still in the middle: "check"', change(statement('T12'), (s) => Object.assign(find(s, 'Statement'), { x: 360, width: 1200 })), [{ rule: 'SD-008', level: 'warning', says: '1200 × 980' }], true);
+expect('statement box that shrinks to its text but looks centred is "check"', change(statement('T11'), (s) => Object.assign(find(s, 'Statement'), { x: 790, y: 479, width: 341, height: 120, alignV: 'TOP', ink: { x: 800, y: 500, width: 320, height: 100 } })), [{ rule: 'SD-008', level: 'warning', says: 'looks right' }], true);
+expect('statement box wider than 1400 stays "must fix"', change(statement('T11'), (s) => Object.assign(find(s, 'Statement'), { x: 140, y: 420, width: 1640, height: 240, alignV: 'TOP', ink: { x: 200, y: 440, width: 1520, height: 200 } })), [{ rule: 'SD-008', level: 'error', says: '1640' }], true);
+expect('statement text below the middle stays "must fix"', change(statement('T12'), (s) => Object.assign(find(s, 'Statement'), { x: 291, y: 434, width: 1338, height: 318, alignV: 'TOP', ink: { x: 300, y: 450, width: 1320, height: 286 } })), [{ rule: 'SD-008', level: 'error', says: '1338' }], true);
+expect('statement not vertically centred', change(statement('T11'), (s) => { const t = find(s, 'Statement'); t.alignV = 'TOP'; t.ink = { x: 400, y: 60, width: 1120, height: 120 }; }), [{ rule: 'SD-008', level: 'error', says: 'middle' }], true);
 expect('session intro image holder 861 × 980 at x 1009', change(sessionIntro(), (s) => Object.assign(find(s, 'Image Placeholder'), { x: 1009, width: 861 })), [{ rule: 'SD-009', says: '861 × 980' }]);
 expect('session intro with an empty placeholder', change(sessionIntro(), (s) => s.nodes.pop()), [{ rule: 'SD-161', level: 'warning', says: 'still empty' }], true);
 
 const summary = () => change(statement(), (s) => { find(s, 'Statement').characters = 'Let\u2019s summarise what we learned'; });
 console.log('What the real ETABS and STAAD.Pro decks do (must not raise alarms)');
 expect('statement box only as tall as its text, sitting in the middle', change(statement('T11'), (s) => Object.assign(find(s, 'Statement'), { y: 419, height: 252, alignV: 'TOP' })), []);
-expect('…but not when that box sits too high', change(statement('T11'), (s) => Object.assign(find(s, 'Statement'), { y: 200, height: 252, alignV: 'TOP' })), [{ rule: 'SD-008', says: 'its middle is at y 326' }], true);
+expect('…but not when that box sits too high', change(statement('T11'), (s) => Object.assign(find(s, 'Statement'), { y: 200, height: 252, alignV: 'TOP', ink: { x: 400, y: 210, width: 1120, height: 230 } })), [{ rule: 'SD-008', level: 'error', says: 'its middle is at y 326' }], true);
 expect('topic boxes 94 tall on the same middle line (agenda and progress)', [agenda(4), progress(4)].map((d) => change(d, (s) => rows(s).forEach((r) => { r.y += 3.5; r.height = 94; }))), []);
 expect('a slide numbered T40 or T39 that is another layout is left alone', [slide('Template · T40', 'T40', [text('Title', 100, 100, 600, 60)]), slide('Template · T39', 'T39', [text('Title', 100, 100, 600, 60)]), slide('Template · T35', 'T35', [text('Title', 100, 100, 600, 60)])], []);
 expect('two labels stacked inside one small library component', change(statement(), (s) => { const chip = node('Timer Chip', 'INSTANCE', 843, 50, 254, 80); s.nodes.push(chip, { ...text('Label', 900, 70, 150, 40), parentId: chip.id }, { ...text('Label', 900, 70, 150, 40), parentId: chip.id }); }), []);

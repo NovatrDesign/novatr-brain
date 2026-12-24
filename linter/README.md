@@ -295,6 +295,8 @@ The biggest groups, across all pages:
 - About 25 slides have a box wider than the 1400 px maximum (1458 to 1848 px wide). On those the text can run wider than the rule allows.
 - 7 slides have the text visibly off the middle (its middle is at y 593 or y 643 instead of 540). Six of them are the retired "Put all your questions in the chat box" slide.
 
+Decided 2026-12-24 (Vignesh): a box of the wrong size whose text still looks centred and is no wider than 1400 px is now "check". Too wide or off the middle stays "must fix". This change is covered by tests; the eight pages were not run again after it, so the table above still counts all of these as "must fix".
+
 Not looked at one by one: these are counts by kind. Only a person opening the plugin on a page sees each finding.
 
 ## Known limits

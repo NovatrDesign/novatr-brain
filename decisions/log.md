@@ -7,6 +7,14 @@ Format:
 
 ```
 
+
+## 2026-12-24: A statement text box of the wrong size that still looks centred is "check", not "must fix"
+- Status: active
+- Decided by: Vignesh, in chat
+- Decision: In the Playbook Linter, a statement slide (T11, T12) whose text box is not the fixed 1400 × 980 box of SD-008, but whose text still sits in the middle of the slide and is no wider than 1400 px, is reported as "check". A box wider than 1400 px, or text off the middle, stays "must fix". SD-008 itself is unchanged.
+- Why: The older template library's own T11 and T12 use a box that shrinks to its text. About 80 of roughly 110 findings on the ETABS and STAAD.Pro decks were of this kind and cannot be seen on the slide.
+- Affects: `linter/checks/fixed-sizes.js`. The rule SD-008 is not changed.
+
 ## 2026-12-24: The playbook's template numbering is the current one
 - Status: active
 - Decided by: Vignesh, in chat

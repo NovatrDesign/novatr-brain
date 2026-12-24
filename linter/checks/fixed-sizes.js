@@ -5,6 +5,7 @@ import { finding, near, px, nodesNamed } from './helpers.js';
 
 var SIZE_TOL = 0.5;
 var CENTRE_TOL = 12; // a hugging statement box may sit this far from the exact middle
+var INK_CENTRE_TOL = 20; // the drawn letters sit a little below the middle of their box (seen: 537 to 556 on real decks)
 
 function boxProblems(node, want) {
   var bad = [];
@@ -46,7 +47,23 @@ export var fixedSizesCheck = {
             ['its middle is at y ' + px(middleOfBox) + ', should be at y ' + middleOfSlide + ' (the middle of the slide)'];
         }
         if (box.alignH && box.alignH !== 'CENTER') bad.push('text is not centred left-to-right');
-        if (bad.length) out.push(finding('fixed-sizes', ['SD-008'], 'error', slide, box, 'Statement text box: ' + bad.join('; ') + '.'));
+        if (bad.length) {
+          // Decided 2026-12-24 (Vignesh): a box of the wrong size whose text still sits in the middle of the slide,
+          // and is no wider than the maximum, is "check", not "must fix". It looks the same on the slide.
+          var seen = box.ink && box.ink.width > 0 ? box.ink : null;
+          var area = seen || box;
+          var centredAcross = near(area.x + area.width / 2, slide.width / 2, CENTRE_TOL);
+          var centredDown = near(area.y + area.height / 2, middleOfSlide, seen ? INK_CENTRE_TOL : CENTRE_TOL) &&
+            (seen || box.alignV === 'CENTER' || box.height < want.height * 0.6);
+          var looksRight = centredAcross && centredDown && box.width <= want.width + SIZE_TOL && area.width <= want.width + 1 &&
+            (!box.alignH || box.alignH === 'CENTER');
+          if (looksRight) {
+            out.push(finding('fixed-sizes', ['SD-008'], 'warning', slide, box, 'Statement text box is ' + px(box.width) + ' × ' + px(box.height) + ' at x ' + px(box.x) + ', y ' + px(box.y) +
+              '. The rule is a fixed box of ' + want.width + ' × ' + want.height + ' at x ' + want.x + ', y ' + want.y + '. The text still sits in the middle of the slide, so it looks right.'));
+          } else {
+            out.push(finding('fixed-sizes', ['SD-008'], 'error', slide, box, 'Statement text box: ' + bad.join('; ') + '.'));
+          }
+        }
       }
     }
     var intro = rules['SD-009'].values;
