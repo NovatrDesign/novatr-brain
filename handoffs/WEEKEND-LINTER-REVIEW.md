@@ -57,12 +57,12 @@ Two groups tie for tenth place, so there are eleven. "Real" means it breaks the 
 | M01_LV01 | ACP_M01_LV01_35 | Two "10 mins" timers, one on top of the other. Delete one. |
 | M01_LV02 | ACP_M01_LV02_25 | Statement text box is 1533 px wide; the limit is 1400. |
 | M02_LV01 | ACP_M02_LV01_07 | Three grey pills are Gray 500 instead of Gray 400. |
-| M02_LV01 | ACP_M02_LV01_09 | Agenda has 7 topics (decision B). |
-| M02_LV02 | ACP_M02_LV02_06 and _10 | Recap has 7 topics, agenda has 6 (decision B). |
+| M02_LV01 | ACP_M02_LV01_09 | Agenda has 7 topics (stays flagged, decision B). |
+| M02_LV02 | ACP_M02_LV02_06 and _10 | Recap has 7 topics, agenda has 6 (stays flagged, decision B). |
 | M02_LV02 | ACP_M02_LV02_16 | The title is there twice, one on top of the other. Delete one. |
-| M02_LV03 | ACP_M02_LV03_06 | Recap has 6 topics (decision B). |
+| M02_LV03 | ACP_M02_LV03_06 | Recap has 6 topics (stays flagged, decision B). |
 | M02_LV04 | ACP_M02_LV04_09 | Session picture is 861 × 974; the rule says 860 × 980. |
-| M02_LV04 | ACP_M02_LV04_10 | Agenda has 2 topics (decision B). |
+| M02_LV04 | ACP_M02_LV04_10 | Agenda has 2 topics (stays flagged, decision B). |
 | M02_LV04 | ACP_M02_LV04_11, _39 and _46 | The second topic box sits about 60 px higher than on the agenda, so it jumps when you click through (4 findings). |
 
 ## What I fixed in the linter
@@ -74,10 +74,10 @@ Ten tests were added. All 176 pass.
 3. **One wrong arrow was reported twice.** Now once.
 4. **A fourth house rule was reported twice.** Now once.
 
-## Two new decisions for you
+## Two new decisions (both answered 25 December)
 
 - **A. Is the left-most deck on each page the current one?** **Answered 25 December: yes, and leave the other decks as they are for now.** So their 852 findings stay in the totals, and nobody needs to act on them.
-- **B. What should happen to sessions with 7, 6 or 2 topics?** The rule allows 5, 4 or 3 (SD-181), but M02_LV01 has 7, M02_LV02 has 6 and M02_LV04 has 2. I recommend regrouping the topics, because the agenda template has no layout for these numbers. That is a content decision, so I changed nothing.
+- **B. What should happen to sessions with 7, 6 or 2 topics?** The rule allows 5, 4 or 3 (SD-181), but M02_LV01 has 7, M02_LV02 has 6 and M02_LV04 has 2. I had recommended regrouping the topics. **Answered 25 December: leave them as they are, and keep them flagged.**
 
 ## Ten open questions, with my recommendation
 

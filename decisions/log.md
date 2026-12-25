@@ -9,6 +9,13 @@ Format:
 
 
 
+## 2026-12-25: Sessions with 7, 6 or 2 topics stay as they are and stay flagged
+- Status: active
+- Decided by: Vignesh, in chat
+- Decision: In the current ETABS and STAAD.Pro decks, M02_LV01 has 7 topics, M02_LV02 has 6 and M02_LV04 has 2. They are not regrouped. The Playbook Linter keeps reporting them as "must fix".
+- Why: Asked because SD-181 allows 5, 4 or 3 topics. Vignesh answered "Leave topics flagged".
+- Affects: Nothing changes. SD-181 and its check stay as they are.
+
 ## 2026-12-25: The left-most deck on each ETABS and STAAD.Pro session page is the current one
 - Status: active
 - Decided by: Vignesh, in chat

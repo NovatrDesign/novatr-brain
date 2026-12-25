@@ -102,4 +102,4 @@ Recommendations for these and for ten of the questions above are in `handoffs/WE
 | # | Question | Default if you say nothing |
 | --- | --- | --- |
 | 57 | Each ETABS and STAAD.Pro session page (except M01_LV01) holds three or four versions of the deck. Is the left-most one the current one, and can the others be archived? | **Answered 2026-12-25:** the left-most deck is current. Do nothing to the others for now. They stay and are still counted. |
-| 58 | M02_LV01 has 7 topics, M02_LV02 has 6 and M02_LV04 has 2, but SD-181 allows 5, 4 or 3. Regroup the topics, or allow more? | SD-181 stays. The linter keeps reporting these agendas. |
+| 58 | M02_LV01 has 7 topics, M02_LV02 has 6 and M02_LV04 has 2, but SD-181 allows 5, 4 or 3. Regroup the topics, or allow more? | **Answered 2026-12-25:** leave them flagged. SD-181 stays, the topics are not regrouped, and the linter keeps reporting these agendas. |
