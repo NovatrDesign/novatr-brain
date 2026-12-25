@@ -17,7 +17,7 @@ Written 2026-12-24, at the close of Phase 1. Every question that is waiting for 
 | 7 | The open decisions the playbook lists itself (P147): CIVIL palette and dark glows, contrast fixes on P144, marketing vs session video typefaces, Catways as a shared team font, the Question corner kicker icon. | Left open, as in the playbook. |
 | 8 | The copies "Template · T24", "T28" and "T39" in the ETABS and STAAD.Pro decks: which playbook templates are they? | You said on 2026-12-24 to leave them unmatched. Their template-specific checks stay off. |
 | 9 | Do the older decks get renumbered to the playbook's template numbers? | No. The linter reads the older numbers through `other-numbering.json`. |
-| 10 | Do the BIMC decks (old decks) get rebuilt, and when? | Not rebuilt. Their findings stay in the results as they are. |
+| 10 | Do the BIMC decks (old decks) get rebuilt, and when? | Not rebuilt. Their findings stay in the results as they are. Vignesh, 2026-12-25: do nothing to them for now. |
 | 11 | The image border exception (white-background cut-out) is not written on playbook page P021. Should the playbook be updated? | The exception stays on SD-019 with your chat decision as its source. |
 | 12 | The contrast target (SD-178) is not met by the templates' own Gray 400 labels and by Warning and Success labels on white. Change the colours or the target? | The linter reports contrast as a note only, one per slide. |
 | 13 | QA checklist rule SD-160 still says "exactly five topics", against the 5, 4 or 3 rule (SD-181). | SD-181 is followed. SD-160 keeps its note. |
@@ -101,5 +101,5 @@ Recommendations for these and for ten of the questions above are in `handoffs/WE
 
 | # | Question | Default if you say nothing |
 | --- | --- | --- |
-| 57 | Each ETABS and STAAD.Pro session page (except M01_LV01) holds three or four versions of the deck. Is the left-most one the current one, and can the others be archived? | All versions stay and are all counted. |
+| 57 | Each ETABS and STAAD.Pro session page (except M01_LV01) holds three or four versions of the deck. Is the left-most one the current one, and can the others be archived? | **Answered 2026-12-25:** the left-most deck is current. Do nothing to the others for now. They stay and are still counted. |
 | 58 | M02_LV01 has 7 topics, M02_LV02 has 6 and M02_LV04 has 2, but SD-181 allows 5, 4 or 3. Regroup the topics, or allow more? | SD-181 stays. The linter keeps reporting these agendas. |

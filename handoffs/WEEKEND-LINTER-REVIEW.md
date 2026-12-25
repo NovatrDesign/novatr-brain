@@ -2,12 +2,12 @@
 
 Written 24 December 2026, for Monday 28 December. Nothing was changed in Figma, no rule was changed, nothing was merged.
 
-**The short answer: about 1,070 of the 1,249 are real, but only 249 are in the decks that look current. The Fix button should clear 232 of those. That leaves 17 to fix by hand, on 14 slides.**
+**The short answer: about 1,070 of the 1,249 are real, but only 249 are in the current decks. The Fix button should clear 232 of those. That leaves 17 to fix by hand, on 14 slides.**
 
 - Seven of the eight pages hold three or four versions of the same deck, so one problem is counted several times.
 - 150 findings were false alarms or repeats. I fixed the linter, and the corrected total is **1,101**.
 - 34 more are a matter of taste: a picture's corner radius is wrong, but you cannot see it.
-- I took the left-most deck on each page as the current one, because it has the newest layers and the ACP names. **That is my reading, not a fact. Please confirm it (decision A).**
+- The left-most deck on each page is the current one (confirmed by Vignesh, 25 December).
 
 ## Per session page
 
@@ -76,7 +76,7 @@ Ten tests were added. All 176 pass.
 
 ## Two new decisions for you
 
-- **A. Is the left-most deck on each page the current one?** If yes, I recommend moving the older versions to an archive page. That removes 852 of the 1,101 findings without repairing a slide.
+- **A. Is the left-most deck on each page the current one?** **Answered 25 December: yes, and leave the other decks as they are for now.** So their 852 findings stay in the totals, and nobody needs to act on them.
 - **B. What should happen to sessions with 7, 6 or 2 topics?** The rule allows 5, 4 or 3 (SD-181), but M02_LV01 has 7, M02_LV02 has 6 and M02_LV04 has 2. I recommend regrouping the topics, because the agenda template has no layout for these numbers. That is a content decision, so I changed nothing.
 
 ## Ten open questions, with my recommendation
@@ -86,7 +86,7 @@ I picked these from `OPEN-QUESTIONS.md` because they change the most. The number
 | # | Question | I recommend | What it changes |
 | --- | --- | --- | --- |
 | 22 | Fix buttons never tried in Figma | Do the five-minute test in `FIX-BUTTON-TEST.md`, on a copy, first thing. | Opens the way to clearing 232 of the 249 findings. |
-| 10 | Rebuild the old BIMC decks? | No. Archive them. If one is still taught, start from the current ACP deck. | Most of the old-deck findings disappear. |
+| 10 | Rebuild the old BIMC decks? | No. If one is still taught, start from the current ACP deck. (I first suggested archiving them. Vignesh, 25 December: leave them as they are for now.) | No repair time is spent on old decks. |
 | 31 | Image playbook still gives the old picture radius | Update the image playbook to 24 / 16 / 8, as you decided. | Protects the largest group (601). Until then, people reading that playbook will keep making the same mistake. |
 | 11, 33 | Playbooks do not match your border decision | Write it on page P021 and in the image playbook: screenshots and photos get a border, white cut-outs do not. | 323 "check" findings rest on it. Figma wins when the two disagree, so your decision should be in Figma. |
 | 1 | Does the T20 topic summary stay? | Retire it as "ends every topic" and keep one summary at the end. | Removes a contradiction. The current decks already have no summary between topics. |

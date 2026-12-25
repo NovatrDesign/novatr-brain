@@ -9,6 +9,13 @@ Format:
 
 
 
+## 2026-12-25: The left-most deck on each ETABS and STAAD.Pro session page is the current one
+- Status: active
+- Decided by: Vignesh, in chat
+- Decision: In the file "Structural Analysis with ETABS & STAAD.Pro", the left-most deck on each session page is the current version. The other decks on those pages are left exactly as they are for now: not archived, moved, deleted or fixed.
+- Why: The linter review found that seven of the eight pages hold three or four versions of the same deck, so one problem was counted several times. Vignesh answered: "Left most is current, but let's not do anything to the other slides for now".
+- Affects: How linter results on this file are read (`handoffs/WEEKEND-LINTER-REVIEW.md`). No rule and no linter check is changed; the linter still counts every deck on a page.
+
 ## 2026-12-24: The six approved kicker labels are the complete list
 - Status: active
 - Decided by: Vignesh, in chat
